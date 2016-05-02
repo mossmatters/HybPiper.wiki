@@ -206,7 +206,7 @@ Install these using `install.packages` before running the script.
 You will need to set the name of your input file (the one produced by `get_seq_lengths.py`) at the top of the script.
 The output will look something like this:
 
-![heatmap](img/plastidsheatmap.png)
+![](img/test_dataset_recovery_heatmap.png)
 
 Each row shows a sample, and each column is a gene (in this case, one of the 44 chloroplast genes). The amount of shading in each box corresponds to the length of the gene recovered for that sample, relative to the length of the reference (bait). 
 

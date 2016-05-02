@@ -10,7 +10,7 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 ##Preparing your files
 
-![HybPiper](img/HybPiper_Targets.png?raw=True)
+![HybPiper](img/HybPiperTargets.png)
 
 ###Read Files
 HybPiper expects "clean" sequencing reads in FASTQ format. What "clean" means is up to the user, but we recommend [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic), which can remove poor quality reads, trim poor quality base calls, and remove adapter sequences. If you are interested in calculating coverage depth exactly, you may also want to remove PCR duplicates, but this is not necessary.
@@ -206,7 +206,7 @@ Install these using `install.packages` before running the script.
 You will need to set the name of your input file (the one produced by `get_seq_lengths.py`) at the top of the script.
 The output will look something like this:
 
-![heatmap](img/plastids_heatmap.png)
+![heatmap](img/plastidsheatmap.png)
 
 Each row shows a sample, and each column is a gene (in this case, one of the 44 chloroplast genes). The amount of shading in each box corresponds to the length of the gene recovered for that sample, relative to the length of the reference (bait). 
 

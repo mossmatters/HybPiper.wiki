@@ -1,18 +1,31 @@
-Welcome to the HybPiper Tutorial!
+#Welcome to the HybPiper Tutorial!
 
 The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running HybPiper. The tutorial uses a test dataset that is a subset of real Illumina data from an enriched library.
 
-##Test Data
+This tutorial assumes that you have some experience executing programs from the command line on a UNIX-like system. If you would like to learn more about the command line, or need a refresher, you can find a [command line tutorial here](https://github.com/mossmatters/introToCmdLine/blob/master/introToCmdLine.pdf).
+
+##Test Dataset
 
 The test data is included in the HybPiper package downloaded from the repository, in the `test_dataset` directory:
 
-`test_reads_fastq.tar.gz` contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `fastq` files, representing the forward and reverse read, generated on an Illumina MiSeq 2x300 platform.
+**`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `fastq` files, representing the forward and reverse read, generated on an Illumina MiSeq 2x300 platform.
 
-`test_targets.fasta` is a file containing the full coding sequence from 13 target genes based on the Artocarpus probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*).
+**`test_targets.fasta`** is a file containing the full coding sequence from 13 target genes based on the Artocarpus probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*). For example, both of these sequences represent `gene002`:
 
-`namelist.txt` A file containing the list of sample names, one per line. While not required, this file will help run the main HybPiper script and post-processing scripts on multiple samples.
+```
+>Artocarpus-gene002
+ATGATGAAGCAGGACGCCACCAACGGCGGCGAGAACTGGGTGCGCGTGTGCGACACGTGC
+CGCTCGGCGGCGTGCACGGTTTACTGCCGCGCCGACTCGGCTTACCTCTGCGCCGGATGC
+>Morus-gene002
+ATGATGAAGGAGGACACAAACGGGGGCAACTCCAGCAAGAACTGGGCGCGCGTGTGTGAC
+ACGTGCCGTTCCGCGGCGTGCGCGGTGTACTGCCGTGCCGACTCGGCGTACCTTTGCGCG
+```
 
-`run_tests.sh` This shell script contains a few of the examples we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by:
+Having multiple sources for each gene increases the likelihood that reads will map to the targets during the first phase. HybPiper then chooses the version with the best overall mapping score to serve as a reference for extracting coding sequences.
+
+**`namelist.txt`** A file containing the list of sample names, one per line. While not required, this file will help run the main HybPiper script and post-processing scripts on multiple samples.
+
+**`run_tests.sh`** This shell script contains a few of the examples we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by:
 
 `./run_tests.sh`
 
@@ -28,9 +41,6 @@ This will generate 18 FASTQ files in your current directory, representing the fo
 
 The main script of HybPiper is `reads_first.py`. HybPiper needs sequencing reads and a file containing the target coding sequences, in either amino acid or nucleotides. 
 
-
-##Single Sample
-
 HybPiper is run separately for each sample, and generates a directory that contains all of the output files, organized by gene. 
 
 Run this command from the `test_dataset' directory:
@@ -41,11 +51,11 @@ Using the wild card (asterisk) saves some typing and instructs HybPiper to use b
 
 HybPiper will generate coding sequences and translated proteins from the sequencing reads in three phases:
 
-1. **Read Mapping**. BLASTX is used if the targets are amino acid sequences, and BWA is used if the targets are nucleotide sequences. Sequencing reads that map to each gene are sorted into separate directories. Liberal paramaters for mapping quality are used to ensure the maximum number of reads are used for contig assembly.
+1. **Read Mapping**. BLASTX is used if the targets are amino acid sequences, and BWA is used if the targets are nucleotide sequences. Sequencing reads that map to each gene are sorted into separate directories. Liberal parameters for mapping quality are used to ensure the maximum number of reads are used for contig assembly.
 2. **Contig assembly**. Each gene is assembled separately from the pool of reads identified in the first step. Assembly is conducted using SPAdes, which automatically detects the best k-mer values to use. If one or more k-mer values fails (usually due to lack of depth), HybPiper re-runs SPAdes with smaller k-mer values.
 3. **Coding Sequence Extraction** First, HybPiper uses Exonerate to align the contigs to the appropriate target sequence. Next, the contigs are sorted according to their alignment position. If there is one contig that represents the entire aligned portion, it is chosen. Otherwise, a set of selection criteria are applied, including length of alignment to the target locus, percent identity between the contig and the target, and depth of coverage. 
 
-Briefly, if two contigs have non-overlapping alignemnts to the reference, they are combined into a "supercontig" and Exonerate is run again, for more accurate detection of intron boundaries. If two contigs have similar alignment to the target sequence, the contig with the longer alignment is chosen. If two contigs have identical alignment positions, but one contig has a much greater depth of coverage (10x more by default), it is chosen. If they both have similar depth, the contig with the greater percent identity to the target is chosen.
+Briefly, if two contigs have non-overlapping alignments to the reference, they are combined into a "supercontig" and Exonerate is run again, for more accurate detection of intron boundaries. If two contigs have similar alignment to the target sequence, the contig with the longer alignment is chosen. If two contigs have identical alignment positions, but one contig has a much greater depth of coverage (10x more by default), it is chosen. If they both have similar depth, the contig with the greater percent identity to the target is chosen.
 
 ###RESULTS AND OUTPUT FILES
 
@@ -131,9 +141,12 @@ If you ran `intronerate.py` on these samples, you can also specify "supercontig"
 
 The script will output unaligned fasta files, one per gene, to the current directory.
 
+##Introns and Paralogs
+
+We have prepared more in-depth discussions about [extracting introns](Introns) or [diagnosing putative paralogs](Paralogs) on separate pages.
+
 ##Cleaning up
 
-#After the pipeline
 Optional utilities after running the pipeline for multiple assemblies: 
 
 **NOTE**: for these utilities to work, the files must be in the same directory hierarchy created by the pipeline. (i.e. `species/sequences/FAA/` and `species/sequences/FNA/`)
@@ -142,6 +155,11 @@ Optional utilities after running the pipeline for multiple assemblies:
 
 HybPiper generates a lot of output files. Most of these can be discarded after the run. This script handles deleting unnecessary files, and can reduce the size of the directory created by HybPiper by 75%.
 
+####Example Command Line
 
+```
+python ../cleanup.py EG30
+```
 
-##Recovering Introns
+By default the script will delete all the files generated by Spades. Other options may be added in the future.
+

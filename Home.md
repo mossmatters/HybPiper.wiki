@@ -10,7 +10,7 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 ##Preparing your files
 
-![HybPiper](img/HybPiper_Targets.png)
+![HybPiper](img/HybPiper_Targets.png?raw=True)
 
 ###Read Files
 HybPiper expects "clean" sequencing reads in FASTQ format. What "clean" means is up to the user, but we recommend [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic), which can remove poor quality reads, trim poor quality base calls, and remove adapter sequences. If you are interested in calculating coverage depth exactly, you may also want to remove PCR duplicates, but this is not necessary.

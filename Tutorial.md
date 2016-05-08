@@ -6,9 +6,11 @@ This tutorial assumes that you have some experience executing programs from the 
 
 ##Test Dataset
 
-The test data is included in the HybPiper package downloaded from the repository, in the `test_dataset` directory:
+**[Click this link](https://github.com/mossmatters/HybPiper/raw/develop/test_dataset/test_reads.fastq.tar.gz) to download the fastq files for the test dataset.** Save it to the `test_dataset` directory.
 
-**`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `fastq` files, representing the forward and reverse read, generated on an Illumina MiSeq 2x300 platform.
+in the HybPiper package downloaded from the repository, in the `test_dataset` directory:
+
+**`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `fastq` files, representing the forward and reverse read, generated on an Illumina MiSeq 2x300 platform. **Note**: If you cloned this git repository and do not have the "large file storage" add-on to git, the `test_reads_fastq.tar.gz` file in your repository will **NOT** be a real compressed archive. Please download the reads from the link above! 
 
 **`test_targets.fasta`** is a file containing the full coding sequence from 13 target genes based on the Artocarpus probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*). For example, both of these sequences represent `gene002`:
 
@@ -56,39 +58,6 @@ HybPiper will generate coding sequences and translated proteins from the sequenc
 3. **Coding Sequence Extraction** First, HybPiper uses Exonerate to align the contigs to the appropriate target sequence. Next, the contigs are sorted according to their alignment position. If there is one contig that represents the entire aligned portion, it is chosen. Otherwise, a set of selection criteria are applied, including length of alignment to the target locus, percent identity between the contig and the target, and depth of coverage. 
 
 Briefly, if two contigs have non-overlapping alignments to the reference, they are combined into a "supercontig" and Exonerate is run again, for more accurate detection of intron boundaries. If two contigs have similar alignment to the target sequence, the contig with the longer alignment is chosen. If two contigs have identical alignment positions, but one contig has a much greater depth of coverage (10x more by default), it is chosen. If they both have similar depth, the contig with the greater percent identity to the target is chosen.
-
-###RESULTS AND OUTPUT FILES
-
-###Base directory
-(Specified by ``--prefix`` or generated from the read file names)
-
-1. The master target file is copied here
-2. A BLAST (.blastx) or BWA (.bam) database is generated.
-3. One directory is generated for every gene with BLAST or BWA hits. 
-4. A file "bait_tallies.txt" summarizes which bait sources were chosen.
-5. Lists of genes which had reads mapped (`spades_genelist.txt`), had contigs generated (`exonerate_genelist.txt`) or had coding sequences extracted (`exonerate_genelist.txt`).
-6. A list of genes for which putative paralogs were identified (`genes_with_paralog_warnings.txt`). How this file is generated is explained more fully in the [Paralogs](Paralogs.md) guide.
-
-###Gene Directory
-1.	SPAdes. Final assembly is at "GeneName_contigs.fasta"
-
-2.	Fasta file for reference bait chosen by the `distribute_targets.py` script.
-
-3.	Directory of Exonerate results (with same name as the sample)
-
-###Exonerate Directory
-
-1.	`exonerate_results.fasta` -- Results of the initial exonerate search for all contigs.
-
-2.	`supercontig_exonerate.fasta` -- Long concatenated contig from final exonerate search.
-
-3.	sequences directory
-
-###Sequences directory
-
-1.	`FNA/GeneName.FNA`: In-frame nucleotide sequence
-
-2.	`FAA/GeneName.FAA`: Amino acid sequence.
 
 ---
 ##Running Multiple Samples

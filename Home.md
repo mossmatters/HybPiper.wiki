@@ -208,7 +208,7 @@ The output will look something like this:
 
 ![](https://raw.githubusercontent.com/wiki/mossmatters/HybPiper/img/test_dataset_recovery_heatmap.png)
 
-Each row shows a sample, and each column is a gene (in this case, one of the 44 chloroplast genes). The amount of shading in each box corresponds to the length of the gene recovered for that sample, relative to the length of the reference (bait). 
+Each row shows a sample, and each column is a gene. The amount of shading in each box corresponds to the length of the gene recovered for that sample, relative to the length of the reference (target coding sequence). 
 
 In this case, there are a few samples for which few or no genes were recovered (white rows) and a few genes that were not recovered in any sample (white columns). 
 

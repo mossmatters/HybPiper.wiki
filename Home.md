@@ -15,7 +15,9 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 ###Read Files
 HybPiper expects "clean" sequencing reads in FASTQ format. What "clean" means is up to the user, but we recommend [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic), which can remove poor quality reads, trim poor quality base calls, and remove adapter sequences. If you are interested in calculating coverage depth exactly, you may also want to remove PCR duplicates, but this is not necessary.
 
-HybPiper can accept either single-end or paired-end data (a version that can accept both is in development). It is a good idea to rename your read-files so that they contain a unique identifier for each sample. This will be useful for running HybPiper automatically on many samples. For an example, see the test dataset in the [Tutorial](Tutorial).
+HybPiper can accept either single-end or paired-end data. As of version 1.2, you may also include a file containing unpaired reads with the `--target` flag.
+
+It is a good idea to rename your read-files so that they contain a unique identifier for each sample. This will be useful for running HybPiper automatically on many samples. For an example, see the test dataset in the [Tutorial](Tutorial).
 
 
 ###Target file
@@ -194,6 +196,30 @@ MeanLength	3252.0	1821.6
 funaria	3660	1758
 timmia	3057	1821
 ```
+
+###`hybpiper_stats.py`
+
+This script will summarize target enrichment and gene recovery efficiency for a set of samples. The output is a text file with one sample per line and the following statistics:
+
+- Number of reads
+- Number of reads on target
+- Percent reads on target
+- Number of genes with reads
+- Number of genes with contigs
+- Number of genes with sequences
+- Number of genes with sequences > 25% of the target length
+- Number of genes with sequences > 50% of the target length
+- Number of genes with sequences > 75% of the target length
+- Number of genes with sequences > 150% of the target length
+- Number of genes with paralog warnings
+
+**NOTE**: The number of reads and percent reads on target will only be reported if mapping was done using BWA.
+
+**Example Command Line**
+
+`python hybpiper_stats.py test_seq_lengths.txt namelist.txt > test_stats.txt`
+
+
 
 ###`gene_recovery_heatmap.R`
 

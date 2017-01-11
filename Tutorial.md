@@ -89,6 +89,30 @@ This should plot a heatmap representing HybPiper's success at recovering genes a
 
 Each column is a gene, and each row is a sample. The darkness of shading in each cell represents the length of the sequence recovered, expressed as a percentage of the length of the target gene. In the test dataset, most genes worked very well, bu it is easy to see at a glance that some samples did not work well (NZ874) and some genes did not work as well (gene022).
 
+##Summary Statistics
+
+`hybpiper_stats.py`
+
+This script will summarize target enrichment and gene recovery efficiency for a set of samples. The output is a text file with one sample per line and the following statistics:
+
+- Number of reads
+- Number of reads on target
+- Percent reads on target
+- Number of genes with reads
+- Number of genes with contigs
+- Number of genes with sequences
+- Number of genes with sequences > 25% of the target length
+- Number of genes with sequences > 50% of the target length
+- Number of genes with sequences > 75% of the target length
+- Number of genes with sequences > 150% of the target length
+- Number of genes with paralog warnings
+
+**NOTE**: The number of reads and percent reads on target will only be reported if mapping was done using BWA.
+
+**Example Command Line**
+
+`python hybpiper_stats.py test_seq_lengths.txt namelist.txt > test_stats.txt`
+
 
 ##Retrieving Sequences
 

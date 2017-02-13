@@ -68,7 +68,7 @@ Here, we will employ a "while loop" to get the names of samples from a file `nam
 
 ```
 while read name; 
-do ../reads_first.py -b test_targets.fa -r "$name*.fastq" --prefix $name --bwa
+do ../reads_first.py -b test_targets.fa -r $name*.fastq --prefix $name --bwa
 done < namelist.txt
 ```
 This should take only a few minutes to run through every sample. The "while loop" syntax and the `namelist.txt` file will also be used for other post-processing scripts later in the tutorial.

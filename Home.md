@@ -10,6 +10,8 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 [Troubleshooting: Common Issues](Issues)
 
+[Running HybPiper On a Cluster](HPC)
+
 ##Preparing your files
 
 ![HybPiper](https://raw.githubusercontent.com/wiki/mossmatters/HybPiper/img/HybPiper_Infographic.png)

@@ -8,6 +8,8 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 [Recovering Introns](Introns)
 
+[Troubleshooting: Common Issues](Issues)
+
 ##Preparing your files
 
 ![HybPiper](https://raw.githubusercontent.com/wiki/mossmatters/HybPiper/img/HybPiper_Infographic.png)

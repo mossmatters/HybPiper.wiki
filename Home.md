@@ -12,11 +12,12 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 [Running HybPiper On a Cluster](HPC)
 
-##Preparing your files
+
+## Preparing your files
 
 ![HybPiper](https://raw.githubusercontent.com/wiki/mossmatters/HybPiper/img/HybPiper_Infographic.png)
 
-###Read Files
+### Read Files
 HybPiper expects "clean" sequencing reads in FASTQ format. What "clean" means is up to the user, but we recommend [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic), which can remove poor quality reads, trim poor quality base calls, and remove adapter sequences. If you are interested in calculating coverage depth exactly, you may also want to remove PCR duplicates, but this is not necessary.
 
 HybPiper can accept either single-end or paired-end data. As of version 1.2, you may also include a file containing unpaired reads with the `--target` flag.
@@ -24,7 +25,7 @@ HybPiper can accept either single-end or paired-end data. As of version 1.2, you
 It is a good idea to rename your read-files so that they contain a unique identifier for each sample. This will be useful for running HybPiper automatically on many samples. For an example, see the test dataset in the [Tutorial](Tutorial).
 
 
-###Target file
+### Target file
 
 The figure above summarizes a typical exon enrichment setup that targets coding regions of genes for phylogenetics. The baits (short lines) are tiled across the exons. HybPiper uses the coding sequence portion of a gene for both mapping sequencing reads and for alignment of contigs. When generating a "target file" for HybPiper (see below), exon sequences should be concatenated for each gene. Another way to think of the target sequence is as the mature RNA sequence produced by this gene.
 
@@ -52,7 +53,7 @@ MSPKTETKASAGFKAGVKDYRLTYYTPDYETLATDILAAFRVTPQPGVPPEEAGAAVAAE
 MSPQTETKAGVGFKAGVKDYRLTYYTPEYETKETDILAAFRMTPQPGVPPEEAGAAVAAE
 ```
 
-##Running the pipeline
+## Running the pipeline
 
 For a full tutorial using a test dataset, check out the [Tutorial](Tutorial) wiki.
 
@@ -72,9 +73,9 @@ The BLASTx version of the pipeline (default) will map the reads to amino acid ba
 Although it is slower than the BWA version, it may have higher specificity. Reads may not align to divergent nucleotide bait sequences, which are required for the BWA version.
 If you find the recovery efficiency is poor with BWA, you may want to try again with BLASTx.
 
-#Pipeline Scripts
+# Pipeline Scripts
 
-###`reads_first.py`
+### `reads_first.py`
 A wrapper script that:
 
 1. Can check if all dependencies are installed correctly. (`--check-depend`)
@@ -101,7 +102,7 @@ For example, the e-value threshold for BLASTX (`--evalue`, default is `1e-9`), t
 
 **Use `reads_first.py -h` for a full list of customizable parameters**	
 
-###`distribute_reads_to_targets.py`
+### `distribute_reads_to_targets.py`
 After a BLASTx search of the raw reads against the target sequences, the reads need to be 
 sorted according to the successful hits. This script takes the BLASTx output (tabular)
 and the raw read files, and distributes the reads into FASTA files ready for assembly.
@@ -109,7 +110,7 @@ and the raw read files, and distributes the reads into FASTA files ready for ass
 If there are multiple BLAST results (for example, one for each read direction),
 concatenate them prior to sorting.
 
-###`distribute_reads_to_targets_bwa.py`
+### `distribute_reads_to_targets_bwa.py`
 After a BWA search of the raw reads against the target sequences, the reads need to be 
 sorted according to the successful hits. This script takes the bam output (parsed using samtools)
 and the raw read files, and distributes the reads into FASTA files ready for assembly.
@@ -117,7 +118,7 @@ and the raw read files, and distributes the reads into FASTA files ready for ass
 If there are multiple BAM results (for example, one for each read direction),
 concatenate them prior to sorting.
 
-###`distribute_targets.py`
+### `distribute_targets.py`
 Given a file containing all of the "baits" for a target enrichment, create separate
 FASTA files with all copies of that bait. Multiple copies of the same bait can be 
 specified using a "-" delimiter. For example, the hits against the following two baits will be sorted in to the same file:
@@ -132,7 +133,7 @@ using the highest cumulative BLAST scores across all hits. If the search was BWA
 Output directories can also be created, one for each target category (the default is to put them all in the current one). The field delimiter may also be changed.
 
 
-###`exonerate_hits.py`
+### `exonerate_hits.py`
 This script generates alignments of SPAdes contigs against the target sequence. 
 
 If BLASTx is used, the model is `protein2genome`
@@ -155,16 +156,16 @@ The threshold for accepting an exonerate hit can be adjusted with `-t` (Default:
 
 -----
 
-#After the pipeline
+# After the pipeline
 Optional utilities after running the pipeline for multiple assemblies: 
 
 **NOTE**: for these utilities to work, the files must be in the same directory hierarchy created by the pipeline. (i.e. `species/sequences/FAA/` and `species/sequences/FNA/`)
 
-###`cleanup.py`
+### `cleanup.py`
 
 HybPiper generates a lot of output files. Most of these can be discarded after the run. This script handles deleting unnecessary files, and can reduce the size of the directory created by HybPiper by 75%.
 
-####Example Command Line
+#### Example Command Line
 
 ```
 python cleanup.py hyb_seq_directory
@@ -173,7 +174,7 @@ python cleanup.py hyb_seq_directory
 By default the script will delete all the files generated by Spades. Other options may be added in the future.
 
 
-###`get_seq_lengths.py`
+### `get_seq_lengths.py`
 
 This script will summarize the recovery of genes from multiple samples. If you have all of these separate runs of the HybPiper in the same directory, create a `namelist.txt` file that contains a list of all the HybPiper directories for each sample (one per line):
 
@@ -185,7 +186,7 @@ Sample3
 
 Specify the location of the target file and whether it is amino acid or nucleotide on the command line:
 
-####Example Command Line
+#### Example Command Line
 
 `python get_seq_lengths.py baitfile.fasta namelist.txt dna > gene_lengths.txt`
 
@@ -193,7 +194,7 @@ The script will output a table to `stdout`. The first line is a header containin
 
 A warning will print to stderr if any sequences are longer than 1.5x the average reference length for that gene.
 
-####Example output
+#### Example output
 ```
 Species	26S	18S
 MeanLength	3252.0	1821.6
@@ -201,7 +202,7 @@ funaria	3660	1758
 timmia	3057	1821
 ```
 
-###`hybpiper_stats.py`
+### `hybpiper_stats.py`
 
 This script will summarize target enrichment and gene recovery efficiency for a set of samples. The output is a text file with one sample per line and the following statistics:
 
@@ -225,7 +226,7 @@ This script will summarize target enrichment and gene recovery efficiency for a 
 
 
 
-###`gene_recovery_heatmap.R`
+### `gene_recovery_heatmap.R`
 
 This script takes the ouput of `get_seq_lengths.py` and creates a figure to visualize the recovery efficiency.
 
@@ -244,7 +245,7 @@ In this case, there are a few samples for which few or no genes were recovered (
 
 
 
-###`retrieve_sequences.py`
+### `retrieve_sequences.py`
 
 This script fetches the sequences recovered from the same gene for many samples and generates an unaligned multi-FASTA file for each gene. 
 
@@ -252,7 +253,7 @@ This script will get the sequences generated from multiple runs of the HybPiper 
 Have all of the runs in the same directory (sequence_dir). 
 It retreives all the gene names from the target file used in the run of the pipeline.
 
-####Example Command Line
+#### Example Command Line
 
 `python retrieve_sequences.py baitfile.fasta sequence_dir dna`
 
@@ -264,9 +265,9 @@ Will output unaligned fasta files, one per gene, to the current directory.
 
 
 
-#RESULTS AND OUTPUT FILES
+# RESULTS AND OUTPUT FILES
 
-##Base directory
+## Base directory
 (Specified by ``--prefix`` or generated from the read file names)
  
 1. The master target file.
@@ -281,38 +282,38 @@ Will output unaligned fasta files, one per gene, to the current directory.
 ####If `intronerate.py` is run
 1. `intron_stats.txt`: List of genes and the number of internal introns recovered.
 	
-##Gene Directory
+## Gene Directory
 
 1. `GeneName_interleaved.fasta`: All reads that mapped to the target. (The read pairs are interleaved.)
 1.	SPAdes output. Final assembly is in `GeneName_contigs.fasta`
 2.	`GeneName_baits.fasta`: Fasta file for reference target chosen by the `distribute_targets.py` script.
 3.	Directory of Exonerate results (with same name as the sample)
 
-##Exonerate Directory
+## Exonerate Directory
 
 1.	`exonerate_results.fasta` -- Results of the initial exonerate search for all contigs.
 2.	`supercontig_exonerate.fasta` -- Long concatenated contig from final exonerate search.
 3. `exonerate_stats.csv`: information on all contigs with exonerate hits against the target sequence
 3.	`sequences` directory
 
-####If `intronerate.py` is run
+#### If `intronerate.py` is run
 1. `intronerate_raw.gff`: raw GFF output of exonerate, contains comments
 2. `interonerate.gff`: Modified GFF output used by `interonerate.py`
 
-####If `paralog_investigator.py` is run
+#### If `paralog_investigator.py` is run
 4. paralogs directory 
 
-##Sequences directory
+## Sequences directory
 
 1.	`FNA/GeneName.FNA`: In-frame nucleotide sequence
 2.	`FAA/GeneName.FAA`: Amino acid sequence.
 
-####If `intronerate.py` is run
+#### If `intronerate.py` is run
 
 3.  `intron/GeneName_introns.fasta`: intron sequence recovered 
 4. `intron/GeneName_supercontig.fasta`: gene region sequence (introns + exons)
 	
-#Summary
+# Summary
 
 The major steps of the pipeline include:
 
@@ -327,7 +328,7 @@ The major steps of the pipeline include:
 5. In a subdirectory, generate separate FASTA files containing either the nucleotide (FNA) or amino acid (FAA) sequence for each protein. 
 
 -----
-#Paralogs
+# Paralogs
 
 In many HybSeq bait designs, care is taken to avoid enrichment for genes with paralogous sequences in the target genomes. However, gene duplication and paleopolyploidy (especially in plants) makes it difficult to completely avoid paralogs. Given enough read depth, it may be possible to identify paralogous sequences with HybPiper. 
 

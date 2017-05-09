@@ -1,4 +1,4 @@
-#`intronerate.py`
+# `intronerate.py`
 
 Given a completed run of `reads_first.py` for a sample, run this script to generate "gene" sequences for each locus. The script will generat two new sequence files for each gene:
 

@@ -1,4 +1,4 @@
-#Troubleshooting And Common Issues
+# Troubleshooting And Common Issues
 
 In most cases, issues with HybPiper can be identified by investigating which stage of HybPiper failed: mapping (BWA or BLAST), distribution of reads/targets, assembly (SPAdes), exon extraction (Exonerate). Saving the output of HybPiper to a file is the best way to identify problems. Here are some common issues and how to solve them:
 

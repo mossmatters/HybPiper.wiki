@@ -1,10 +1,10 @@
-#Welcome to the HybPiper Tutorial!
+# Welcome to the HybPiper Tutorial!
 
 The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running HybPiper. The tutorial uses a test dataset that is a subset of real Illumina data from an enriched library.
 
 This tutorial assumes that you have some experience executing programs from the command line on a UNIX-like system. If you would like to learn more about the command line, or need a refresher, you can find a [command line tutorial here](https://github.com/mossmatters/introToCmdLine/blob/master/introToCmdLine.pdf).
 
-##Test Dataset
+## Test Dataset
 
 **[Click this link](https://github.com/mossmatters/HybPiper/raw/develop/test_dataset/test_reads.fastq.tar.gz) to download the fastq files for the test dataset.** Save it to the `test_dataset` directory.
 
@@ -33,7 +33,7 @@ Having multiple sources for each gene increases the likelihood that reads will m
 
 All of the commands in the bash script will be covered in more detail in the following sections.
 
-##Running HybPiper
+## Running HybPiper
 
 First, change directories to the `test_dataset` directory. Uncompress the read files using `tar`:
 
@@ -60,7 +60,7 @@ HybPiper will generate coding sequences and translated proteins from the sequenc
 Briefly, if two contigs have non-overlapping alignments to the reference, they are combined into a "supercontig" and Exonerate is run again, for more accurate detection of intron boundaries. If two contigs have similar alignment to the target sequence, the contig with the longer alignment is chosen. If two contigs have identical alignment positions, but one contig has a much greater depth of coverage (10x more by default), it is chosen. If they both have similar depth, the contig with the greater percent identity to the target is chosen.
 
 ---
-##Running Multiple Samples
+## Running Multiple Samples
 
 Although HybPiper is set up to run on each sample separately, if the input files are organized and named appropriately, it is easy to set up and run HybPiper on multiple samples consecutively.
 
@@ -73,7 +73,7 @@ done < namelist.txt
 ```
 This should take only a few minutes to run through every sample. The "while loop" syntax and the `namelist.txt` file will also be used for other post-processing scripts later in the tutorial.
 
-##Visualizing Results
+## Visualizing Results
 
 A heatmap is one way to get a quick glance of the overall success of HybPiper in recovering coding sequences. To generate the heatmap, we first need to collect the length of coding sequence recovered by HybPiper for each gene and sample. This uses the script `get_seq_lengths.py`:
 
@@ -89,7 +89,7 @@ This should plot a heatmap representing HybPiper's success at recovering genes a
 
 Each column is a gene, and each row is a sample. The darkness of shading in each cell represents the length of the sequence recovered, expressed as a percentage of the length of the target gene. In the test dataset, most genes worked very well, bu it is easy to see at a glance that some samples did not work well (NZ874) and some genes did not work as well (gene022).
 
-##Summary Statistics
+## Summary Statistics
 
 `hybpiper_stats.py`
 
@@ -114,7 +114,7 @@ This script will summarize target enrichment and gene recovery efficiency for a 
 `python hybpiper_stats.py test_seq_lengths.txt namelist.txt > test_stats.txt`
 
 
-##Retrieving Sequences
+## Retrieving Sequences
 
 `retrieve_sequences.py`
 
@@ -124,7 +124,7 @@ This script will get the sequences generated from multiple runs of the HybPiper 
 Have all of the runs in the same directory (sequence_dir). 
 It retreives all the gene names from the target file used in the run of the pipeline.
 
-####Example Command Line
+#### Example Command Line
 
 `python ../retrieve_sequences.py test_targets.fasta . dna`
 
@@ -134,11 +134,11 @@ If you ran `intronerate.py` on these samples, you can also specify "supercontig"
 
 The script will output unaligned fasta files, one per gene, to the current directory.
 
-##Introns and Paralogs
+## Introns and Paralogs
 
 We have prepared more in-depth discussions about [extracting introns](Introns) or [diagnosing putative paralogs](Paralogs) on separate pages.
 
-##Cleaning up
+## Cleaning up
 
 Optional utilities after running the pipeline for multiple assemblies: 
 
@@ -148,7 +148,7 @@ Optional utilities after running the pipeline for multiple assemblies:
 
 HybPiper generates a lot of output files. Most of these can be discarded after the run. This script handles deleting unnecessary files, and can reduce the size of the directory created by HybPiper by 75%.
 
-####Example Command Line
+#### Example Command Line
 
 ```
 python ../cleanup.py EG30

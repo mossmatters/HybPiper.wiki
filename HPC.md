@@ -6,7 +6,7 @@ Using a High Performance Computing Cluster (HPCC) will greatly reduce the time r
 
 Ensure the necessary dependencies have been installed. Whether the dependencies were installed locally or by a systems administrator, make sure the executables and Python packages are accessible in your `$PATH`. One way to check is by running:
 
-`reads_first.py --check_depend`
+`reads_first.py --check-depend`
 
 It is a good idea to test this both interactively (on the Head Node) and via a job submission script. 
 

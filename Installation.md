@@ -1,79 +1,95 @@
-#**HybPiper Installation**
+# **HybPiper Installation**
 
-Clone the HybPiper repository from GitHub:
+HybPiper can be installed a number of different ways:
 
-`git clone https://github.com/mossmatters/HybPiper.git`
+#### 1)    Installation using conda (strongly recommended)
+
+To avoid issues with incompatible conda package versions, we strongly recommend creating a new conda environment for HybPiper, e.g.:
+
+```
+conda create --name hybpiper
+```
+
+Before installing HybPiper, make sure you have the conda channels `bioconda` and `conda-forge` added by following the instructions [here](https://bioconda.github.io/user/install.html#set-up-channels). The commands required are:
+
+```
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+```
 
 
-#Dependencies
-* Python 2.7 or later (to use the argparse module for help documents)
-* [BIOPYTHON 1.59 or later](http://biopython.org/wiki/Main_Page) (For parsing and handling FASTA and FASTQ files)
-* [EXONERATE](http://www.ebi.ac.uk/~guy/exonerate/) (For aligning recovered sequences to target proteins)
-* [BLAST command line tools](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/) (Aligning reads to target protiens)
-* [SPAdes](http://bioinf.spbau.ru/en/spades) (Assembling reads into contigs)
-* [GNU Parallel](http://www.gnu.org/software/parallel/) (Handles parallelization of searching, assembling, and aligning)
+Then, activate the environment and install Hybpiper:
 
-*Required for BWA version of the pipeline and for the intron and depth calculation scripts*:
+```
+conda activate hybpiper
+conda install -c chrisjackson-pellicle hybpiper
+```
 
-* [BWA](http://bio-bwa.sourceforge.net/) (Aligns reads to target nucleotide sequences)
-* [samtools](http://www.htslib.org/) (Read/Write BAM files to save space).
+Alternatively, you can create the environment and install HybPiper with a single command, then activate the environment:
 
-**NOTE:** A previous version of the pipeline required Velvet and CAP3 for assembly. These have been unreliable at assembling individual genes, and SPAdes has replaced them.
+```
+conda create -n hybpiper -c chrisjackson-pellicle hybpiper
+conda activate hybpiper
+```
 
----
-#Setup
-##Install the dependencies.
-Normal installations are fine for most tools, as long as they are in your `$PATH`. Here are some tips on installing individual tools. Your mileage may vary!
+You should then be able run run the command `hybpiper` or `hybpiper --help`.
 
-###Python and BioPython 
-The [Anaconda distribution](https://www.continuum.io/downloads) may be easiest to use and install. If you use Anaconda, installing BioPython is as easy as:
+#### 2)    Manual installation of pipeline and dependencies
 
-`conda install biopython`
+If you prefer, you can manually install the HybPiper dependencies (see below), and then manually install HybPiper. By default, HybPiper will check for the presence of all dependencies when the command `hybpiper assemble` is run. Alternatively, you can run the command `hybpiper check_dependencies` to check dependencies without running the assemble pipeline. 
 
-Or with a plain installation of Python and the pip package manager:
+Once the dependencies are installed and in your `$PATH`, clone the HybPiper repository from GitHub:
 
-`pip install biopython` or `sudo pip install biopython`
+```
+git clone https://github.com/mossmatters/HybPiper.git
+```
 
-###BLAST 
-The BLAST command-line tools may be downloaded as pre-compiled binaries from the NCBI website (see above), and the binaries should be in your `$PATH`.
+Move in to the repo directory and install HybPiper using `pip`:
 
-###Spades 
-If you download pre-compiled binaries, make sure that the contents of `spades/bin` and `spades/share/spades` are in your `$PATH`
+```
+cd HybPiper
+pip install setup.py
+```
 
-For GNU Parallel, you will have to accept the "license" before you are able to use the tool as part of HybPiper. From the command line run:
+You should then be able run the command `hybpiper` or `hybpiper --help`.
 
-`parallel --bibtex`
 
-This will display citation information on GNU Parallel. You remove the message by typing `will cite` and hitting enter.
+#### 3)    Installation using Singularity/Docker
 
-###MACOSX installation notes
+***ToDo***...Docker will be auto-created once  HP 2.0 is on bioconda. 
 
-Both Exonerate and SPAdes require zlib. Installation of libraries can be messy, so on MacOSX, perhaps the easiest way to install Exonerate is with homebrew: http://brew.sh/
 
-Install homebrew, and then "tap" the science repository:
 
-	brew tap homebrew/science
+# Dependencies
+* [Python](https://www.python.org/downloads/) 3.6 or later, along with the Python libraries:
+    * [seaborn](https://seaborn.pydata.org/installing.html)
+    * [matplotlib](https://matplotlib.org/stable/users/getting_started/)
+    * [pebble](https://github.com/noxdafox/pebble). The conda install can be found [here](https://anaconda.org/conda-forge/pebble)
+    * [progressbar2](https://github.com/WoLpH/python-progressbar). The conda install can be found [here](https://anaconda.org/conda-forge/progressbar2).
+    * [scipy](https://scipy.org/download/). The conda install can be found [here](https://anaconda.org/anaconda/scipy).
+    * [pandas](https://pandas.pydata.org/docs/getting_started/install.html)
+    * [biopython](http://biopython.org/wiki/Main_Page) 1.80 or later
+    * [psutil](https://github.com/giampaolo/psutil). The conda install can be found [here](https://anaconda.org/conda-forge/psutil). 
+* [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) 2.40 or later
+* [BLAST 2.9.0](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/) 
+* [DIAMOND](https://github.com/bbuchfink/diamond/wiki). The conda install can be found [here](https://anaconda.org/bioconda/diamond).
+* [BWA](http://bio-bwa.sourceforge.net/)
+* [BBtools](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/). The conda install can be found [here](https://anaconda.org/bioconda/bbmap).
+* [SPAdes 3.15.0](http://bioinf.spbau.ru/en/spades)
+* [GNU Parallel](http://www.gnu.org/software/parallel/)
+* [samtools 1.14](http://www.htslib.org/) 
 
-Now install exonerate:
 
-	brew install exonerate
 
-Homebrew will install zlib as part of the dependencies for exonerate. 
 
-You can also install most of the other tools this way:
+## Check installation
 
-	brew install bwa
-	brew install samtools
-	brew install spades
-	brew install blast
-	brew install parallel
 
-I have also found that on some systems (typically after the El Capitan update), Spades may fail with an "image not found" error. If this happens, the most reliable fix is to use homebrew to install the most recent version of GCC:
+You can check the installation by executing the command:
 
-`brew install gcc`
+```
+hybpiper check_dependencies
+```
 
-Also make sure that the homebrew directory, `/usr/local/bin` is first in your $PATH in your `.bash_profile`.
 
-##Check installation
-
-You can check the installation by executing the `reads_first.py` script with the `--check-depend` flag.

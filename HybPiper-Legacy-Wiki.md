@@ -11,7 +11,7 @@ HybPiper expects "clean" sequencing reads in FASTQ format. What "clean" means is
 
 HybPiper can accept either single-end or paired-end data. As of version 1.2, you may also include a file containing unpaired reads with the `--unpaired` flag.
 
-It is a good idea to rename your read-files so that they contain a unique identifier for each sample. This will be useful for running HybPiper automatically on many samples. For an example, see the test dataset in the [Tutorial](Tutorial).
+It is a good idea to rename your read-files so that they contain a unique identifier for each sample. This will be useful for running HybPiper automatically on many samples. For an example, see the test dataset in the [Tutorial](#welcome-to-the-hybpiper-tutorial).
 
 
 ### Target file
@@ -406,7 +406,7 @@ If SPAdes assembler generates multiple contigs that contain coding sequences rep
 
 If many of your genes have paralogs, one approach could be to add the paralog coding sequence to your target file as a separate gene, and re-running HybPiper. Reads that have a better mapping to the paralog will be sorted accordingly.
 
-For more in-depth discussion about paralogs, see the examples in [the paralog tutorial.](https://github.com/mossmatters/HybPiper/wiki/Paralogs)
+For more in-depth discussion about paralogs, see the examples in [the paralog tutorial.](#assessing-paralogs)
 
 ## Running HybPiper On a Cluster
 
@@ -617,7 +617,7 @@ The script will output unaligned fasta files, one per gene, to the current direc
 
 ## Introns and Paralogs
 
-We have prepared more in-depth discussions about [extracting introns](Introns) or [diagnosing putative paralogs](Paralogs) on separate pages.
+We have prepared more in-depth discussions about [extracting introns](#introneratepy) or [diagnosing putative paralogs](#assessing-paralogs) on separate pages.
 
 ## Cleaning up
 
@@ -728,7 +728,7 @@ protname = hitname[1]
 Index Error: list index out of range
 ```
 
-This error occurs during the distribution of reads/targets. Typically, it means the target FASTA file is not properly formatted. Sequences in the target file should be named in the format `>Source-GeneName`. This allows for multiple orthologous sequences to be used for each gene. Please see the [Tutorial](Tutorial) and the example dataset for a full explanation of target file format.
+This error occurs during the distribution of reads/targets. Typically, it means the target FASTA file is not properly formatted. Sequences in the target file should be named in the format `>Source-GeneName`. This allows for multiple orthologous sequences to be used for each gene. Please see the [Tutorial](#welcome-to-the-hybpiper-tutorial) and the example dataset for a full explanation of target file format.
 
 ---
 

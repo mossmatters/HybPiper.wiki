@@ -6,33 +6,36 @@ This tutorial assumes that you have some experience executing programs from the 
 
 ## Test dataset
 
-**[Click this link](https://github.com/mossmatters/HybPiper/raw/develop/test_dataset/test_reads.fastq.tar.gz) to download the fastq files for the test dataset.** 
-
-**MJ**: to make this tutorial work with the conda installation we need to make sure the tar includes the other files, not just reads.
-
-
-**`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `*.fastq` files, representing the forward and reverse reads, generated on an Illumina MiSeq 2x300 platform. **Note**: If you cloned this git repository and do not have the "large file storage" add-on to `git`, the `test_reads_fastq.tar.gz` file in your repository will **NOT** be a real compressed archive. Please download the reads from the link above! 
-
-**`test_targets.fasta`** is a file containing the full coding sequence from 13 target genes based on the _Artocarpus_ probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*). For example, both of these sequences represent `gene002`:
+**[Click this link](https://github.com/mossmatters/HybPiper/raw/master/test_dataset.tar.gz) to download the files for the test dataset.** If you installed HybPiper by cloning the repository, the file `test_dataset.tar.gz` will already be in the repository directory. Extract the file by either double-clicking on it, or via a terminal using the command:
 
 ```
->Artocarpus-gene002
-ATGATGAAGCAGGACGCCACCAACGGCGGCGAGAACTGGGTGCGCGTGTGCGACACGTGC
-CGCTCGGCGGCGTGCACGGTTTACTGCCGCGCCGACTCGGCTTACCTCTGCGCCGGATGC
->Morus-gene002
-ATGATGAAGGAGGACACAAACGGGGGCAACTCCAGCAAGAACTGGGCGCGCGTGTGTGAC
-ACGTGCCGTTCCGCGGCGTGCGCGGTGTACTGCCGTGCCGACTCGGCGTACCTTTGCGCG
+tar -zxvf test_dataset.tar.gz
 ```
 
-Having multiple sources for each gene increases the likelihood that reads will map to the targets during the first phase. HybPiper then chooses the version with the best overall mapping score to serve as a reference for extracting coding sequences.
+The extracted directory `test_dataset` contains the following files:
 
-**`namelist.txt`** A file containing the list of sample names, one per line. While not required, this file will help run the main HybPiper script and post-processing scripts on multiple samples.
 
-**`run_hybpiper_test_dataset.sh`** This shell script contains a few of the examples we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by:
+- **`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `*.fastq` files, representing the forward and reverse reads, generated on an Illumina MiSeq 2x300 platform. 
 
-```
-./run_hybpiper_test_dataset.sh
-```
+- **`test_targets.fasta`** is a file containing the full coding sequence from 13 target genes based on the _Artocarpus_ probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*). For example, both of these sequences represent `gene002`:
+
+
+      >Artocarpus-gene002
+      ATGATGAAGCAGGACGCCACCAACGGCGGCGAGAACTGGGTGCGCGTGTGCGACACGTGC
+      CGCTCGGCGGCGTGCACGGTTTACTGCCGCGCCGACTCGGCTTACCTCTGCGCCGGATGC
+      >Morus-gene002
+      ATGATGAAGGAGGACACAAACGGGGGCAACTCCAGCAAGAACTGGGCGCGCGTGTGTGAC
+      ACGTGCCGTTCCGCGGCGTGCGCGGTGTACTGCCGTGCCGACTCGGCGTACCTTTGCGCG
+
+
+   Having multiple sources for each gene increases the likelihood that reads will map to the targets during the first phase. HybPiper then    chooses the version with the best overall mapping score to serve as a reference for extracting coding sequences.
+
+- **`namelist.txt`** A file containing the list of sample names, one per line. While not required, this file will help run the main HybPiper script and post-processing scripts on multiple samples.
+
+- **`run_hybpiper_test_dataset.sh`** This shell script contains a few of the example commands we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by:
+
+      ./run_hybpiper_test_dataset.sh
+
 
 All of the commands in the bash script will be covered in more detail in the following sections.
 
@@ -78,7 +81,7 @@ Here, we will employ a "while loop" to get the names of samples from the file `n
 
 ```
 while read name; 
-do hybpiper assemble -t test_targets.fa -r $name*.fastq --prefix $name --bwa;
+do hybpiper assemble -t_dna test_targets.fasta -r $name*.fastq --prefix $name --bwa;
 done < namelist.txt
 ```
 
@@ -118,7 +121,7 @@ This command will summarize target enrichment and gene recovery efficiency for a
 **Example Command Line:**
 
 ```
-hybpiper stats -t_dna test_targets.fa gene namelist.txt
+hybpiper stats -t_dna test_targets.fasta gene namelist.txt
 ```
 
 
@@ -132,13 +135,12 @@ A heatmap is one way to get a quick glance of the overall success of HybPiper in
 hybpiper recovery_heatmap seq_lengths.tsv
 ```
 
-This will plot a heatmap representing HybPiper's success at recovering genes at each locus, across all the samples. An image file in `*.png` formated called `heatmap.png` will be produced: 
+This will plot a heatmap representing HybPiper's success at recovering genes at each locus, across all the samples. An image file in `*.png` formated called `recovery_heatmap.png` will be produced: 
 
-![](img/test_dataset_recovery_heatmap.png)
+![recovery_heatmap](https://user-images.githubusercontent.com/55370301/167992665-6613659c-1c96-47f1-bd04-da79cc1baced.png)
 
-***FixMe:*** _Insert png heatmap image here._
 
-Each column is a gene, and each row is a sample. The darkness of shading in each cell represents the length of the sequence recovered, expressed as a percentage of the length of the target gene. In the test dataset, most genes worked very well, but it is easy to see at a glance that some samples did not work well (NZ874) and some genes did not work as well (gene022).
+Each column is a gene, and each row is a sample. The darkness of shading in each cell represents the length of the sequence recovered, expressed as a percentage of the length of the target gene. In the test dataset, most genes worked very well, but it is easy to see at a glance that some samples did not work well (NZ874) and some genes did not work as well (gene030).
 
 
 
@@ -161,8 +163,8 @@ You must specify whether you want the protein (aa) or nucleotide (dna) sequences
 
 If you ran Intronerate on these samples by providing the flag `--run_intronerate` to the `hybpiper assemble` command, you can also specify "supercontig" or "intron" to recover those sequences instead.
 
-By default, the command will output unaligned fasta files, one per gene, to the current directory. Alternativelty, you can specify an output directory by adding the parameter `--fasta_dir <your_output_directory_name>`.
+By default, the command will output unaligned fasta files, one per gene, to the current directory. Alternatively, you can specify an output directory by adding the parameter `--fasta_dir <your_output_directory_name>`.
 
 ## Introns and Paralogs
 
-We have prepared more in-depth discussions about [extracting introns](Introns) or [diagnosing putative paralogs](Paralogs) on separate pages.
+We have prepared more in-depth discussions about [extracting introns](https://github.com/mossmatters/HybPiper/wiki/Introns) or [diagnosing putative paralogs](https://github.com/mossmatters/HybPiper/wiki/Paralogs) on separate pages.

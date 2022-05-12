@@ -1,15 +1,13 @@
 # Full pipeline parameters
 
 - [Full pipeline parameters](#full-pipeline-parameters)
-  * [1.0 **`hybpiper assemble`**](##hybpiper-assemble)
-  * [2.0 **`hybpiper stats`**](#20----hybpiper-stats---)
-  * [3.0 **`hybpiper recovery_heatmap`**](#30----hybpiper-recovery-heatmap---)
-  * [4.0 **`hybpiper retrieve_sequences`**](#40----hybpiper-retrieve-sequences---)
-  * [5.0 **`hybpiper paralog_retriever`**](#50----hybpiper-paralog-retriever---)
-  * [6.0 **`hybpiper check_dependencies`**](#60----hybpiper-check-dependencies---)
-  * [7.0 **`hybpiper check_targetfile`**](#70----hybpiper-check-targetfile---)
-
-
+  * [1.0 **`hybpiper assemble`**](#10-hybpiper-assemble)
+  * [2.0 **`hybpiper stats`**](#20-hybpiper-stats)
+  * [3.0 **`hybpiper recovery_heatmap`**](#30-hybpiper-recovery_heatmap)
+  * [4.0 **`hybpiper retrieve_sequences`**](#40-hybpiper-retrieve_sequences)
+  * [5.0 **`hybpiper paralog_retriever`**](#50-hybpiper-paralog_retriever)
+  * [6.0 **`hybpiper check_dependencies`**](#60-hybpiper-check_dependencies)
+  * [7.0 **`hybpiper check_targetfile`**](#70-hybpiper-check_targetfile)
 
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where neccessary. The available subcommands can be viewed using the command `hybpiper --help` :

@@ -18,12 +18,12 @@ In scenario 1 (long paralogs detected), the criteria used to select the main seq
 HybPiper includes the post-processing command `hybpiper paralog_retriever` to recover coding sequences from alternative long paralogs. To run it on the test data, provide the `namelist.txt` file and the target_file (used to recover gene names):
 
 ```
-hybpiper paralog_retriever namelist.txt test_targets.fasta
+hybpiper paralog_retriever namelist.txt -t_dna test_targets.fasta
 ```
 
 The command will produce a number of output files/folders. These are:
 
-- **`paralog_report.tsv`**: a report file in tab-seperated-values format. Tabulates the number of paralogs for each gene and sample e.g.:
+- **`paralog_report.tsv`**: a report file in tab-separated-values format. Tabulates the number of sequences for each gene and sample (i.e. potential paralogs if > 1) e.g.:
 
     
     
@@ -36,7 +36,7 @@ The command will produce a number of output files/folders. These are:
 
 - **`paralog_heatmap.png`**: a heatmap visualisation of the `paralog_report.tsv` file, e.g.:
 
-![](https://i.imgur.com/LTXau3C.png)
+![paralog_heatmap](https://user-images.githubusercontent.com/55370301/167993983-931ba3cb-2e68-46e8-886a-4ca1a8fa000e.png)
 
 
 - **`paralogs_above_threshold_report.txt`**: a text report file that lists 1) The number and names of genes with paralogs in a minimum percentage of samples; 2) The number and names of samples that have paralogs in a minimum percentage of genes. By default, this percentage is set to zero, so all genes and samples with paralogs will be reported.
@@ -44,7 +44,7 @@ The command will produce a number of output files/folders. These are:
 - **`paralogs_all`**: a folder containing a `*.fasta` file for each sample/gene, containing paralog sequences of present, or the `*.FNA` sequence recovered by HybPiper is no paralogs were detected.
 
 
-- **`paralogs_no_chimeras`**: a folder containing a `*.fasta` file for each sample/gene as above, but with any putative chimeric `*.FNA` sequences removed.
+- **`paralogs_no_chimeras`**: a folder containing a `*.fasta` file for each sample/gene as above, but with any [putative chimeric](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences) `*.FNA` sequences removed.
 
 
 If many samples have more than one copy for many genes, it may indicate an ancient gene duplication. If one sample tends to have many copies, it may indicate it is a polyploid.
@@ -67,35 +67,32 @@ Are these two sequences paralogs or alleles? The best way to check is to use mul
 If you have `mafft` and `FastTree` installed, you can create the tree directly from a `*.paralogs_all.fasta` file using pipes:
 
 ```
-cat gene660_paralogs_all.fasta | mafft --auto - | FastTree -nt -gtr > gene660.paralogs.tre
+cat gene074_paralogs_all.fasta | mafft --auto - | FastTree -nt -gtr > gene074.paralogs.tre
 ```
 
+![gene074 paralogs tre](https://user-images.githubusercontent.com/55370301/167997869-994e9f7e-e6c7-43b4-8c7f-833d99fc721a.png)
 
-***FixMe:*** _None of the genes now return a toplogy like that in the original figure below i.e. multiple genes with 'paralogs' that group together. There are one or two trees with a 'paralog' pair that groups together - sufficient?_
-
-TREE FIGURE HERE
-
-From the tree above (plotted using FigTree), you can see that for each species, the two sequences recovered form a clade. This means there is no evidence of an ancient duplication event for this gene. There may be another explanation for why HybPiper commonly found two competing sequences, such as alleles. For phylogenetics, choosing the `main` sequence for each species is sufficient. 
+From the tree above (plotted using FigTree), you can see that for species NZ874, the two sequences recovered for gene074 form a clade. This means there is no evidence of an ancient duplication event for this gene. There may be another explanation for why HybPiper found two competing sequences, such as alleles. For phylogenetics, choosing the `main` sequence is sufficient. 
 
 Other genes have more complicated histories: 
 
 ```
-cat gene660_paralogs_all.fasta | mafft --auto - | FastTree -nt -gtr > gene660.paralogs.tre
+cat gene006_paralogs_all.fasta | mafft --auto - | FastTree -nt -gtr > gene006.paralogs.tre
 ```
 
-![](https://i.imgur.com/aF2p4K7.png)
+![gene006](https://user-images.githubusercontent.com/55370301/167997471-cca1dc09-7fba-4d4a-9292-dd4a71ce40ac.png)
 
 
 We see that there are two distinct clades of sequences, sister to a clade of the outgroups (NZ874, EG30, and NZ281). The `.main` sequences form one clade, suggesting that this gene had an ancestral duplication within the outgroup. 
 
-Cases like the one above were common in the *Artocarpus* data on which the test dataset is based. By investigating each gene tree, it is possible to delineate which sequence is appropraite for phylogenetics. However, some samples may be missing one or both copies of the duplicated gene. Although the genes may really be lost, it is also possible that HybPiper was not able to recover both copies. 
+Cases like the one above were common in the *Artocarpus* data on which the test dataset is based. By investigating each gene tree, it is possible to delineate which sequence is appropriate for phylogenetics. However, some samples may be missing one or both copies of the duplicated gene. Although the genes may really be lost, it is also possible that HybPiper was not able to recover both copies. 
 
-To test this possibility, one option is to create a new target file for HybPiper that includes examples of both copies. HybPiper will map reads against each copy separately, treating them as separate loci. For the *Artocarpus* dataset, this allowed us to nearly double the number of "loci" for phylogenetics! 
+To test this possibility, one option is to create a new target file for HybPiper that includes examples of both copies. HybPiper will map reads against each copy separately, treating them as separate loci. For the *Artocarpus* [dataset](https://academic.oup.com/sysbio/article/70/3/558/5911134), this allowed us to nearly double the number of "loci" for phylogenetics! 
 
 
 
 ## Scenerio 1: paralogs warning by contig depth
 
-In scenario 2, paralog warning are produced when the set of sequences extracted from SPAdes contigs has a depth greater than 1 across a given percentage length (default 75%) of the reference sequence for that gene/sample. This warning is useful as it provides an indication that paralogs might be present for the given gene/sample, without the requirement that SPAdes has assembled each paralog into an almost full-length contig. The latter scenario is unlikely if your target genes contain long introns, meaning that long paralog warnings would nor be produced even though paralogs are present in your dataset for that gene/sample.
+In scenario 2, paralog warning are produced when the set of sequences extracted from SPAdes contigs has a depth greater than 1 across a given percentage length (default 75%) of the reference sequence for that gene/sample. This warning is useful as it provides an indication that paralogs might be present for the given gene/sample, without the requirement that SPAdes has assembled each paralog in to an almost full-length contig. The latter scenario is unlikely if your target genes contain long introns, meaning that long paralog warnings would not be produced even though paralogs are present in your dataset for that gene/sample.
 
 Note that for paralog warning based on sequence depth, **no sequences are written to file**. This is because there is currently no way to definitively group contigs containing partial gene sequences into single-paralog clusters for concatenation. Please let us know if you can think of a way!

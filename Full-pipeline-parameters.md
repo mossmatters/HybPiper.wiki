@@ -139,7 +139,7 @@ This parameter can be used to run per-sample/gene assemblies using SPAdes in MDA
 
 **`--timeout_assemble`**
 
-In some situations SPAdes assembly for some genes can take a very long time; this is often due to the presence of many (i.e. millions) of low-complexity reads mapping to a given gene. While this situation should be avoided (see [here]() for discussion and recommendations), the `--timeout_assemble` parameter can also be used to provide a time limit for SPAdes assembly. Any SPAdes assembly that is taking longer than the a percentage value provided to the paramters (e.g. `--timeout_assemble 200`) will be stopped, and no sequences will be recovered for that gene.     
+In some situations SPAdes assembly for some genes can take a very long time; this is often due to the presence of many (i.e. millions) of low-complexity reads mapping to a given gene. While this situation should be avoided (see [here]() for discussion and recommendations), the `--timeout_assemble` parameter can also be used to provide a time limit for SPAdes assembly. Any SPAdes assembly that is taking longer than a percentage value of the average gene assembly time (e.g. `--timeout_assemble 200`) will be stopped, and no sequences will be recovered for that gene.     
 
 
 **`--timeout_exonerate_contigs`**

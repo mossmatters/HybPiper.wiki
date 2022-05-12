@@ -67,6 +67,8 @@ optional arguments:
                         Start the pipeline from the given step. Note that this relies on the presence of output files for previous steps, produced by a
                         previous run attempt. Default is map_reads
   --cpu CPU             Limit the number of CPUs. Default is to use all cores available.
+  --distribute_hi_mem   Distributing and writing reads to individual gene directories will be 40-50 percent faster, but can use orders of magnitude more
+                        memory/RAM with large input files (see wiki)
   --evalue EVALUE       e-value threshold for blastx hits, default: 0.0001
   --max_target_seqs MAX_TARGET_SEQS
                         Max target seqs to save in BLASTx search, default: 10
@@ -134,6 +136,10 @@ By default, HybPiper performs per-sample/gene assemblies using SPAdes with the p
 
 This parameter can be used to run per-sample/gene assemblies using SPAdes in MDA (single-cell) mode, i.e. supplying SPAdes with the flag `--sc`.  This setting provides uneven coverage optimisation implemented for single-cell data, which can also assist with the uneven coverage that can result from target-catpure sequencing approaches. As for the `--cov_cutoff` setting above, using the `--single_cell_assembly` flag can result in a) longer contigs for many samples/genes, and/or b) contigs being generated for some samples/genes that previously had none. However, `--sc` mode tends to produce many more contigs that standard mode for each gene, and this can sometimes result in the introduction of incorrect sequence in the gene sequences output by HybPiper. Therefore, we currently only reccommend running HybPiper with the `--single_cell_assembly` flag if essential genes are not recovered using the default SPAdes assembly, and that users **manually examine** the sequence output. 
 
+**`--distribute_hi_mem`**
+
+Using this flag can speed up the distribution of mapped reads to per-gene fasta files by ~40-50%, but can use more memory/RAM. 
+
 
 **`--timeout_assemble`**
 
@@ -180,7 +186,7 @@ HybPiper implements a work-in-progress method to detect such putative chimeras. 
 
 **`--chimeric_stitched_contig_edit_distance`**, **`--chimeric_stitched_contig_discordant_reads_cutoff`**, **`--bbmap_memory`**, **`--bbmap_subfilter`** and **`--bbmap_threads`**
 
-...are described [here].
+...are described [here](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences).
 
 **Note:** The HybPiper command `hybpiper paralog_retriever` will create two folders, one with all "main" and paralog sequences, and one without any putative chimeric sequences. The default folder names are `paralogs_all` and `paralogs_no_chimeras`, respectively; these name can be user-specified. 
 

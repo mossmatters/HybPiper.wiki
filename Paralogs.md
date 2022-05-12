@@ -90,11 +90,6 @@ We see that there are two distinct clades of sequences, sister to a clade of the
 
 Cases like the one above were common in the *Artocarpus* data on which the test dataset is based. By investigating each gene tree, it is possible to delineate which sequence is appropraite for phylogenetics. However, some samples may be missing one or both copies of the duplicated gene. Although the genes may really be lost, it is also possible that HybPiper was not able to recover both copies. 
 
-
-***FixMe:*** _Matt - would you still recommend the approach described below?_
-**MJ** I think so, [it is now published](https://academic.oup.com/sysbio/article/70/3/558/5911134) and we could cite it.
-
-
 To test this possibility, one option is to create a new target file for HybPiper that includes examples of both copies. HybPiper will map reads against each copy separately, treating them as separate loci. For the *Artocarpus* dataset, this allowed us to nearly double the number of "loci" for phylogenetics! 
 
 

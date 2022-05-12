@@ -1,18 +1,19 @@
-# Welcome to the HybPiper Tutorial!
+# Welcome to the HybPiper tutorial!
 
 The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running HybPiper. The tutorial uses a test dataset that is a subset of real Illumina data from an enriched library.
 
 This tutorial assumes that you have some experience executing programs from the command line on a UNIX-like system. If you would like to learn more about the command line, or need a refresher, you can find a [command line tutorial here](https://github.com/mossmatters/introToCmdLine/blob/master/introToCmdLine.pdf).
 
-## Test Dataset
+## Test dataset
 
-**[Click this link](https://github.com/mossmatters/HybPiper/raw/develop/test_dataset/test_reads.fastq.tar.gz) to download the fastq files for the test dataset.** Save it to the `test_dataset` directory.
+**[Click this link](https://github.com/mossmatters/HybPiper/raw/develop/test_dataset/test_reads.fastq.tar.gz) to download the fastq files for the test dataset.** 
 
-in the HybPiper package downloaded from the repository, in the `test_dataset` directory:
+**MJ**: to make this tutorial work with the conda installation we need to make sure the tar includes the other files, not just reads.
 
-**`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `fastq` files, representing the forward and reverse read, generated on an Illumina MiSeq 2x300 platform. **Note**: If you cloned this git repository and do not have the "large file storage" add-on to git, the `test_reads_fastq.tar.gz` file in your repository will **NOT** be a real compressed archive. Please download the reads from the link above! 
 
-**`test_targets.fasta`** is a file containing the full coding sequence from 13 target genes based on the Artocarpus probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*). For example, both of these sequences represent `gene002`:
+**`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `*.fastq` files, representing the forward and reverse reads, generated on an Illumina MiSeq 2x300 platform. **Note**: If you cloned this git repository and do not have the "large file storage" add-on to `git`, the `test_reads_fastq.tar.gz` file in your repository will **NOT** be a real compressed archive. Please download the reads from the link above! 
+
+**`test_targets.fasta`** is a file containing the full coding sequence from 13 target genes based on the _Artocarpus_ probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*). For example, both of these sequences represent `gene002`:
 
 ```
 >Artocarpus-gene002
@@ -27,132 +28,141 @@ Having multiple sources for each gene increases the likelihood that reads will m
 
 **`namelist.txt`** A file containing the list of sample names, one per line. While not required, this file will help run the main HybPiper script and post-processing scripts on multiple samples.
 
-**`run_tests.sh`** This shell script contains a few of the examples we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by:
+**`run_hybpiper_test_dataset.sh`** This shell script contains a few of the examples we will cover in this tutorial. The script can be run from within the `test_dataset` directory simply by:
 
-`./run_tests.sh`
+```
+./run_hybpiper_test_dataset.sh
+```
 
 All of the commands in the bash script will be covered in more detail in the following sections.
 
 ## Running HybPiper
 
-First, change directories to the `test_dataset` directory. Uncompress the read files using `tar`:
+Uncompress the read files using the `tar` utility command:
 
-`tar -zxvf test_reads_fastq.tar.gz`
+```
+tar -zxvf test_reads_fastq.tar.gz
+```
 
-This will generate 18 FASTQ files in your current directory, representing the forward and reverse Illumina reads for nine samples.
+This will generate 18 `*.fastq` files in your current directory, representing the forward and reverse Illumina reads for nine samples.
 
-The main script of HybPiper is `reads_first.py`. HybPiper needs sequencing reads and a file containing the target coding sequences, in either amino acid or nucleotides. 
+The main command of HybPiper is `hybpiper assemble`. HybPiper needs sequencing reads and a file containing the target coding sequences, in either amino-acid or nucleotides format. 
 
 HybPiper is run separately for each sample, and generates a directory that contains all of the output files, organized by gene. 
 
 Run this command from the `test_dataset' directory:
 
-`../reads_first.py -b test_targets.fasta -r NZ281_R*_test.fastq --prefix NZ281 --bwa`
+```
+hybpiper assemble -t_dna test_targets.fasta -r NZ281_R*_test.fastq --prefix NZ281 --bwa
+```
 
-Using the wild card (asterisk) saves some typing and instructs HybPiper to use both the R1 (forward) and R2 (reverse) read files. The `--prefix` flag will be the name of the directory genreated by HybPiper, as well as the identifier for all sequences generated. The `--bwa` flag is required when the target file contains nucleotide sequences. 
+Using the wild card (asterisk) saves some typing and instructs HybPiper to use both the R1 (forward) and R2 (reverse) read files. The `--prefix` flag will be the name of the directory generated by HybPiper, as well as the identifier for all sequences generated. The `--bwa` flag is required when the target file contains nucleotide sequences. 
 
 HybPiper will generate coding sequences and translated proteins from the sequencing reads in three phases:
 
-1. **Read Mapping**. BLASTX is used if the targets are amino acid sequences, and BWA is used if the targets are nucleotide sequences. Sequencing reads that map to each gene are sorted into separate directories. Liberal parameters for mapping quality are used to ensure the maximum number of reads are used for contig assembly.
-2. **Contig assembly**. Each gene is assembled separately from the pool of reads identified in the first step. Assembly is conducted using SPAdes, which automatically detects the best k-mer values to use. If one or more k-mer values fails (usually due to lack of depth), HybPiper re-runs SPAdes with smaller k-mer values.
-3. **Coding Sequence Extraction** First, HybPiper uses Exonerate to align the contigs to the appropriate target sequence. Next, the contigs are sorted according to their alignment position. If there is one contig that represents the entire aligned portion, it is chosen. Otherwise, a set of selection criteria are applied, including length of alignment to the target locus, percent identity between the contig and the target, and depth of coverage. 
+1. **Read Mapping**. BLASTx or DIAMOND is used if the targets are amino-acid sequences, and BWA is used if the targets are nucleotide sequences. Sequencing reads that map to each gene are sorted into separate gene directories. Liberal parameters for mapping quality are used to ensure the maximum number of reads are used for contig assembly.
+2. **Contig assembly**. Each gene is assembled separately from the pool of reads identified in the first step. Assembly is conducted using SPAdes, which automatically detects the best k-mer values to use. If one or more k-mer values fails (usually due to lack of read depth), HybPiper re-runs SPAdes with smaller k-mer values.
+3. **Coding Sequence Extraction** First, HybPiper uses Exonerate to align the contigs to the appropriate target sequence, and coding sequences (i.e. exons) are extracted. Next, the coding sequences are sorted according to their alignment position. If there is one sequence that represents the entire aligned portion, it is chosen. Otherwise, a set of selection criteria are applied, including length of alignment to the target locus, percent identity between the coding sequence and the target, and depth of coverage. 
 
-Briefly, if two contigs have non-overlapping alignments to the reference, they are combined into a "supercontig" and Exonerate is run again, for more accurate detection of intron boundaries. If two contigs have similar alignment to the target sequence, the contig with the longer alignment is chosen. If two contigs have identical alignment positions, but one contig has a much greater depth of coverage (10x more by default), it is chosen. If they both have similar depth, the contig with the greater percent identity to the target is chosen.
+Briefly, if two coding sequences have non-overlapping alignments to the reference, they are combined into a "stitched-contig". If two contigs have similar alignments to the target sequence, the contig with the longer alignment is chosen. If two contigs have identical alignment positions, but one contig has a much greater depth of coverage (10x more by default), it is chosen. If they both have similar depth, the contig with the greater percent identity to the target is chosen.
+
 
 ---
-## Running Multiple Samples
+## Running multiple samples
+
+**`hybpiper assemble`**
 
 Although HybPiper is set up to run on each sample separately, if the input files are organized and named appropriately, it is easy to set up and run HybPiper on multiple samples consecutively.
 
-Here, we will employ a "while loop" to get the names of samples from a file `namelist.txt` and use that name as a variable to access the names of read files and set the `--prefix` flag. From the `test_dataset` directory:
+Here, we will employ a "while loop" to get the names of samples from the file `namelist.txt`, and use that name as a "variable" to access the names of read files and set the `--prefix` flag. From the `test_dataset` directory, run the command:
 
 ```
 while read name; 
-do ../reads_first.py -b test_targets.fa -r $name*.fastq --prefix $name --bwa
+do hybpiper assemble -t test_targets.fa -r $name*.fastq --prefix $name --bwa;
 done < namelist.txt
 ```
-This should take only a few minutes to run through every sample. The "while loop" syntax and the `namelist.txt` file will also be used for other post-processing scripts later in the tutorial.
 
-## Visualizing Results
+It should only take a few minutes to run through every sample. The "while loop" syntax and the `namelist.txt` file will also be used for other post-processing commands later in the tutorial.
 
-A heatmap is one way to get a quick glance of the overall success of HybPiper in recovering coding sequences. To generate the heatmap, we first need to collect the length of coding sequence recovered by HybPiper for each gene and sample. This uses the script `get_seq_lengths.py`:
 
-`python ../get_seq_lengths.py test_targets.fasta namelist.txt dna > test_seq_lengths.txt`
+## Summary statistics
 
-The first line of `test_seq_lengths.txt` has the names of each gene. The second line has the length of the target gene, averaged over each "source" for that gene. The rest of the lines are the length of the sequence recovered by HybPiper for each gene. If there was no sequence for a gene, a 0 is entered.
+**`hybpiper stats`**
 
-To use the heatmap script `gene_recovery_heatmap.R`, open the script in an interactive R session (for example, using RStudio). You will need to install two R packages, `gplots` and `heatmap.plus`. On the sixth line of the script, enter the full path to your `test_seq_lengths.txt` file, and then execute the entire script.
+This command will summarize target enrichment and gene recovery efficiency for a set of samples. The output is a two tables in tab-separated-values (`*.tsv`) format. These are:
 
-This should plot a heatmap representing HybPiper's success at recovering genes at each locus, across all the samples. 
+1) `seq_lengths.tsv`. This table lists the length of coding sequence recovered by HybPiper for each gene and sample. The first line of `seq_lengths.tsv` has the column header 'Species' followed by the names of each gene. The second line has the column header 'MeanLength' followed by the length of the target gene, averaged over each "source" for that gene. The rest of the lines are the length of the sequence recovered by HybPiper for each gene. If there was no sequence for a gene, a 0 is present.
+2) `hybpiper_stats.tsv`. This table lists one sample per line and the following statistics:
+
+
+| ColumnName | Description |
+| -------- | -------- |
+| Name     | Sample name corresponding to the parameter `--prefix` or generated from read files.     |
+| NumReads     | Total number of input reads in the `*.fastq` files provided.     |
+| ReadsMapped     | Total number of input reads that mapped to sequences in the target file.     |
+| PctOnTarget     | Percentage of reads in the input `*.fastq` files that mapped to sequences in the target file.     |
+| GenesMapped     | Number of genes in the target file that had reads mapped to their representative sequence(s).     |
+| GenesWithContigs     | From genes with mapped reads, the number of genes for which SPAdes assembled contigs.     |
+| GenesWithSeqs     | From genes with SPAdes contigs, the number of genes that had coding sequences extracted after Exonerate searches of contigs vs the target file reference sequence.     |
+| GenesAt25pct     | Number of genes with sequences > 25% of the mean target length. |
+| GenesAt50pct     | Number of genes with sequences > 50% of the mean target length. |
+| GenesAt75pct     | Number of genes with sequences > 75% of the mean target length. |
+| GenesAt150pct    | Number of genes with sequences > 150% of the mean target length.|
+| ParalogWarningsLong     | Number of genes that had more than one coding sequence extracted from different contigs by Exonerate searches, each covering more than 75% (default) the length of the selected target file reference sequence.     |
+| ParalogWarningsDepth     | Number of genes where the coverage depth of coding sequences extracted by Exonerate was >1 for 75% (default) the length of the selected target file reference sequence. Coding sequences can be of any length.    |
+| GenesWithoutStitchedContigs     | Number of genes with sequence derived from a single SPAdes contig.     |
+| GenesWithStitchedContigs    | Number of genes with sequence derived from multiple SPAdes contigs.     |
+| GenesWithStitchedContigsSkipped  | Number of genes for which stitched contig creation was skipped (i.e. if the flag `--no_stitched_contig` was provided to the command `hybpiper assemble`).     |
+
+
+**Example Command Line:**
+
+```
+hybpiper stats -t_dna test_targets.fa gene namelist.txt
+```
+
+
+## Visualizing results
+
+**`hybpiper recovery_heatmap`**
+
+A heatmap is one way to get a quick glance of the overall success of HybPiper in recovering coding sequences. To generate the heatmap, we can use the `seq_lengths.tsv` produced by the previous `hybpiper stats` command. Supply this file to the `hybpiper recovery_heatmap` command using: 
+
+```
+hybpiper recovery_heatmap seq_lengths.tsv
+```
+
+This will plot a heatmap representing HybPiper's success at recovering genes at each locus, across all the samples. An image file in `*.png` formated called `heatmap.png` will be produced: 
 
 ![](img/test_dataset_recovery_heatmap.png)
 
-Each column is a gene, and each row is a sample. The darkness of shading in each cell represents the length of the sequence recovered, expressed as a percentage of the length of the target gene. In the test dataset, most genes worked very well, bu it is easy to see at a glance that some samples did not work well (NZ874) and some genes did not work as well (gene022).
+***FixMe:*** _Insert png heatmap image here._
 
-## Summary Statistics
-
-`hybpiper_stats.py`
-
-This script will summarize target enrichment and gene recovery efficiency for a set of samples. The output is a text file with one sample per line and the following statistics:
-
-- Number of reads
-- Number of reads on target
-- Percent reads on target
-- Number of genes with reads
-- Number of genes with contigs
-- Number of genes with sequences
-- Number of genes with sequences > 25% of the target length
-- Number of genes with sequences > 50% of the target length
-- Number of genes with sequences > 75% of the target length
-- Number of genes with sequences > 150% of the target length
-- Number of genes with paralog warnings
-
-**NOTE**: The number of reads and percent reads on target will only be reported if mapping was done using BWA.
-
-**Example Command Line**
-
-`python hybpiper_stats.py test_seq_lengths.txt namelist.txt > test_stats.txt`
+Each column is a gene, and each row is a sample. The darkness of shading in each cell represents the length of the sequence recovered, expressed as a percentage of the length of the target gene. In the test dataset, most genes worked very well, but it is easy to see at a glance that some samples did not work well (NZ874) and some genes did not work as well (gene022).
 
 
-## Retrieving Sequences
 
-`retrieve_sequences.py`
 
-This script fetches the sequences recovered from the same gene for many samples and generates an unaligned multi-FASTA file for each gene. 
+## Retrieving sequences
 
-This script will get the sequences generated from multiple runs of the HybPiper (reads_first.py).
-Have all of the runs in the same directory (sequence_dir). 
-It retreives all the gene names from the target file used in the run of the pipeline.
+**`hybpiper retrieve_sequences`**
 
-#### Example Command Line
+This command fetches the sequences recovered for the same gene from multiple samples and generates an unaligned multi-FASTA file for each gene. Alternatively, it can be used to recover sequences from a single sample in a single multi-FASTA file. In this tutorial we will carry out the former task.
 
-`python ../retrieve_sequences.py test_targets.fasta . dna`
+Make sure all your sample runs are in the same directory. The command will retrieve all unique gene names from the target file used in the run of the pipeline.
+
+**Example command Line:**
+
+```
+hybpiper retrieve_sequences dna -t_dna test_targets.fasta --sample_names namelist.txt
+```
 
 You must specify whether you want the protein (aa) or nucleotide (dna) sequences.
 
-If you ran `intronerate.py` on these samples, you can also specify "supercontig" or "intron" to recover those sequences instead.
+If you ran Intronerate on these samples by providing the flag `--run_intronerate` to the `hybpiper assemble` command, you can also specify "supercontig" or "intron" to recover those sequences instead.
 
-The script will output unaligned fasta files, one per gene, to the current directory.
+By default, the command will output unaligned fasta files, one per gene, to the current directory. Alternativelty, you can specify an output directory by adding the parameter `--fasta_dir <your_output_directory_name>`.
 
 ## Introns and Paralogs
 
 We have prepared more in-depth discussions about [extracting introns](Introns) or [diagnosing putative paralogs](Paralogs) on separate pages.
-
-## Cleaning up
-
-Optional utilities after running the pipeline for multiple assemblies: 
-
-**NOTE**: for these utilities to work, the files must be in the same directory hierarchy created by the pipeline. (i.e. `species/sequences/FAA/` and `species/sequences/FNA/`)
-
-###`cleanup.py`
-
-HybPiper generates a lot of output files. Most of these can be discarded after the run. This script handles deleting unnecessary files, and can reduce the size of the directory created by HybPiper by 75%.
-
-#### Example Command Line
-
-```
-python ../cleanup.py EG30
-```
-
-By default the script will delete all the files generated by Spades. Other options may be added in the future.
-

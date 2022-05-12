@@ -11,17 +11,17 @@ If the flag `--run_intronerate` is provided when running the command `hybpiper a
 **Example command:**
 
 ```
-hybpiper assemble -t test_targets.fasta -r NZ281_R*_test.fastq --prefix NZ281 --bwa --run_intronerate 
+hybpiper assemble -t_dna test_targets.fasta -r NZ281_R*_test.fastq --prefix NZ281 --bwa --run_intronerate 
 ```
 	
 Alternatively, if you have already run the `hybpiper assemble` command without the `--run_intronerate` flag, you can use the following command to run only the final stage of the pipeline (including intron and supercontig recovery ):
 
 ```
-hybpiper assemble -t test_targets.fasta -r NZ281_R*_test.fastq --prefix NZ281 --bwa --run_intronerate --no-blast --no-distribute --no-assemble
+hybpiper assemble -t_dna test_targets.fasta -r NZ281_R*_test.fastq --prefix NZ281 --bwa --run_intronerate --start_from exonerate_contigs
 ```
 
 **NOTES**: 
 
-1) The supercontig can contain mutiple SPAdes contigs that have been concatenated. Ideally these will contain genuine exon and intron (or intergenic sequence) sequences only. However, the sequence might also partly comprise mis-assembled contigs. While it may be difficult to tell whether the sequence is "real" from a single sample, I recommend using `--run_intronerate` on several samples. Then, extract the supercontig sequences with `hybpiper retrieve_sequences` and align them. Sequences that appear in only one sample are probably from mis-assembled contigs and may be trimmed, for example using the program Trimal. 
+1) The supercontig can contain mutiple SPAdes contigs that have been concatenated. Ideally these will contain genuine exon and intron (or intergenic sequence) sequences only. However, the sequence might also partly comprise mis-assembled contigs. While it may be difficult to tell whether the sequence is "real" from a single sample, we recommend using `--run_intronerate` on several samples. Then, extract the supercontig sequences with `hybpiper retrieve_sequences` and align them. Sequences that appear in only one sample are probably from mis-assembled contigs and may be trimmed, for example using the program Trimal. 
 
-2) Intron sequences recovered by using the `--run_intronerate` flag correspond to regions in the supercontig that Exonerate has annotated as 'intron'. As Exonerate hits begin and end with exon hits against an exon-only target file sequence, this means that only intron sequences that occur between identified exons will be recovered. That is, sequence upstream of the first exon and downstream of the last exon will not be annotated, and will not appear in the `inronerate.gff` file found within each gene directory. These unannotated regions might be exonic (i.e. if the target protein used in Exonerate searches was shorter than the exonic regions assembled in SPAdes contigs) or intronic (but not detected for reasons described above). 
+2) Intron sequences recovered using the `--run_intronerate` flag correspond to regions in the supercontig that Exonerate has annotated as 'intron'. As Exonerate hits begin and end with exon hits against an exon-only target file sequence, this means that only intron sequences that occur between identified exons will be recovered. That is, sequence upstream of the first exon and downstream of the last exon will not be annotated, and will not appear in the `inronerate.gff` file found within each gene directory. These unannotated regions might be exonic (i.e. if the target protein used in Exonerate searches was shorter than the exonic regions assembled in SPAdes contigs) or intronic (but not detected for reasons described above). 

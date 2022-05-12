@@ -45,7 +45,7 @@ HybPiper uses target sequences to first sort the reads and then extract exon seq
 If you are using HybPiper on data generated using HybSeq, the target file should contain the full-length reference sequences for each gene, *NOT* the probe sequences.
 
 
-**IMPORTANT: If you are using BLAST or DIAMOND to map reads to targets, you need a PROTEIN target file. If you are using BWA, you need a NUCLEOTIDE target file. If you supply a nucleotide target file but omit the flag `--bwa`, HybPiper will translate your target file and map reads to targets using BLAST**
+**IMPORTANT: If you are using BLAST or DIAMOND to map reads to targets, you need a PROTEIN target file. If you are using BWA, you need a NUCLEOTIDE target file. If you supply a nucleotide target file but omit the flag `--bwa`, HybPiper will translate your target file and map reads to targets using BLAST.**
 
 
 Construct a "target file" of protein sequences in FASTA format. It is ok to have more than one "source sequence" per target (e.g. orthologs from different species). 

@@ -1,4 +1,23 @@
-[TOC]
+- [1.0 `hybpiper assemble`](#10-hybpiper-assemble)
+  * [Base Directory](#base-directory)
+  * [Base Directory -> Gene Directory](#base-directory---gene-directory)
+  * [Base Directory -> Gene Directory -> SPAdes Directory](#base-directory---gene-directory---spades-directory)
+  * [Base Directory -> Gene Directory -> Exonerate Directory](#base-directory---gene-directory---exonerate-directory)
+  * [Base Directory -> Gene Directory -> Exonerate Directory -> Sequences Directory](#base-directory---gene-directory---exonerate-directory---sequences-directory)
+  * [Base Directory -> Gene Directory -> Exonerate Directory -> Paralogs Directory](#base-directory---gene-directory---exonerate-directory---paralogs-directory)
+  * [Base Directory -> Gene Directory -> Exonerate Directory -> Intronerate Directory](#base-directory---gene-directory---exonerate-directory---intronerate-directory)
+- [2.0 `hybpiper stats`](#20-hybpiper-stats)
+  * [Parent Directory](#parent-directory)
+- [3.0 `hybpiper retrieve_sequences`](#30-hybpiper-retrieve_sequences)
+  * [Parent Directory](#parent-directory-1)
+  * [Optional sequence directory](#optional-sequence-directory)
+- [4.0 `hybpiper paralog_retriever`](#40-hybpiper-paralog_retriever)
+  * [Parent Directory](#parent-directory-2)
+- [5.0 `hybpiper recovery_heatmap`](#50-hybpiper-recovery_heatmap)
+  * [Parent Directory](#parent-directory-3)
+- [6.0 `hybpiper check_dependencies`](#60-hybpiper-check_dependencies)
+- [7.0 `hybpiper check_targetfile`](#70-hybpiper-check_targetfile)
+
 
 ## 1.0 `hybpiper assemble`
 
@@ -42,7 +61,7 @@ The gene directories will be named according the unique gene names present in th
 - **`<gene_name>_spades`**. The directory produced by the SPAdes assembler for the given gene/sample. See below for details.
 
 
-### Base Directory -> Gene Directory -> SPAdes directory
+### Base Directory -> Gene Directory -> SPAdes Directory
 The SPAdes assembly directory is produced by the SPAdes assembler; in this case it will have a prefix corresponding to the given gene name, i.e. `<gene_name>_spades`. This directory will **only be present** if the flag `--keep_intermediate_files` was provided to the command `hybpiper assemble`; default behaviour is to delete the directory after processing. It contains standard SPAdes output files and folders as described [here](https://github.com/ablab/spades#spades-output). 
 
  

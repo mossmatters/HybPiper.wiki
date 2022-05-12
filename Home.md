@@ -2,6 +2,7 @@
 
 Welcome to the HybPiper wiki! These documents will cover more in depth installation instructions and tutorials for different ways to use HybPiper.
 
+
 [Installation](Installation)
 
 [Tutorial with Test Data](Tutorial)
@@ -10,7 +11,13 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 [Recovering Introns](Introns)
 
-[Troubleshooting: Common Issues](Issues)
+[Full pipeline parameters](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters)
+
+[Results and output files](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files)
+
+[Detecting putative chimeric loci sequences](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences)
+
+[Troubleshooting, common issues, and recommendations](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations)
 
 [Running HybPiper On a Cluster](HPC)
 

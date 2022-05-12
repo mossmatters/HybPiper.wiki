@@ -4,6 +4,8 @@ HybPiper can be installed a number of different ways:
 
 #### 1)    Installation using conda (strongly recommended)
 
+If you don't already have conda installed, see [here](https://docs.conda.io/en/latest/miniconda.html) for instructions on downloading and installing miniconda.
+
 To avoid issues with incompatible conda package versions, we strongly recommend creating a new conda environment for HybPiper, e.g.:
 
 ```
@@ -37,9 +39,7 @@ You should then be able run run the command `hybpiper` or `hybpiper --help`.
 
 #### 2)    Manual installation of pipeline and dependencies
 
-If you prefer, you can manually install the HybPiper dependencies (see below), and then manually install HybPiper. By default, HybPiper will check for the presence of all dependencies when the command `hybpiper assemble` is run. Alternatively, you can run the command `hybpiper check_dependencies` to check dependencies without running the assemble pipeline. 
-
-Once the dependencies are installed and in your `$PATH`, clone the HybPiper repository from GitHub:
+If you prefer, you can manually install the HybPiper [dependencies](#Dependencies), and then manually install HybPiper. Once the dependencies are installed and in your `$PATH`, clone the HybPiper repository from GitHub:
 
 ```
 git clone https://github.com/mossmatters/HybPiper.git
@@ -85,8 +85,7 @@ You should then be able run the command `hybpiper` or `hybpiper --help`.
 
 ## Check installation
 
-
-You can check the installation by executing the command:
+By default, HybPiper will check for the presence of all dependencies when the command `hybpiper assemble` is run. Alternatively, you can run the following command to check dependencies without running the assemble pipeline:
 
 ```
 hybpiper check_dependencies

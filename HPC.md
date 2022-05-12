@@ -1,3 +1,5 @@
+# HPC
+
 ## Running HybPiper On a Cluster
 
 Using a High Performance Computing Cluster (HPCC) will greatly reduce the time required to run HybPiper. 
@@ -6,7 +8,7 @@ Using a High Performance Computing Cluster (HPCC) will greatly reduce the time r
 
 Ensure the necessary dependencies have been installed. Whether the dependencies were installed locally or by a systems administrator, make sure the executables and Python packages are accessible in your `$PATH`. One way to check is by running:
 
-`reads_first.py --check-depend`
+`hybpiper --check_dependencies`
 
 It is a good idea to test this both interactively (on the Head Node) and via a job submission script. 
 
@@ -25,7 +27,7 @@ Check with your HPCC System Administrator to see how to best utilize local stora
 
 #### Torque/PBS
 
-This script is written for the Torque/PBS Queuing System. It uses `$TMPDIR` to temporarily store the files. HybPiper is run sequentially on the sample names listed in `namelist.txt`. The output from one sample is copied to user storage and deleted before the next sample begins. The script requests a node with 12 free processors.
+This script is written for the Torque/PBS Queuing System. It uses `$TMPDIR` to temporarily store the files. HybPiper is run sequentially on the sample names listed in `namelist.txt`. The output from one sample is copied to user storage (`/home/username/hybpiper_results`) and deleted before the next sample begins. The script requests a node with 12 free processors.
 
 ```
 #!/bin/bash
@@ -39,10 +41,10 @@ cd $TMPDIR
 
 while read samplename
 do
-/path/to/HybPiper/reads_first.py \
+hybpiper assemble \
    -r "/home/username/reads/$samplename_R1.fastq" \
    "/home/username/reads/$samplename_R1.fastq" \
-   -b /home/username/targets.fasta \
+   -t /home/username/targets.fasta \
    --bwa \
    --prefix $samplename \
    --cpu 12

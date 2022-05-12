@@ -1,7 +1,7 @@
 # Full pipeline parameters
 
 - [Full pipeline parameters](#full-pipeline-parameters)
-  * [1.0 **`hybpiper assemble`**](#10----hybpiper-assemble---)
+  * [1.0 **`hybpiper assemble`**](##hybpiper-assemble)
   * [2.0 **`hybpiper stats`**](#20----hybpiper-stats---)
   * [3.0 **`hybpiper recovery_heatmap`**](#30----hybpiper-recovery-heatmap---)
   * [4.0 **`hybpiper retrieve_sequences`**](#40----hybpiper-retrieve-sequences---)

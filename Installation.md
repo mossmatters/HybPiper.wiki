@@ -49,7 +49,7 @@ Move in to the repo directory and install HybPiper using `pip`:
 
 ```
 cd HybPiper
-pip install setup.py
+pip install .
 ```
 
 You should then be able run the command `hybpiper` or `hybpiper --help`.

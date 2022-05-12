@@ -45,7 +45,7 @@ HybPiper uses target sequences to first sort the reads and then extract exon seq
 If you are using HybPiper on data generated using HybSeq, the target file should contain the full-length reference sequences for each gene, *NOT* the probe sequences.
 
 
-**IMPORTANT: If you are using BLAST or DIAMOND to map reads to targets, you need a PROTEIN target file. If you are using BWA, you need a NUCLEOTIDE target file.**
+**IMPORTANT: If you are using BLAST or DIAMOND to map reads to targets, you need a PROTEIN target file. If you are using BWA, you need a NUCLEOTIDE target file. If you supply a nucleotide target file but omit the flag `--bwa`, HybPiper will translate your target file and map reads to targets using BLAST**
 
 
 Construct a "target file" of protein sequences in FASTA format. It is ok to have more than one "source sequence" per target (e.g. orthologs from different species). 
@@ -196,8 +196,6 @@ The output will look something like this:
 
 
 Each row shows a sample, and each column is a gene. The amount of shading in each box corresponds to the length of the gene recovered for that sample, relative to the length of the reference (target coding sequence), or mean reference length if there is more than one reference for a given gene. 
-
-***FixMe:*** _Matt - the description below isn't accurate (i.e. there are no white columns)?_
 
 In this case, there are a few samples for which few or no genes were recovered (white boxes in rows) and a few genes that had poor recovery across samples (white and light gray). 
 

@@ -42,7 +42,8 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 ## 1.0 Preparing your files
 
-![HybPiper_Infographic](https://user-images.githubusercontent.com/1557809/167967683-cabf3447-679c-413e-a8a4-cc08a54ebc70.png)
+![HybPiper_Infographic](https://user-images.githubusercontent.com/1557809/168294825-f842ab2d-19cd-4fd1-a088-fd8f5482beb7.png)
+
 
 ### 1.1 Read files
 HybPiper expects "clean" sequencing reads in FASTQ format. What "clean" means is up to the user, but we recommend [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) or [fastp](https://github.com/OpenGene/fastp), which can remove poor quality reads, trim poor quality base calls, and remove adapter sequences. If you have sequencing reads from Illumina NextSeq or Illumina NovaSeq, `fastp` is preferred, to remove homodimers from the ends of reads. If you are interested in calculating coverage depth exactly, you may also want to remove PCR duplicates, but this is not necessary for gene recovery.

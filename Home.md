@@ -2,14 +2,15 @@
 
 Welcome to the HybPiper wiki! These documents will cover more in depth installation instructions and tutorials for different ways to use HybPiper.
 
+## Links to other wiki pages:
 
 [Installation](Installation)
 
-[Tutorial with Test Data](Tutorial)
+[Tutorial with test data](Tutorial)
 
-[Dealing with Paralogs](Paralogs)
+[Dealing with paralogs](Paralogs)
 
-[Recovering Introns](Introns)
+[Recovering introns](Introns)
 
 [Full pipeline parameters](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters)
 
@@ -19,8 +20,25 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 
 [Troubleshooting, common issues, and recommendations](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations)
 
-[Running HybPiper On a Cluster](HPC)
+[Running HybPiper on a cluster](HPC)
 
+# Overview
+
+- [Overview](#overview)
+  * [1.0 Preparing your files](#10-preparing-your-files)
+    + [1.1 Read Files](#11-read-files)
+    + [1.2 Target file](#12-target-file)
+  * [2.0 Running the pipeline](#20-running-the-pipeline)
+    + [2.1 Command overview table](#21-command-overview-table)
+    + [2.2 Command overview descriptions](#22-command-overview-descriptions)
+    + [2.2.1 Main sequence assembly and extraction pipeline](#221-main-sequence-assembly-and-extraction-pipeline)
+      + [`hybpiper assemble`](#hybpiper-assemble)
+    + [2.2.2 Post assembly and extraction pipeline](#222-post-assembly-and-extraction-pipeline)
+      + [`hybpiper stats`](#hybpiper-stats)
+      + [`hybpiper recovery_heatmap`](#hybpiper-recovery_heatmap)
+      + [`hybpiper retrieve_sequences`](#hybpiper-retrieve_sequences)
+      + [`hybpiper paralog_retriever`](#hybpiper-paralog_retriever)
+  * [3.0 Summary](#30-summary)
 
 ## 1.0 Preparing your files
 
@@ -29,9 +47,9 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
 ### 1.1 Read Files
 HybPiper expects "clean" sequencing reads in FASTQ format. What "clean" means is up to the user, but we recommend [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) or [fastp](https://github.com/OpenGene/fastp), which can remove poor quality reads, trim poor quality base calls, and remove adapter sequences. If you have sequencing reads from Illumina NextSeq or Illumina NovaSeq, `fastp` is preferred, to remove homodimers from the ends of reads. If you are interested in calculating coverage depth exactly, you may also want to remove PCR duplicates, but this is not necessary for gene recovery.
 
-HybPiper can accept either single-end or paired-end data. As of version 1.2, you may also include a file containing unpaired reads with the `--unpaired` flag.
+HybPiper can accept either single-end or paired-end data. You may also include a file containing unpaired reads with the `--unpaired` flag in addition to paired-end data. Read files can be in compressed gzip format (suffix `.gz`).
 
-It is a good idea to rename your read-files so that they contain a unique identifier for each sample. This will be useful for running HybPiper automatically on many samples. For an example, see the test dataset in the [Tutorial](Tutorial).
+It is a good idea to rename your read-files so that they contain a unique identifier for each sample. This will be useful for running HybPiper automatically on many samples. For an example, see the test dataset in the [Tutorial](https://github.com/mossmatters/HybPiper/wiki/Tutorial).
 
 
 ### 1.2 Target file
@@ -45,7 +63,7 @@ HybPiper uses target sequences to first sort the reads and then extract exon seq
 If you are using HybPiper on data generated using HybSeq, the target file should contain the full-length reference sequences for each gene, *NOT* the probe sequences.
 
 
-**IMPORTANT: If you are using BLAST or DIAMOND to map reads to targets, you need a PROTEIN target file. If you are using BWA, you need a NUCLEOTIDE target file. If you supply a nucleotide target file but omit the flag `--bwa`, HybPiper will translate your target file and map reads to targets using BLAST.**
+**IMPORTANT: if you are using BLAST or DIAMOND to map reads to targets, you need a PROTEIN target file. If you are using BWA, you need a NUCLEOTIDE target file. If you supply a nucleotide target file but omit the flag `--bwa`, HybPiper will translate your target file and map reads to targets using BLAST.**
 
 
 Construct a "target file" of protein sequences in FASTA format. It is ok to have more than one "source sequence" per target (e.g. orthologs from different species). 
@@ -63,7 +81,7 @@ MSPKTETKASAGFKAGVKDYRLTYYTPDYETLATDILAAFRVTPQPGVPPEEAGAAVAAE
 MSPQTETKAGVGFKAGVKDYRLTYYTPEYETKETDILAAFRMTPQPGVPPEEAGAAVAAE
 ```
 
-The construction of the target file can have a big impact on gene recovery. For a larger discussion of constructing target files, see the [FAQ]
+The construction of the target file can have a big impact on gene recovery. For a larger discussion of constructing target files, see [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations).
 
 
 ## 2.0 Running the pipeline
@@ -78,12 +96,12 @@ If you previously used HybPiper 1.3 or earlier, use the table below to see how t
 | Assemble contigs and extract sequences   |  `hybpiper assemble`    | `reads_first.py`     |
 | Extract intron and/or supercontig sequences | `hybpiper assemble --run_intronerate` | `intronerate.py`
 | Get run statistics | `hybpiper stats` | `get_seq_lengths.py`, `hybpiper_stats.py`
-| Clean up intermediate files | Not needed, now run automatically. If desired SPAdes assembly folders can be retained via `hybpiper assemble --keep_intermediate_files` | `cleanup.py`
+| Clean up intermediate files | Not needed, now run automatically. If desired, SPAdes assembly folders and other intermediate files can be retained via `hybpiper assemble --keep_intermediate_files` | `cleanup.py`
 | Recover gene (nucleotide or amino-acid), intron or supercontig sequences | `hybpiper retrieve_sequences` | `retrieve_sequences.py`
 | Get gene recovery heatmap | `hybpiper recovery_heatmap` | `gene_recovery_heatmap.R`, `gene_recovery_heatmap_ggplot.R`
 | Recover paralog sequences | `hybpiper paralog_retriever` | `paralog_investigator.py`, `paralog_retriever.py`
 
-For full details on **parameters** available for each command, please see [Full Pipeline Parameters](FullPipelineParameters)
+For full details on **parameters** available for each command, please see [Full Pipeline Parameters](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters).
 
 
 
@@ -93,9 +111,9 @@ For full details on **parameters** available for each command, please see [Full 
 
 ### `hybpiper assemble` 
 
-For a full tutorial using a test dataset, check out the [Tutorial](Tutorial) wiki.
+For a full tutorial using a test dataset, check out the [Tutorial](https://github.com/mossmatters/HybPiper/wiki/Tutorial) wiki.
 
-HybPiper is run separately for each sample (single or paired-end sequence reads). When HybPiper generates sequence files from the reads, it does so in a standardized directory hierarchy. Many of the post-processing scripts rely on this directory hierarchy, so do not modify it after running the initial pipeline. It is a good idea to run the pipeline for each sample from the same directory. You will end up with one directory per run of HybPiper, and some of the later commands take advantage of this predictable directory structure.
+HybPiper is run separately for each sample (single or paired-end sequence reads, with an optional file of unpaired reads in the latter scenario). When HybPiper generates sequence files from the reads, it does so in a standardized directory hierarchy. Many of the post-processing scripts rely on this directory hierarchy, so do not modify it after running the initial pipeline. It is a good idea to run the pipeline for each sample from the same directory. You will end up with one directory per run of HybPiper, and some of the later commands take advantage of this predictable directory structure.
 
 To execute the entire pipeline, create a directory containing the paired-end (in this example) read files. The command `hybpiper assemble` will create a directory based on the fastq filenames (or use the name provided via the `--prefix` flag):
 
@@ -106,12 +124,12 @@ The following command will execute the entire pipeline on a pair of Illumina rea
 
 
 ```
-hybpiper assemble -r MySpecies_R1.fastq MySpecies_R2.fastq -t_dna targets.fasta
+hybpiper assemble -r MySpecies_R1.fastq MySpecies_R2.fastq -t_aa targets.fasta
 ```
 
-The BLASTx version of the pipeline (default) will map the reads to amino-acid target sequences. Although it is slower than the BWA version, it may have higher specificity. Reads may not align to divergent nucleotide target sequences, which are required for the BWA version. 
+The BLASTx version of the pipeline (default) will map the reads to amino-acid target sequences. Although it is slower than the BWA version, it may have higher specificity. Reads may not align to divergent nucleotide target sequences, which are required for the BWA version. You can also use DIAMOND as a faster alternative to BLAST by using the flag `--diamond`.
 
-If you find the recovery efficiency is poor with BWA, you may want to try again with BLASTx or DIAMOND. See [FAQs link].
+If you find the recovery efficiency is poor with BWA, you may want to try again with BLASTx or DIAMOND. See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations).
 
 ### 2.2.2 Post assembly and extraction pipeline
 
@@ -132,9 +150,8 @@ Specify the location of the target file and whether it is amino acid or nucleoti
 **Example Command Line:**
 
 ```
-hybpiper stats targets.fasta dna namelist.txt gene
+hybpiper stats -t_aa test_targets.fasta gene namelist.txt
 ```
-
 
 
 The command will write a table in `*.tsv` format (default file name is `seq_lengths.tsv`, but this can be changed using the `--seq_lengths_filename` parameter). The first line is a header containing the gene names. The second line contains the length of the reference for each gene. If there are multiple reference sequences for each gene, an average value is reported. Note: even if a target file containing amino-acid sequences was used, the values will correspond to length in nucleotides. The remaining lines are the lengths recovered by `hybpiper assemble` for each sample, with one sample per line (one column per gene). If the gene is missing, a 0 is present.
@@ -175,7 +192,6 @@ The `hybpiper stats` command will then summarize target enrichment and gene reco
 | GenesWithStitchedContigs    | Number of genes with sequence derived from multiple SPAdes contigs.     |
 | GenesWithStitchedContigsSkipped  | Number of genes for which stitched contig creation was skipped (i.e. if the flag `--no_stitched_contig` was provided to the command `hybpiper assemble`).     |
 
-For further details, see [Wiki link to add]
 
 ### `hybpiper recovery_heatmap`
 

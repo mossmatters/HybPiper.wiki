@@ -222,24 +222,26 @@ This command fetches either:
 1) The sequences recovered from the same gene for all samples; generates an unaligned multi-FASTA file for each gene. 
 2) The sequences recovered from each gene for a single sample; generates a single multi-FASTA file.
 
-This script will get the sequences generated from multiple runs of the command `hybpiper assemble`. Make sure you have all of the runs in the same directory. Gene names will be retrieved from the target file used in the run of the pipeline.
+Make sure you have all of the runs in the same directory. Gene names will be retrieved from the target file used in the run of the pipeline.
 
-**Example Command Line (all samples):**
+**Example command line (all samples):**
 
 ```
-hybpiper retrieve_sequences targets.fasta dna --sample_names namelist.txt
+hybpiper retrieve_sequences -t_aa targets.fasta dna --sample_names namelist.txt
 ```
 
-You must specify whether you want the protein (aa) or nucleotide (dna) sequences.
+You must specify whether you want the protein (`aa`) or nucleotide (`dna`) sequences.
 
-If you ran `intronerate` on these samples via supplying the flag `--run_intronerate` to the command `hybpiper assebmble`, you can also specify "supercontig" or "intron" to recover those sequences instead.
+If you ran `intronerate` on these samples via supplying the flag `--run_intronerate` to the command `hybpiper assemble`, you can also specify "`supercontig`" or "`intron`" to recover those sequences instead.
 
 By default, `hybpiper retrieve_sequences` will output unaligned fasta files (one per gene) to the current directory. Alternatively, an output directory can be specified using the `--fasta_dir` parameter, e.g. `--fasta_dir 01_dna_seqs`
+
+You can also filter which samples genes will be recovered from based on columns in the `hybpiper_stats.tsv` file (output by the command `hybpiper stats`), via the `--filter_by` parameter. See `hybpiper retrieve_sequences -h` for details.
 
 **Example Command Line (single sample):**
 
 ```
-hybpiper retrieve_sequences.py targets.fasta dna --single_sample_name sample_name
+hybpiper retrieve_sequences.py -t_aa targets.fasta dna --single_sample_name sample_name
 ```
 
 As for above, you can retrieve protein (`aa`) or nucleotide (`dna`) sequences, as well as `intron` and `supercontig` sequences if Intronerate was run. 
@@ -249,7 +251,7 @@ As for above, you can retrieve protein (`aa`) or nucleotide (`dna`) sequences, a
 
 In many HybSeq target capture designs, care is taken to avoid enrichment for genes with paralogous sequences in the target genomes. However, gene duplication and paleopolyploidy (especially in plants) makes it difficult to completely avoid paralogs. Given enough read depth, it may be possible to identify paralogous sequences with HybPiper. 
 
-If the SPAdes assembler generates multiple contigs that contain coding sequences representing 75% (default value) of the length of the reference protein, HybPiper will print a warning for that gene. It will also write the names of the contigs in `<prefix>/<gene_name>/<prefix>/paralog_warning_long.txt`, and will write a collated list of all genes with paralog warnings to `<prefix>/<prefix>_genes_with_long_paralog_warnings.txt`.
+If the SPAdes assembler generates multiple contigs that contain coding sequences representing >=75% (default value) of the length of the reference protein, HybPiper will print a warning for that gene. It will also write the names of the contigs in `<prefix>/<gene_name>/<prefix>/paralog_warning_long.txt`, and will write a collated list of all genes with paralog warnings to `<prefix>/<prefix>_genes_with_long_paralog_warnings.txt`.
 
 If many of your genes have paralogs, one approach could be to add the paralog coding sequence to your target file as a separate gene, and re-run HybPiper. Reads that have a better mapping to the paralog will be sorted accordingly.
 

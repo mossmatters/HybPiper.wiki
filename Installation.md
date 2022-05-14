@@ -37,6 +37,7 @@ conda activate hybpiper
 
 You should then be able run run the command `hybpiper` or `hybpiper --help`.
 
+
 #### 2)    Manual installation of pipeline and dependencies
 
 If you prefer, you can manually install the HybPiper [dependencies](#Dependencies), and then manually install HybPiper. Once the dependencies are installed and in your `$PATH`, clone the HybPiper repository from GitHub:
@@ -54,6 +55,10 @@ pip install .
 
 You should then be able run the command `hybpiper` or `hybpiper --help`.
 
+### NOTE: 
+Biopython 1.80 has not been released yet, but you can install an in-progress version by cloning the repository from https://github.com/biopython/biopython and following the instructions in the repository readme [here](https://github.com/biopython/biopython#installation-from-source). Version 1.80 is required as it contains bug fixes for the SearchIO module that HybPiper 2.0 uses to parse output from Exonerate. Note that version 1.80 is bundled with the conda installation of HybPiper. 
+
+
 
 #### 3)    Installation using Singularity/Docker
 
@@ -69,7 +74,7 @@ You should then be able run the command `hybpiper` or `hybpiper --help`.
     * [progressbar2](https://github.com/WoLpH/python-progressbar). The conda install can be found [here](https://anaconda.org/conda-forge/progressbar2).
     * [scipy](https://scipy.org/download/). The conda install can be found [here](https://anaconda.org/anaconda/scipy).
     * [pandas](https://pandas.pydata.org/docs/getting_started/install.html)
-    * [biopython](http://biopython.org/wiki/Main_Page) 1.80 or later
+    * [biopython](http://biopython.org/wiki/Main_Page) 1.80 or later, see [note](#NOTE)
     * [psutil](https://github.com/giampaolo/psutil). The conda install can be found [here](https://anaconda.org/conda-forge/psutil). 
 * [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) 2.40 or later
 * [BLAST 2.9.0](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/) 

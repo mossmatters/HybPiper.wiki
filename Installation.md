@@ -56,7 +56,9 @@ pip install .
 You should then be able run the command `hybpiper` or `hybpiper --help`.
 
 ### NOTE: 
-Biopython 1.80 has not been released yet, but you can install an in-progress version by cloning the repository from https://github.com/biopython/biopython and following the instructions in the repository readme [here](https://github.com/biopython/biopython#installation-from-source). Version 1.80 is required as it contains bug fixes for the SearchIO module that HybPiper 2.0 uses to parse output from Exonerate. Note that version 1.80 is bundled with the conda installation of HybPiper. 
+Biopython 1.80 has not been released yet, but you can install an in-progress version by cloning the repository from https://github.com/biopython/biopython and following the instructions in the repository readme [here](https://github.com/biopython/biopython#installation-from-source). Changing directory to the Biopython source code folder and running the command `pip install .` should also work.
+
+Biopython 1.80 is required as it contains bug fixes for the SearchIO module that HybPiper 2.0 uses to parse output from Exonerate. Note that version 1.80 is bundled with the conda installation of HybPiper. 
 
 
 

@@ -41,7 +41,7 @@ The command will produce a number of output files/folders. These are:
 
 - **`paralogs_above_threshold_report.txt`**: a text report file that lists 1) The number and names of genes with paralogs in a minimum percentage of samples; 2) The number and names of samples that have paralogs in a minimum percentage of genes. By default, this percentage is set to zero, so all genes and samples with paralogs will be reported.
 
-- **`paralogs_all`**: a folder containing a `*.fasta` file for each sample/gene, containing paralog sequences of present, or the `*.FNA` sequence recovered by HybPiper is no paralogs were detected.
+- **`paralogs_all`**: a folder containing a `*.fasta` file for each sample/gene, containing paralog sequences of present, or the `*.FNA` sequence recovered by HybPiper if no paralogs were detected.
 
 
 - **`paralogs_no_chimeras`**: a folder containing a `*.fasta` file for each sample/gene as above, but with any [putative chimeric](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences) `*.FNA` sequences removed.

@@ -29,6 +29,8 @@ The name of the base directory is specified by supplying the parameter `--prefix
 - A BLAST/DIAMOND (**`<prefix>.blastx`**) or BWA (**`<prefix>.bam`**) mapping results file.
 - A directory for every gene with BLAST/DIAMOND or BWA hits, e.g. **`gene001`**, **`gene002`**, etc. 
 - **`target_tallies.txt`**. A text file summarizing the chosen target reference sequences for the sample run.
+- **`spades_initial_commands.txt`**. A text file listing the spades.py commands used to assemble reads from each gene.
+- **`gnu_parallel_log.txt`**. A text log file produced by GNU `parallel` when running SPAdes gene assemblies.
 - **`spades_genelist.txt`**. A text file listing all genes with mapped reads.
 - **`exonerate_genelist.txt`**. A text file listing all genes with assembled SPAdes contigs.
 - **`genes_with_seqs.txt`**. A text file listing all genes for which a coding sequence was extracted via Exonerate.

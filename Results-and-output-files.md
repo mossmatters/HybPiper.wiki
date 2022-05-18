@@ -144,17 +144,16 @@ If the parameter `--fasta_dir <directory_name>` is provided, the directory will 
 
 The parent directory contains one or more Base directories corresponding to the output of `hybiper assemble` for each sample. The descriptions below assume that the command `hybpiper paralog_retriever` has been run from the parent directory.
 
-- **`paralog_heatmap.png`**. A heatmap image file in `*.png` format, depicting...
+- **`paralog_report.tsv`**. A table in tab-separated-values format, containing the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample (i.e. potential paralogs if > 1)
 
-- **`paralog_report.tsv`**. A table in tab-separated-values format, containing...
+- **`paralog_heatmap.png`**. A heatmap image file in `*.png` format, depicting the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample. The name of this file can be changed using the parameter `--heatmap_filename <filename>`. The format of the file can be changed using the parameter `--heatmap_filetype {png,pdf,eps,tiff,svg}`. 
 
-- **`paralogs_above_threshold_report.txt`**. A text file  containing...
+- **`paralogs_above_threshold_report.txt`**. A text file that lists 1) The number and names of genes with paralogs in a minimum percentage of samples; 2) The number and names of samples that have paralogs in a minimum percentage of genes. By default, this percentage is set to zero, so all genes and samples with paralogs will be reported.
 
-- **`paralogs_all`**. A directory containing...
+- **`paralogs_all`**. A directory containing a `*.fasta` file for each sample/gene, containing paralog sequences if present, or the *.FNA sequence recovered by HybPiper is no paralogs were detected.
 
-- **`paralogs_no_chimeras`**. A directory containing...
+- **`paralogs_no_chimeras`**. A directory containing a `*.fasta` file for each sample/gene as above, but with any [putative chimeric](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences) `*.FNA` sequences removed.
 
- 
 ## 5.0 `hybpiper recovery_heatmap`
 
 ### Parent Directory 

@@ -1,3 +1,11 @@
+- [1.0 Target file](#10-target-file)
+  * [1.1 Creating a target file tailored for your study](#11-creating-a-target-file-tailored-for-your-study)
+    + [1.1.1 Angiosperms353](#111-angiosperms353)
+  * [1.2 Target files with low-complexity sequences: troubleshooting](#12-target-files-with-low-complexity-sequences-troubleshooting)
+- [2.0 Read mapping](#20-read-mapping)
+  * [2.1 BWA vs BLAST/DIAMOND](#21-bwa-vs-blastdiamond)
+
+
 ## 1.0 Target file
 
 ### 1.1 Creating a target file tailored for your study
@@ -28,7 +36,7 @@ To deal with these issues, HybPiper provides:
 
 - The parameter `--timeout_exonerate_contigs X`. The default timeout for the exon-extraction stage is 120 seconds. After this time, processing of a given gene will be cancelled and **no gene sequence will be produced for the sample**. HybPiper will log a list of genes that were cancelled due to timeout. In our testing, no gene that did *not* have hundreds of low complexity SPAdes contigs took longer than 120 seconds, but this number is adjustable using the `--timeout_exonerate_contigs` parameter if necessary.
 
-### STRONGLY RECOMMENDED:
+**STRONGLY RECOMMENDED:**
 
 We recommend checking your target file for sequences with low-complexity regions **prior** to running `hybpiper assemble`. To assist with this, HybPiper provides the command [`hybpiper check_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters/_edit#70-hybpiper-check_targetfile). This will:
 

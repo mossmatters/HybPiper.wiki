@@ -426,8 +426,10 @@ By default, the sliding window size used to scan across each sequence in the tar
 
 **`--complexity_minimum_threshold`**
 
-By default, the threshold below which a DNA sequence within the sliding window will be flagged as low-complexity is set to `1.5`. However, for a DNA target file containing only `ATCG` characters (i.e. assuming no `N` or ambiguity characters), the maximum 'complexity value' acheivable is `2.0`, and so alternative values up to `2.0` can be used.
+By default, the threshold below which a DNA sequence within the sliding window will be flagged as low-complexity is set to `1.5`. However, for a DNA target file containing only `ATCG` characters (i.e. assuming no `N` or ambiguity characters), the maximum 'complexity value' achievable is `2.0`, and so alternative values up to `2.0` can be used.
 
 
-By default, the threshold below which a protein sequence within the sliding window will be flagged as low-complexity is set to `3.0`. However, for a protein target file containing only `ARNDCQEGHILKMFPSTWYV` characters (i.e. assuming no ambiguity characters), the maximum 'complexity value' acheivable is `4.0`, and so alternative values up to `4.0` can be used.
+By default, the threshold below which a protein sequence within the sliding window will be flagged as low-complexity is set to `3.0`. However, for a protein target file containing only `ARNDCQEGHILKMFPSTWYV` characters (i.e. assuming no ambiguity characters), the maximum 'complexity value' achievable is `4.0`, and so alternative values up to `4.0` can be used.
+
+See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting%2C-common-issues%2C-and-recommendations/_edit#12-target-files-with-low-complexity-sequences-troubleshooting) for some additional details. 
 

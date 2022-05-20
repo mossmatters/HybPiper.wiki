@@ -55,4 +55,58 @@ We recommend removing flagged sequences from your target file before running `hy
 
 ### 2.1 BWA vs BLAST/DIAMOND
 
-*ToDo*
+HybPiper can map sample reads to a target file containing nucleotide sequences using BWA, or protein sequences using BLASTx or DIAMOND. While results may vary depending on the dataset and/or target file, our testing has found that using a target file with protein sequences and mapping reads to target sequences using BLASTx (translated nucleotide query and protein database) results in longer contigs for many genes, and the generation of contigs for some samples/genes that had none when using BWA mapping. This can occur even when BLASTx maps *fewer* reads overall than BWA.
+
+Consequently, **we recommend using a target file containing protein sequences and BLASTx mapping**.
+
+See below for some example comparisons between BWA and BLASTx/DIAMOND.
+
+-----
+
+**Sample 1** (15,758,918 reads, Angiosperms353 target file):
+
+| Mapping tool | Total reads mapped | Genes with sequences | Run time * |
+| -------- | -------- | -------- | -------- |
+| BWA | 1,103,583 | 310 | xxx |
+| BLASTx | 1,304,929 | 340 | xxx |
+| DIAMOND** | 1,325,989 | 340 | xxx |
+
+\* 30 threads
+
+** Default sensitivity
+
+For genes where both mapping methods recovered a sequence:
+
+Average increase in length of genes for BLASTx vs BWA: ~45% (median = 20%)
+
+Average increase in length of genes for DIAMOND vs BWA: ~45% (median = 20%)
+
+-----
+
+**Sample 2** (611,894 reads, Angiosperms353 target file):
+
+| Mapping tool | Total reads mapped | Genes with sequences | Run time * |
+| -------- | -------- | -------- | -------- |
+| BWA | 115,784 | 206 | xxx |
+| BLASTx | 35,338 | 252 | xxx |
+| DIAMOND** | 31,707 | 249 | xxx |
+
+\* 30 threads
+
+** Default sensitivity
+
+For genes where both mapping methods recovered a sequence:
+
+Average increase in length of genes for BLASTx vs BWA: ~30% (median = 4%)
+
+Average increase in length of genes for DIAMOND vs BWA: ~25% (median = 1%)
+
+-----
+
+- tradeoff is speed
+
+- Note auto translation and and errors file. It is expected that your nucleotide target file can be translated correctly (i.e. in-frame with no stop codons) from the first codon position in the forwards frame. ...Text file will contain warnings for nucleotide target file sequences that either a) were not a multiple of three and hence did not comprise complete codons only; or b) contained stop codons in the translated protein.
+
+
+**Note:** When using BLAST, we have found that an eValue of 1e-4 works well, and this is the default. The user can change this using the parameter `--evalue`.
+

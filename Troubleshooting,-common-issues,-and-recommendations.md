@@ -71,42 +71,42 @@ See below for some example comparisons between BWA and BLASTx/DIAMOND.
 | BLASTx | 1,304,929 | 340 | xxx |
 | DIAMOND** | 1,325,989 | 340 | xxx |
 
-\* 30 threads
+\* 30 threads, AMD EPYC 7601 2700 MHz
 
 ** Default sensitivity
 
 For genes where both mapping methods recovered a sequence:
 
-Average increase in length of genes for BLASTx vs BWA: ~45% (median = 20%)
+ - Average increase in length of genes for BLASTx vs BWA: ~45% (median = 20%)
 
-Average increase in length of genes for DIAMOND vs BWA: ~45% (median = 20%)
+ - Average increase in length of genes for DIAMOND vs BWA: ~45% (median = 20%)
 
 -----
 
 **Sample 2** (611,894 reads, Angiosperms353 target file):
 
-| Mapping tool | Total reads mapped | Genes with sequences | Run time * |
+| Mapping tool | Total reads mapped | Genes with sequences | Run time (sec) * |
 | -------- | -------- | -------- | -------- |
-| BWA | 115,784 | 206 | xxx |
-| BLASTx | 35,338 | 252 | xxx |
-| DIAMOND** | 31,707 | 249 | xxx |
+| BWA | 115,784 | 206 | 202 |
+| BLASTx | 35,338 | 252 | 312 |
+| DIAMOND** | 31,707 | 249 | 222 |
 
-\* 30 threads
+\* 30 threads, AMD EPYC 7601 2700 MHz
 
 ** Default sensitivity
 
 For genes where both mapping methods recovered a sequence:
 
-Average increase in length of genes for BLASTx vs BWA: ~30% (median = 4%)
+ - Average increase in length of genes for BLASTx vs BWA: ~30% (median = 4%)
 
-Average increase in length of genes for DIAMOND vs BWA: ~25% (median = 1%)
+ - Average increase in length of genes for DIAMOND vs BWA: ~25% (median = 1%)
 
 -----
 
-- tradeoff is speed
+As can be seen from the statistics above, BLASTx takes significantly longer than BWA, and **DIAMOND appears to provide a good balance between sensitivity and speed**. 
 
-- Note auto translation and and errors file. It is expected that your nucleotide target file can be translated correctly (i.e. in-frame with no stop codons) from the first codon position in the forwards frame. ...Text file will contain warnings for nucleotide target file sequences that either a) were not a multiple of three and hence did not comprise complete codons only; or b) contained stop codons in the translated protein.
+**Note:** if you provide a nucleotide target file to `hybpiper assemble` via the `t_dna`/`targetfile_dna` parameter, but you no not provide the flag `--bwa`, HybPiper will automatically translate your target file and use BLASTx for reads mapping. It is expected that your nucleotide target file can be translated correctly (i.e. in-frame with no stop codons) from the first codon position in the forwards frame. For nucleotide target file sequences that either a) were not a multiple of three and hence did not comprise complete codons only; or b) contained stop codons in the translated protein, a warning and list of gene names will be logged to file.
 
 
-**Note:** When using BLAST, we have found that an eValue of 1e-4 works well, and this is the default. The user can change this using the parameter `--evalue`.
+**Note:** When using BLASTx/DIAMOND, we have found that an eValue of 1e-4 works well, and this is the default. The user can change this using the parameter `--evalue`.
 

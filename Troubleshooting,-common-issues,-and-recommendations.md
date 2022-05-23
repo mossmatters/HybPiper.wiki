@@ -67,9 +67,9 @@ See below for some example comparisons between BWA and BLASTx/DIAMOND.
 
 | Mapping tool | Total reads mapped | Genes with sequences | Run time * |
 | -------- | -------- | -------- | -------- |
-| BWA | 1,103,583 | 310 | xxx |
-| BLASTx | 1,304,929 | 340 | xxx |
-| DIAMOND** | 1,325,989 | 340 | xxx |
+| BWA | 1,103,583 | 310 | 394 |
+| BLASTx | 1,304,929 | 340 | 2204 |
+| DIAMOND** | 1,325,989 | 340 | 1269 |
 
 \* 30 threads, AMD EPYC 7601 2700 MHz
 

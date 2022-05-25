@@ -51,7 +51,7 @@ Clone the HybPiper repository from GitHub:
 
 #Dependencies
 * Python 2.7 or later (to use the argparse module for help documents)
-* [BIOPYTHON 1.59 or later](http://biopython.org/wiki/Main_Page) (For parsing and handling FASTA and FASTQ files)
+* [BIOPYTHON 1.59 - 1.79](http://biopython.org/wiki/Main_Page) (For parsing and handling FASTA and FASTQ files)
 * [EXONERATE](http://www.ebi.ac.uk/~guy/exonerate/) (For aligning recovered sequences to target proteins)
 * [BLAST command line tools](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/) (Aligning reads to target protiens)
 * [SPAdes](http://bioinf.spbau.ru/en/spades) (Assembling reads into contigs)

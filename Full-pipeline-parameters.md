@@ -198,7 +198,7 @@ When HybPiper detect 'long' paralogs for a given gene/sample, it assigns one of 
 
 **`--merged`**
 
-When paired-end sequencing is generated using libraries with short insert sizes, the forwards and reverse reads of a given pair can overlap. In such cases, target locus recovery can be improved when SPAdes assemblies are performed with merged reads*, that is, when a single contig is produced from overlapping pairs when possible. This can be done using the flag `--merged`. If provided, paired-end reads will be merged using `bbmerge.sh`[link] with default settings, and SPAdes assemblies will be carried out with both merged and any remaining unmerged output.
+When paired-end sequencing is generated using libraries with short insert sizes, the forwards and reverse reads of a given pair can overlap. In such cases, target locus recovery can be improved when SPAdes assemblies are performed with merged reads*, that is, when a single contig is produced from overlapping pairs when possible. This can be done using the flag `--merged`. If provided, paired-end reads will be merged using [`bbmerge.sh`](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmerge-guide/) with default settings, and SPAdes assemblies will be carried out with both merged and any remaining unmerged output.
 
 *CJJ: benchmarking is required here; this is currently word-of-mouth although it makes intuitive sense...
 

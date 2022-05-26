@@ -431,5 +431,5 @@ By default, the threshold below which a DNA sequence within the sliding window w
 
 By default, the threshold below which a protein sequence within the sliding window will be flagged as low-complexity is set to `3.0`. However, for a protein target file containing only `ARNDCQEGHILKMFPSTWYV` characters (i.e. assuming no ambiguity characters), the maximum 'complexity value' achievable is `4.0`, and so alternative values up to `4.0` can be used.
 
-See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting%2C-common-issues%2C-and-recommendations/_edit#12-target-files-with-low-complexity-sequences-troubleshooting) for some additional details. 
+See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations#12-target-files-with-low-complexity-sequences-troubleshooting) for some additional details. 
 

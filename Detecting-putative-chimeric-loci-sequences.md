@@ -1,10 +1,9 @@
-In cases where sequence from a single SPAdes contig covering most of a target locus isn't recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs that correspond to different regions of the locus. During this process it creates 'stitched contigs'; see the 'Coding Sequence' in [figure][1].
+In cases where sequence from a single SPAdes contig covering most of a target locus isn't recovered for a given sample/gene, HybPiper will attempt to reconstruct as much sequence as possible by stitching together multiple contigs that correspond to different regions of the locus. During this process it creates 'stitched contigs'; see the 'Coding Sequence' in [figure](https://github.com/mossmatters/HybPiper/wiki#10-preparing-your-files).
 
 In an effort to detect cases where stitched contig creation results in a chimeric final locus sequence (i.e. a sequence derived from stitching together coding sequence from different paralogs), HybPiper performs the read-mapping approach shown in the figure below:
 
-***FixMe:*** _update figure below to change 'supercontig' to 'stitched contig', and 'contig' to 'sequence'.
 
-![](https://i.imgur.com/nYMtTub.jpg)
+![chimera_test](https://user-images.githubusercontent.com/55370301/170632905-15ee04b3-2768-4b9e-86db-5c2db1082b36.png)
 
 
 The example illustrated involves the following steps:

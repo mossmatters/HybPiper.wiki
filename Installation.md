@@ -76,7 +76,7 @@ Biopython 1.80 is required as it contains bug fixes for the SearchIO module that
     * [progressbar2](https://github.com/WoLpH/python-progressbar). The conda install can be found [here](https://anaconda.org/conda-forge/progressbar2).
     * [scipy](https://scipy.org/download/). The conda install can be found [here](https://anaconda.org/anaconda/scipy).
     * [pandas](https://pandas.pydata.org/docs/getting_started/install.html)
-    * [biopython](http://biopython.org/wiki/Main_Page) 1.80 or later, see [note](#NOTE).
+    * [biopython](http://biopython.org/wiki/Main_Page) 1.80 or later, see [note](https://github.com/mossmatters/HybPiper#note).
     * [psutil](https://github.com/giampaolo/psutil). The conda install can be found [here](https://anaconda.org/conda-forge/psutil). 
 * [Exonerate](http://www.ebi.ac.uk/~guy/exonerate/) 2.40 or later
 * [BLAST 2.9.0](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/) 

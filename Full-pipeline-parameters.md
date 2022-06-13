@@ -213,7 +213,7 @@ By default, HybPiper will delete intermediate files and folders for each gene af
 
 **`--no_padding_supercontigs`**
 
-If the flag `--run_intronerate` is provided, HybPiper will attempt to recover intron sequences (if present for a given gene/sample) and a `supercontig` sequence. The `supercontig` sequence comprises both exons **and** introns; in cases where it has been constructed from more than one SPAdes contig, HybPiper will add a stretch of 10 'N' characters bewtween abutting contigs. This can be turned off using the flag `--no_padding_supercontigs`
+If the flag `--run_intronerate` is provided, HybPiper will attempt to recover intron sequences (if present for a given gene/sample) and a `supercontig` sequence. The `supercontig` sequence comprises both exons **and** introns; in cases where it has been constructed from more than one SPAdes contig, HybPiper will add a stretch of 10 'N' characters between abutting contigs. This can be turned off using the flag `--no_padding_supercontigs`
 
 **`--paralog_min_length_percentage`**
 

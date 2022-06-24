@@ -69,6 +69,7 @@ HybPiper will generate coding sequences and translated proteins from the sequenc
 
 Briefly, if two coding sequences have non-overlapping alignments to the reference, they are combined into a "stitched-contig". If two contigs have similar alignments to the target sequence, the contig with the longer alignment is chosen. If two contigs have identical alignment positions, but one contig has a much greater depth of coverage (10x more by default), it is chosen. If they both have similar depth, the contig with the greater percent identity to the target is chosen.
 
+**NOTE**: In cases where HybPiper recovers sequence for multiple non-contiguous segments of a gene, the gaps between the segments will be padded with a number of 'N' characters. The number of Ns corresponds to the number of amino acids in the 'best' protein reference for that gene that do not have corresponding SPAdes contig hits, multiplied by 3 to convert to nucleotides. See [this](https://github.com/mossmatters/HybPiper/issues/80#issuecomment-1154594226) issue for some more details. 
 
 ---
 ## Running multiple samples

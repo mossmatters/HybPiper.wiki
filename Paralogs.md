@@ -1,5 +1,7 @@
 #### *Documentation current for HybPiper version 2.0.3*
 
+---
+
 When running the `hybpiper assemble` command, you may notice warnings about paralogs. These warnings are triggered in two scenarios:
 
 1) When HybPiper detects multiple contigs containing long coding sequences - by default at least 75% of the reference sequence. HybPiper will choose among these competing long contigs by first checking whether one of the contigs has coverage depth that greatly exceeds the others (10x by default). If all competing long contigs have similar depth, the sequence with the greatest percent identity to the reference is chosen.

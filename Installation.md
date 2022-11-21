@@ -1,5 +1,7 @@
 #### *Documentation current for HybPiper version 2.0.3*
 
+---
+
 HybPiper can be installed a number of different ways:
 
 #### 1)    Installation using conda (strongly recommended)

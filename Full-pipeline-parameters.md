@@ -1,5 +1,7 @@
 #### *Documentation current for HybPiper version 2.0.3*
 
+---
+
 - [Full pipeline parameters](#full-pipeline-parameters)
   * [1.0 **`hybpiper assemble`**](#10-hybpiper-assemble)
   * [2.0 **`hybpiper stats`**](#20-hybpiper-stats)

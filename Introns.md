@@ -1,5 +1,7 @@
 #### *Documentation current for HybPiper version 2.0.3*
 
+---
+
 **`hybpiper assemble --run_intronerate`**
 
 If the flag `--run_intronerate` is provided when running the command `hybpiper assemble`, the pipeline will attempt to identify introns (if present), and will also produce a 'supercontig' sequence for each gene/sample. These are defined as:

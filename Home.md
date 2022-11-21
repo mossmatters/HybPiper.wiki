@@ -1,5 +1,7 @@
 #### *Documentation current for HybPiper version 2.0.3*
 
+---
+
 Welcome to the HybPiper wiki! These documents will cover more in depth installation instructions and tutorials for different ways to use HybPiper.
 
 ## Links to other wiki pages:

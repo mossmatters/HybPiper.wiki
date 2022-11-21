@@ -1,3 +1,5 @@
+####*Documentation current for HybPiper version 2.0.3*
+
 # Welcome to the HybPiper tutorial!
 
 The purpose of this tutorial is to help familiarize you with the format of the input you need and output you should expect from running HybPiper. The tutorial uses a test dataset that is a subset of real Illumina data from an enriched library.

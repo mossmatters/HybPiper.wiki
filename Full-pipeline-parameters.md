@@ -1,3 +1,5 @@
+####*Documentation current for HybPiper version 2.0.3*
+
 - [Full pipeline parameters](#full-pipeline-parameters)
   * [1.0 **`hybpiper assemble`**](#10-hybpiper-assemble)
   * [2.0 **`hybpiper stats`**](#20-hybpiper-stats)
@@ -47,7 +49,7 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...] (--targetfil
                          [--bbmap_subfilter BBMAP_SUBFILTER] [--bbmap_threads BBMAP_THREADS]
                          [--chimeric_stitched_contig_edit_distance CHIMERIC_STITCHED_CONTIG_EDIT_DISTANCE]
                          [--chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF] [--merged]
-                         [--run_intronerate] [--keep_intermediate_files] [--no_padding_supercontigs] [--verbose_logging]
+                         [--run_intronerate] [--keep_intermediate_files] [--no_padding_supercontigs] [--verbose_logging] [--run_profiler]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -118,6 +120,7 @@ optional arguments:
                         If Intronerate is run, and a supercontig is created by concatenating multiple SPAdes contigs, do not add 10 "N" characters between
                         contig joins. By default, Ns will be added.
   --verbose_logging     If supplied, enable verbose login. NOTE: this can increase the size of the log files by an order of magnitude.
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
 ```
 
 **Additional information:**
@@ -223,12 +226,16 @@ HybPiper tests for the presence of paralogs for a given gene/sample in two diffe
 
 2) From a set of exon-only sequences extracted from a set of SPAdes contigs (and where each exon-only sequence originates from a single contig only), calculate sequence coverage across the length of the query protein. If coverage is >1 for a given percentage threshold of the query length, produce a paralog warning. This warning is useful as it provides an indication that paralogs might be present for the given gene/sample, without the requirement that SPAdes has assembled each paralog into an almost full-length contig. Note that these sequences are not written to file, as there is currently no way to definitively group contigs containing partial gene sequences into single-paralog clusters. Please let us know if you can think of a way!
 
-Hybpiper allows the length percentage cut-off used by each paralog detection approach to be specified using the `--paralog_min_length_percentage` parameter. The default value is 0.75.
+HybPiper allows the length percentage cut-off used by each paralog detection approach to be specified using the `--paralog_min_length_percentage` parameter. The default value is 0.75.
 
 
 **`--verbose_logging`**
 
-When this flag is supplied, hybpiper will capture and log additional data from the pipeline run. This can be useful if you run in to problems/debugging, but not that it can increase the size of the log file by an order of magnitide or more!
+When this flag is supplied, HybPiper will capture and log additional data from the pipeline run. This can be useful if you run in to problems/debugging, but note that it can increase the size of the log file by an order of magnitude or more!
+
+**`--run_profiler`**
+
+When this flag is supplied, the `hybpiper assemble` command will be run using the Python profiler `cProfile` (see https://docs.python.org/3/library/profile.html). A `*.csv` file of results will be written. This can be useful when e.g. debugging I/O bottlenecks on different computers/HPCs.
 
 
 
@@ -236,7 +243,7 @@ When this flag is supplied, hybpiper will capture and log additional data from t
 
 ```
 usage: hybpiper stats [-h] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--seq_lengths_filename SEQ_LENGTHS_FILENAME]
-                      [--stats_filename STATS_FILENAME]
+                      [--stats_filename STATS_FILENAME] [--run_profiler]
                       {gene,GENE,supercontig,SUPERCONTIG} namelist
 
 positional arguments:
@@ -256,6 +263,7 @@ optional arguments:
                         File name for the sequence lengths *.tsv file. Default is <seq_lengths.tsv>.
   --stats_filename STATS_FILENAME
                         File name for the stats *.tsv file. Default is= <hybpiper_stats.tsv>
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
 ```
 
 ## 3.0 **`hybpiper recovery_heatmap`**
@@ -263,7 +271,7 @@ optional arguments:
 ```
 usage: hybpiper recovery_heatmap [-h] [--heatmap_filename HEATMAP_FILENAME] [--figure_length FIGURE_LENGTH] [--figure_height FIGURE_HEIGHT]
                                  [--sample_text_size SAMPLE_TEXT_SIZE] [--gene_text_size GENE_TEXT_SIZE] [--heatmap_filetype {png,pdf,eps,tiff,svg}]
-                                 [--heatmap_dpi HEATMAP_DPI]
+                                 [--heatmap_dpi HEATMAP_DPI] [--run_profiler]
                                  seq_lengths_file
 
 positional arguments:
@@ -286,7 +294,8 @@ optional arguments:
   --heatmap_filetype {png,pdf,eps,tiff,svg}
                         File type to save the output heatmap image as. Default is *.png
   --heatmap_dpi HEATMAP_DPI
-                        Dot per inch (DPI) for the output heatmap image. Default is 300
+                        Dot per inch (DPI) for the output heatmap image. Default is 150
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
 ```
 
 ## 4.0 **`hybpiper retrieve_sequences`**
@@ -294,7 +303,7 @@ optional arguments:
 ```
 usage: hybpiper retrieve_sequences [-h] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--sample_names SAMPLE_NAMES]
                                    [--single_sample_name SINGLE_SAMPLE_NAME] [--hybpiper_dir HYBPIPER_DIR] [--fasta_dir FASTA_DIR] [--skip_chimeric_genes]
-                                   [--stats_file STATS_FILE] [--filter_by column comparison_symbol threshold]
+                                   [--stats_file STATS_FILE] [--filter_by column comparison_symbol threshold] [--run_profiler]
                                    {dna,aa,intron,supercontig}
 
 positional arguments:
@@ -324,7 +333,8 @@ optional arguments:
   --filter_by column comparison threshold
                         Provide three space-separated arguments: 1) column of the stats_file to filter by, 2) "greater" or "smaller", 3) a threshold -
                         either an integer (raw number of genes) or float (percentage of genes in analysis). This parameter can be supplied more than once
-                        to filter by multiple criteria..
+                        to filter by multiple criteria.
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
 ```
 
 ## 5.0 **`hybpiper paralog_retriever`**
@@ -336,6 +346,7 @@ usage: hybpiper paralog_retriever [-h] (--targetfile_dna TARGETFILE_DNA | --targ
                                   [--paralogs_list_threshold_percentage PARALOGS_LIST_THRESHOLD_PERCENTAGE] [--heatmap_filename HEATMAP_FILENAME]
                                   [--figure_length FIGURE_LENGTH] [--figure_height FIGURE_HEIGHT] [--sample_text_size SAMPLE_TEXT_SIZE]
                                   [--gene_text_size GENE_TEXT_SIZE] [--heatmap_filetype {png,pdf,eps,tiff,svg}] [--heatmap_dpi HEATMAP_DPI]
+                                  [--run_profiler]
                                   namelist
 
 positional arguments:
@@ -376,6 +387,7 @@ optional arguments:
                         File type to save the output heatmap image as. Default is png
   --heatmap_dpi HEATMAP_DPI
                         Dots per inch (DPI) for the output heatmap image. Default is 300
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
 ```
 
 
@@ -390,17 +402,18 @@ optional arguments:
 ## 6.0 **`hybpiper check_dependencies`**
 
 ```
-usage: hybpiper check_dependencies [-h]
+usage: hybpiper check_dependencies [-h] [--run_profiler]
 
 optional arguments:
   -h, --help  show this help message and exit
+  --run_profiler  If supplied, run the subcommand using cProfile. Saves a *.csv file of results
 ```
   
 ## 7.0 **`hybpiper check_targetfile`**
 
 ```
 usage: hybpiper check_targetfile [-h] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--sliding_window_size SLIDING_WINDOW_SIZE]
-                                 [--complexity_minimum_threshold COMPLEXITY_MINIMUM_THRESHOLD]
+                                 [--complexity_minimum_threshold COMPLEXITY_MINIMUM_THRESHOLD] [--run_profiler]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -415,6 +428,7 @@ optional arguments:
   --complexity_minimum_threshold COMPLEXITY_MINIMUM_THRESHOLD
                         Minimum threshold value. Beneath this value, the sequence in the sliding window is flagged as low-complexity, and the
                         corresponding target file sequence is reported as having low-complexity regions
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
 ```
 
 **Additional information:**

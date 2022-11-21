@@ -1,3 +1,5 @@
+####*Documentation current for HybPiper version 2.0.3*
+
 - [1.0 `hybpiper assemble`](#10-hybpiper-assemble)
   * [Base Directory](#base-directory)
   * [Base Directory -> Gene Directory](#base-directory---gene-directory)
@@ -25,6 +27,7 @@
 The name of the base directory is specified by supplying the parameter `--prefix` to the `hybpiper assemble` command. If `--prefix` is not provided, it is generated from the read file names.
  
 - The master target file (e.g. **`target_file.fasta`**).
+- **`translated_target_file.fasta`**. A fasta file with amino-acid sequences, translated from a nucleotide target file. Note that this is only present if a nucleotide target file was supplied, but the flag `--bwa` was not used.
 - A BLAST (**`<target_file_name>.psq`**, etc.), DIAMOND (**`<target_file_name>.dmnd`**) or BWA database (**`<target_file_name>.amb`**, etc.).
 - A BLAST/DIAMOND (**`<prefix>.blastx`**) or BWA (**`<prefix>.bam`**) mapping results file.
 - A directory for every gene with BLAST/DIAMOND or BWA hits, e.g. **`gene001`**, **`gene002`**, etc. 

@@ -1,4 +1,4 @@
-####*Documentation current for HybPiper version 2.0.3*
+#### *Documentation current for HybPiper version 2.0.3*
 
 - [1.0 Target file](#10-target-file)
   * [1.1 Creating a target file tailored for your study](#11-creating-a-target-file-tailored-for-your-study)

@@ -1,4 +1,4 @@
-####*Documentation current for HybPiper version 2.0.3*
+#### *Documentation current for HybPiper version 2.0.3*
 
 ## Running HybPiper On a Cluster
 

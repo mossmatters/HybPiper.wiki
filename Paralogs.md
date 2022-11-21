@@ -1,4 +1,4 @@
-####*Documentation current for HybPiper version 2.0.3*
+#### *Documentation current for HybPiper version 2.0.3*
 
 When running the `hybpiper assemble` command, you may notice warnings about paralogs. These warnings are triggered in two scenarios:
 

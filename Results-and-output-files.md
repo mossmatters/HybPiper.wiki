@@ -1,4 +1,4 @@
-####*Documentation current for HybPiper version 2.0.3*
+#### *Documentation current for HybPiper version 2.0.3*
 
 - [1.0 `hybpiper assemble`](#10-hybpiper-assemble)
   * [Base Directory](#base-directory)

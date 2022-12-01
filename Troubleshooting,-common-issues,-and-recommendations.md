@@ -59,7 +59,7 @@ The Shannon entropy is calculated using a base of 2. This means that for a DNA t
 
 **Note:** Using these defaults, the sequences flagged as having low-complexity regions might differ between a DNA target file and its corresponding protein translation.
 
-We recommend removing flagged sequences from your target file before running `hybpiper assemble`. To assist with this, HybPiper provides the command 
+We recommend removing flagged sequences from your target file before running `hybpiper assemble`. To assist with this, HybPiper provides the command [`hybpiper fix_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#80-hybpiper-fix_targetfile).
 
 ### 1.3 Target files with protein-coding nucleotide sequences in the wrong frame
 
@@ -110,7 +110,7 @@ However, if the target file sequence is less closely related, it doesn't work as
 
 This looks fine, but if the reference protein is translated in the third frame (i.e. sequence `N*SWLCVGEFKLLCGK*GVYYAA*PGSKR*LSHRWQHFN*RRWPTFHTLRFTSWKCTWS*SCLGRWNCSRYAYYFKERQHWI*SEALIYWK*RLTRNCH*NCNTY`), then the similarity falls beneath the threshold Exonerate requires to return an alignment; the result of the Exonerate search is empty, and HybPiper does not recover a sequence for this gene.
 
-To assist with correcting this issue with target files containing nucleotide sequences, HybPiper provides the command [`hybpiper fix_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#80-hybpiper-fix_targetfile). See [below](link).
+To assist with correcting this issue with target files containing nucleotide sequences, HybPiper provides the command [`hybpiper fix_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#80-hybpiper-fix_targetfile). See [below](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations#14-fixing-and-filtering-your-target-file).
 
 
 ### 1.4 Fixing and filtering your target file

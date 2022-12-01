@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.0.3*
+*Documentation current for HybPiper version 2.1.0*
 
 ---
 
@@ -7,6 +7,7 @@
     + [1.1.1 Angiosperms353](#111-angiosperms353)
   * [1.2 Target files with low-complexity sequences: troubleshooting](#12-target-files-with-low-complexity-sequences-troubleshooting)
   * [1.3 Target files with protein-coding nucleotide sequences in the wrong frame](#13-target-files-with-protein-coding-nucleotide-sequences-in-the-wrong-frame)
+  * [1.4 Fixing and filtering your target file](#14-fixing-and-filtering-your-target-file)
 
 
 
@@ -52,11 +53,13 @@ We recommend checking your target file for sequences with low-complexity regions
 
 2) If a sequence within a sliding window falls beneath a given 'complexity threshold' (see below), the sequence is reported as having low-complexity regions.
 
+3) Write a control file called `fix_target_<date_time>.ctl`, containing a list of names for sequences with low-complexity regions. This control file can be used as input to the command [`hybpiper fix_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#80-hybpiper-fix_targetfile).
+
 The Shannon entropy is calculated using a base of 2. This means that for a DNA target file containing only ATCG characters (i.e. assuming no N or ambiguity characters), the maximum 'complexity value' achievable is ~2.0. For a protein target file containing only ARNDCQEGHILKMFPSTWYV characters (i.e. assuming no ambiguity characters), the maximum 'complexity value' achievable is ~4.0. The default thresholds used by the `hybpiper check_targetfile` command are 1.5 (DNA) and 3.0 (protein), but this can be adjusted using the `--complexity_minimum_threshold` parameter.
 
 **Note:** Using these defaults, the sequences flagged as having low-complexity regions might differ between a DNA target file and its corresponding protein translation.
 
-We recommend removing flagged sequences from your target file before running `hybpiper assemble`, ensuring that your file still contains other representative sequences for the corresponding genes.
+We recommend removing flagged sequences from your target file before running `hybpiper assemble`. To assist with this, HybPiper provides the command 
 
 ### 1.3 Target files with protein-coding nucleotide sequences in the wrong frame
 
@@ -107,7 +110,59 @@ However, if the target file sequence is less closely related, it doesn't work as
 
 This looks fine, but if the reference protein is translated in the third frame (i.e. sequence `N*SWLCVGEFKLLCGK*GVYYAA*PGSKR*LSHRWQHFN*RRWPTFHTLRFTSWKCTWS*SCLGRWNCSRYAYYFKERQHWI*SEALIYWK*RLTRNCH*NCNTY`), then the similarity falls beneath the threshold Exonerate requires to return an alignment; the result of the Exonerate search is empty, and HybPiper does not recover a sequence for this gene.
 
-A future release of HybPiper will include a command to correct the reading frame of such problematic target files, where possible. In the meantime, the script linked [here](https://github.com/mossmatters/HybPiper/issues/82#issuecomment-1158575310) might be useful in some cases. 
+To assist with correcting this issue with target files containing nucleotide sequences, HybPiper provides the command [`hybpiper fix_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#80-hybpiper-fix_targetfile). See [below](link).
+
+
+### 1.4 Fixing and filtering your target file
+
+As described above, target files can have several issues that adversely effect sequence recovery using HybPiper. To help address these issues, HybPiper provides the commands [`hybpiper check_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#70-hybpiper-check_targetfile) and [`hybpiper fix_targetfile`](https://github.com/mossmatters/HybPiper/wiki/Full-pipeline-parameters#80-hybpiper-fix_targetfile).
+
+**Checking a target file for issues:**
+
+For a target file containing **nucleotide** sequences, the command `hybpiper check_targetfile` will:
+
+1) Check that the sequence fasta headers are formatted correctly (i.e. `Taxon-geneName`), and that no duplicate sequence names are found.
+2) Check that the sequences do not contain any unexpected stop codons (a single terminal stop codon is fine, but this can be changed via the `--no_terminal_stop_codons` flag).
+3) Check that the sequences are a multiple of three - that is, that they contain putative complete codons only. Note that this process assumes that the sequences correspond to protein coding genes.
+4) Check if the sequences contain low-complexity regions (based on user-adjustable thresholds).
+5) Write a control file with the name `fix_target_<date_time>.ctl`. This text file will contain a list of names for sequences with low-complexity regions (if found), as well as other important parameters from the `hybpiper check_targetfile` run.
+
+For a target file containing **protein** sequences, the command `hybpiper check_targetfile` will:
+
+1) Check that the sequence fasta headers are formatted correctly (i.e. `Taxon-geneName`), and that no duplicate sequence names are found.
+2) Check if the sequences contain low-complexity regions (based on user-adjustable thresholds).
+3) Write a control file with the name `fix_target_<date_time>.ctl`. This text file will contain a list of names for sequences with low-complexity regions (if any), as well as other important parameters from the `hybpiper check_targetfile` run.
+
+
+The control file written by `hybpiper check_targetfile` can then be used as input to the command `hybpiper fix_targetfile`. 
+
+**Fixing issues in a target file:**
+
+When running `hybpiper fix_targetfile` with a target file containing **nucleotide** sequences, you can optionally provide a fasta file of protein sequences for one or more genes, via the parameter `--reference_protein_file`. These protein sequences are used as 'external' references when selecting between multiple candidate open reading frames (if present) in the target file sequences, as described below.
+
+The command `hybpiper fix_targetfile` performs the following steps:
+
+1) If a sequence contains a single forward open reading frame with no unexpected stop codons, this reading frame is accepted as the 'correct' frame. The sequence is trimmed to contain only complete codons (if necessary). The corresponding protein translation is then available as an 'internal' reference for this gene, and can be used when selecting between multiple candidate reading frames for other sequences (and a, 'external' protein reference sequence hasn't been provided for this gene via the parameter `--reference_protein_file`). See below for more details.
+
+2) If a sequence contains a single candidate forward open reading frame with no unexpected stop codons, and a corresponding 'external' protein reference is provided, check whether the translation of the candidate frame is less than a maximum allowed distance from the reference. If it is, accept the candidate frame as 'correct'. If not, remove the sequence from the fixed target file.
+
+3) If a sequence contains multiple candidate forward open reading frames with no unexpected stop codons, check for an 'external' protein reference. If found, select the reading frame with the least distance from the reference. If all candidate frames exceed the maximum allowed distance from the reference, remove the sequence from the fixed target file. If no 'external' protein reference is found, save the candidate frames until all sequences have been processed with the steps above.
+
+4) For sequences with more than once candidate frame but no 'external' reference, check for an 'internal' reference (from step 1 above). If found, select the reading frame with the least distance from the reference. If all candidate frames exceed the maximum allowed distance from the reference, remove the sequence from the fixed target file. Note that if there is more than one 'internal' refernce for a given gene, the longest sequence is used.
+
+5) Filter all remaining accepted sequences/frames by length, on a per-gene basis, using the `--filter_by_length_percentage` parameter threshold. If there is more than one representative sequence for a given gene, sequences less than the threshold length of the longest representative sequence will be removed. This can be useful because if such shorter target sequences are selected as the 'best' target file reference for Exonerate searches of assembled contigs when running `hybpiper assemble`, they will limit the maximum length of locus sequence that can be recovered. Note that this threshold defaults to `0.0` (all sequences retained).
+
+6) If sequences with low-complexity regions were detected by `hybpiper check_targetfile` (and hence listed in the control `*.ctl` file), remove such sequences from the fixed target file (if not already removed by the previous steps). This behaviour can be controlled by the `--keep_low_complexity_sequences` flag.
+
+
+When processing a target file containing **protein** sequences with `hybpiper fix_targetfile`, the following steps are performed:
+
+1) Filter all sequences on a per-gene basis, using the `--filter_by_length_percentage` parameter threshold. If there is more than one representative sequence for a given gene, sequences less than the threshold length of the longest representative sequence will be removed. This can be useful because if such shorter target sequences are selected as the 'best' target file reference for Exonerate searches of assembled contigs when running `hybpiper assemble`, they will limit the maximum length of locus sequence that can be recovered. Note that this threshold defaults to `0.0` (all sequences retained).
+
+2) If sequences with low-complexity regions were detected by `hybpiper check_targetfile` (and hence listed in the control `*.ctl` file), remove such sequences from the fixed target file (if not already removed by the previous step). This behaviour can be controlled by the `--keep_low_complexity_sequences` flag.
+
+For a list of output files produced by the command `hybpiper fix_targetfile`, see [here](link)
+
 
 ## 2.0 Read mapping
 

@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.0.3*
+*Documentation current for HybPiper version 2.1.0*
 
 ---
 
@@ -84,7 +84,7 @@ MSPKTETKASAGFKAGVKDYRLTYYTPDYETLATDILAAFRVTPQPGVPPEEAGAAVAAE
 MSPQTETKAGVGFKAGVKDYRLTYYTPEYETKETDILAAFRMTPQPGVPPEEAGAAVAAE
 ```
 
-The construction of the target file can have a big impact on gene recovery. For a larger discussion of constructing target files, see [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations).
+The construction of the target file can have a big impact on gene recovery. For a larger discussion on constructing target files, see [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations).
 
 
 ## 2.0 Running the pipeline

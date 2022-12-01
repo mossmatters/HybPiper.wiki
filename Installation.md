@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.0.3*
+*Documentation current for HybPiper version 2.1.0*
 
 ---
 
@@ -37,7 +37,7 @@ conda create -n hybpiper -c chrisjackson-pellicle hybpiper
 conda activate hybpiper
 ```
 
-You should then be able run run the command `hybpiper` or `hybpiper --help`.
+You should then be able to run run the command `hybpiper` or `hybpiper --help`.
 
 
 #### 2)    Manual installation of pipeline and dependencies
@@ -55,23 +55,26 @@ cd HybPiper
 pip install .
 ```
 
-You should then be able run the command `hybpiper` or `hybpiper --help`.
+You should then be able to run the command `hybpiper` or `hybpiper --help`.
 
 ### NOTE: 
-Biopython 1.80 has not been released yet, but you can install an in-progress version by cloning the repository from https://github.com/biopython/biopython and following the instructions under the heading 'Installation from Source' [here](https://biopython.org/wiki/Download).
 
-Biopython 1.80 is required as it contains bug fixes for the SearchIO module that HybPiper 2.0 uses to parse output from Exonerate. Note that version 1.80 is bundled with the conda installation of HybPiper. 
+Biopython 1.80 is required as it contains bug fixes for the SearchIO module that HybPiper 2.0 uses to parse output from Exonerate.
+
+**Update 01/12/2022:** Biopython 1.80 has now been released, and is available as a conda install [here](https://anaconda.org/conda-forge/biopython).
+
+Prior to this release, HybPiper users needed to install an in-progress version by cloning the repository from https://github.com/biopython/biopython and following the instructions under the heading 'Installation from Source' [here](https://biopython.org/wiki/Download). Alternatively, the HybPiper conda package for all versions prior to 2.1.0 includes pre-release Biopython version 1.80.dev0; note that this **causes problems** if the user then installs Biopython 1.79 via conda in the HybPiper conda environment. The HybPiper conda package for version 2.1.0 now uses the conda Biopython 1.80 release package. 
 
 
 
 #### 3)    Installation using Singularity/Docker
 
-***ToDo***...Docker will be auto-created once  HP 2.0 is on bioconda. 
+***ToDo***...Docker will be auto-created once HybPiper 2.0 is on `bioconda`. 
 
 
 
 # Dependencies
-* [Python](https://www.python.org/downloads/) 3.6 or later, along with the Python libraries:
+* [Python](https://www.python.org/downloads/) 3.7 or later, along with the Python libraries:
     * [seaborn](https://seaborn.pydata.org/installing.html)
     * [matplotlib](https://matplotlib.org/stable/users/getting_started/)
     * [pebble](https://github.com/noxdafox/pebble). The conda install can be found [here](https://anaconda.org/conda-forge/pebble)
@@ -88,13 +91,14 @@ Biopython 1.80 is required as it contains bug fixes for the SearchIO module that
 * [SPAdes 3.15.0](http://bioinf.spbau.ru/en/spades)
 * [GNU Parallel](http://www.gnu.org/software/parallel/)
 * [samtools 1.14](http://www.htslib.org/) 
+* [MAFFT](https://mafft.cbrc.jp/alignment/software/). ***New requirement for HybPiper version 2.1.0***
 
 
 
 
 ## Check installation
 
-By default, HybPiper will check for the presence of all dependencies when the command `hybpiper assemble` is run. Alternatively, you can run the following command to check dependencies without running the assemble pipeline:
+By default, HybPiper will check for the presence of all dependencies when the command `hybpiper assemble` is run. Alternatively, you can run the following command to check dependencies without running the `assemble` pipeline:
 
 ```
 hybpiper check_dependencies

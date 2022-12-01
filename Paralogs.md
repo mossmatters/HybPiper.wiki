@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.0.3*
+*Documentation current for HybPiper version 2.1.0*
 
 ---
 
@@ -14,7 +14,7 @@ These warnings are collated and written to report files for each sample within t
 - `EG98/EG98_genes_with_paralog_warnings_by_contig_depth.csv`
 
 
-## Scenerio 1: long paralogs
+## Scenario 1: long paralogs
 In scenario 1 (long paralogs detected), the criteria used to select the main sequence may not be ideal in all cases. Choosing the appropriate gene copy to use for phylogenetics requires careful consideration, and so HybPiper flags the genes that may require further attention. Note that there may be other reasons for multiple long-length contigs: recent polyploidy, contamination, or even allelic variation may also result in this.
 
 HybPiper includes the post-processing command `hybpiper paralog_retriever` to recover coding sequences from alternative long paralogs. To run it on the test data, provide the `namelist.txt` file and the target_file (used to recover gene names):
@@ -93,7 +93,7 @@ To test this possibility, one option is to create a new target file for HybPiper
 
 
 
-## Scenerio 1: paralogs warning by contig depth
+## Scenario 1: paralogs warning by contig depth
 
 In scenario 2, paralog warning are produced when the set of sequences extracted from SPAdes contigs has a depth greater than 1 across a given percentage length (default 75%) of the reference sequence for that gene/sample. This warning is useful as it provides an indication that paralogs might be present for the given gene/sample, without the requirement that SPAdes has assembled each paralog in to an almost full-length contig. The latter scenario is unlikely if your target genes contain long introns, meaning that long paralog warnings would not be produced even though paralogs are present in your dataset for that gene/sample.
 

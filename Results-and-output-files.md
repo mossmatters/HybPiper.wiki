@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.0.3*
+*Documentation current for HybPiper version 2.1.0*
 
 ---
 
@@ -21,6 +21,9 @@
   * [Parent Directory](#parent-directory-3)
 - [6.0 `hybpiper check_dependencies`](#60-hybpiper-check_dependencies)
 - [7.0 `hybpiper check_targetfile`](#70-hybpiper-check_targetfile)
+- [8.0 `hybpiper fix_targetfile`](#80-hybpiper-fix_targetfile)
+  * [Parent Directory -> Alignments Directory](#parent-directory---alignments-directory)
+  * [Parent Directory -> Additional Sequences Directory ](#parent-directory---additional-sequences-directory)
 
 
 ## 1.0 `hybpiper assemble`
@@ -36,16 +39,17 @@ The name of the base directory is specified by supplying the parameter `--prefix
 - **`target_tallies.txt`**. A text file summarizing the chosen target reference sequences for the sample run.
 - **`spades_initial_commands.txt`**. A text file listing the spades.py commands used to assemble reads from each gene.
 - **`gnu_parallel_log.txt`**. A text log file produced by GNU `parallel` when running SPAdes gene assemblies.
+- **`gnu_parallel_log.txt`**. A text log file produced by GNU `parallel` when running SPAdes gene assemblies.
 - **`spades_genelist.txt`**. A text file listing all genes with mapped reads.
 - **`exonerate_genelist.txt`**. A text file listing all genes with assembled SPAdes contigs.
 - **`genes_with_seqs.txt`**. A text file listing all genes for which a coding sequence was extracted via Exonerate.
 - **`<prefix>_genes_with_long_paralog_warnings.txt`**. A text file listing all genes which had multiple long-length sequences from different SPAdes contigs (putative paralogs).
 - **`<prefix>_genes_with_paralog_warnings_by_contig_depth.csv`**. A comma-separated-values file listing all genes that had a SPAdes contig depth >1  for at least 75% (default) the length of the reference target file sequence.
-- **`<prefix>_genes_with_stitched_contig.csv`**. A comma-separated-values file with details on whether a stiched contig was created for a given gene.   
+- **`<prefix>_genes_with_stitched_contig.csv`**. A comma-separated-values file with details on whether a stitched contig was created for a given gene.   
 - **`<prefix>_genes_derived_from_putative_chimera_stitched_contig.csv`**. A comma-separated-values file listing all genes that might be derived from a chimeric stitched contig (i.e. comprising multiple paralogs).
 - **`<prefix>_hybpiper_assemble_<date_time>.log`**. A text log file containing many details regarding the pipeline run for the sample. 
 - **`spades.log`**. A text log file containing the concatenated output of the SPAdes assembler for initial SPAdes assemblies for all genes.
-- **`failed_spades.txt`**. A text file listing all genes that had a failed intial SPAdes assembly.
+- **`failed_spades.txt`**. A text file listing all genes that had a failed initial SPAdes assembly.
 - **`redo_spades_commands.txt`**. A text file containing commands to re-run SPAdes for genes with a failed initial assembly.
 - **`spades_redo.log`**. A text log file containing the concatenated output of the SPAdes assembler for SPAdes re-runs.
 - **`spades_duds.txt`**. A text file listing all genes with failed SPAdes re-runs.
@@ -105,7 +109,7 @@ The directory **`paralogs`** contains the fasta file `<gene_name>_paralogs.fasta
 The directory **`intronerate`** will only be present if the flag `--run_intronerate` was provided to the command `hybpiper assemble`. It contains output files produced by Intronerate (the process used to recover introns and supercontigs, if present for the gene/sample).
 
 - **`intronerate_query_stripped.fasta`**. A fasta file containing the recovered gene sequence in amino-acid format, with and 'X' characters removed. Used as a query in Exonerate searches to generate a gff file.
-- **`<gene_name>_supercontig_without_Ns.fasta`**. A fasta file containing a sueprcontig (i.e. exons and introns) for the given gene/sample. Used as a target in Exonerate searches to generate a gff file.
+- **`<gene_name>_supercontig_without_Ns.fasta`**. A fasta file containing a supercontig (i.e. exons and introns) for the given gene/sample. Used as a target in Exonerate searches to generate a gff file.
 - **`<gene_name>_intronerate_supercontig_individual_contig_hits.fasta`**. A fasta file containing the individual SPAdes contigs used to create the supercontig sequence.
 - **`<gene_name>_intronerate_fasta_and_gff.txt`**. A text file containing both Exonerate search alignment and gff details.
 - **`intronerate.gff`**. The gff details only, extracted from the `<gene_name>_intronerate_fasta_and_gff.txt` file.
@@ -140,7 +144,7 @@ The parent directory contains one or more Base directories corresponding to the 
 
 
 ### Optional sequence directory
-If the parameter `--fasta_dir <directory_name>` is provided, the directory will be created the fasta files decribed above will be placed within it, rather than in the parent directory.
+If the parameter `--fasta_dir <directory_name>` is provided, the directory will be created and the fasta files described above will be placed within it, rather than in the parent directory.
 
 
 ## 4.0 `hybpiper paralog_retriever`
@@ -173,4 +177,34 @@ No output files are produced by this command. Results are printed to the termina
  
 ## 7.0 `hybpiper check_targetfile`
 
-No output files are produced by this command. Results are printed to the terminal screen.
+In addition to results printed to the terminal screen, the following file is produced:
+
+- **`fix_targetfile_<date_time>.ctl`**. A control file in text format, logging parameters of the `hybpiper check_targetfile` run, as well as a list of target file sequence names for sequences with low-complexity regions. This `*.ctl` file is required as input for the `hybpiper fix_targetfile` command (see below).
+
+## 8.0 `hybpiper fix_targetfile`
+
+In addition to results printed to the terminal screen, the following files are produced: 
+
+- **`<targetfile_name>_fixed.fasta`**. A fasta file containing filtered and/or fixed target sequences.
+- **`fix_targetfile_report.tsv`**. A table in tab-separated-values format, containing a list of sequences that were removed from the input target file, and a corresponding reason. Note that this list can include multiple frames for a single input sequence (suffix `_frame_1`, `_frame_2`, etc.).
+- **`fix_targetfile_<date_time>.log`**.  A text log file containing details of the `hybpiper fix_targetfile` run. 
+
+### Parent Directory -> Alignments Directory 
+
+The directory **`fix_targetfile_alignments`** will only be present if the flag `--alignments` was provided to the command `hybpiper fix_targetfile`. It contains directories with per-gene unaligned and aligned fasta files, from the trimmed/filtered targetfile. By default, this directory will not be created.
+
+- **`translated_gene_seqs_unaligned`**. A directory containing unaligned fasta files `<gene_name>_unaligned.fasta` with translated, unaligned, per-gene fixed target file sequences. Only present if the input target file contains nucleotide sequences. 
+- **`translated_gene_seqs_aligned`**. A directory containing aligned fasta files `<gene_name>_aligned.fasta` with translated, aligned, per-gene fixed target file sequences. Only present if the input target file contains nucleotide sequences.
+- **`protein_gene_seqs_unaligned`**. A directory containing fasta files `<gene_name>_unaligned.fasta` with aligned per-gene fixed target file sequences. Only present if the input target file contains protein sequences.
+- **`protein_gene_seqs_aligned`**. A directory containing fasta files `<gene_name>_aligned.fasta` with aligned per-gene fixed target file sequences. Only present if the input target file contains protein sequences.
+
+### Parent Directory -> Additional Sequences Directory 
+
+The directory **`fix_targetfile_additional_sequence_files`** will only be present if the flag `--write_all_fasta_files` was provided to the command `hybpiper fix_targetfile`. It contains output fasta files for sequences removed from the fixed target file, according to filtering categories (length threshold, low-complexity regions, etc.). By default, these files will not be written.
+
+- **`<targetfile_name>_low_complexity_regions.fasta`**. A fasta file containing all sequences listed as having low-complexity regions in the `*.ctl` file, regardless of whether the were removed from the fixed targetfile or not.
+- **`<targetfile_name>_short_sequences.fasta`**. A fasta file containing sequences shorter than the "--filter_by_length_percentage" threshold, when compared to the longest representative gene sequence.
+- **`<targetfile_name>_stop_codons_all_frames.fasta`**. A fasta file containing sequences that contained unexpected stop codon in all forward frames.
+- **`<targetfile_name>_undetermined_frame.fasta`**. A fasta file containing sequences with multiple candidate forward reading frames, but no reference sequence to select the 'correct' candidate. Each candidate frame is present as a unique sequence.
+- **`<targetfile_name>_exceeding_maximum_distance_frames_multi.fasta`**. A fasta file containing sequences with multiple candidate forward reading frames and a corresponding reference sequence, but all frames exceeded the maximum allowed distance threshold from the reference.
+- **`<targetfile_name>_exceeding_maximum_distance_frames_single.fasta`**. A fasta file containing sequences with a single candidate forward reading frame and a corresponding reference sequence, but the frame exceeded the maximum allowed distance threshold from the reference.

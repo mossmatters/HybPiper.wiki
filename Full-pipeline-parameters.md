@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.0.3*
+*Documentation current for HybPiper version 2.1.0*
 
 ---
 
@@ -10,12 +10,13 @@
   * [5.0 **`hybpiper paralog_retriever`**](#50-hybpiper-paralog_retriever)
   * [6.0 **`hybpiper check_dependencies`**](#60-hybpiper-check_dependencies)
   * [7.0 **`hybpiper check_targetfile`**](#70-hybpiper-check_targetfile)
+  * [8.0 **`hybpiper fix_targetfile`**](#80-hybpiper-fix_targetfile)
 
 
-This page provides the full options and parameters for each subcommand, along with additional explanations and links where neccessary. The available subcommands can be viewed using the command `hybpiper --help` :
+This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command `hybpiper --help` :
 
 ```
-usage: hybpiper [-h] [--version] {assemble,stats,retrieve_sequences,paralog_retriever,recovery_heatmap,check_dependencies,check_targetfile} ...
+usage: hybpiper [-h] [--version] {assemble,stats,retrieve_sequences,paralog_retriever,recovery_heatmap,check_dependencies,check_targetfile,fix_targetfile} ...
 optional arguments:
   -h, --help            show this help message and exit
   --version, -v         Print the HybPiper version number.
@@ -27,10 +28,11 @@ Subcommands for HybPiper:
     assemble            Assemble gene, intron, and supercontig sequences
     stats               Gather statistics about the HybPiper run(s)
     retrieve_sequences  Retrieve sequences generated from multiple runs of HybPiper
-    paralog_retriever   Retrieve paralog sequences for a given gene, for all samples
     recovery_heatmap    Create a gene recovery heatmap for the HybPiper run
+    paralog_retriever   Retrieve paralog sequences for a given gene, for all samples
     check_dependencies  Run a check for all pipeline dependencies and exit
-    check_targetfile    Check the target file for sequences with low-complexity regions, then exit
+    check_targetfile    Check the target file for issues, then exit
+    fix_targetfile      Fix the target file, then exit
 
 To view parameters and help for a subcommand, use e.g. "assemble --help"
 ```
@@ -41,88 +43,141 @@ To view the full parameters for a particular subcommand, use `hybpiper <subcomma
 ## 1.0 **`hybpiper assemble`**
 
 ```
-usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--bwa | --diamond]
+usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
+                         (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
+                         [--bwa | --diamond]
                          [--diamond_sensitivity {mid-sensitive,sensitive,more-sensitive,very-sensitive,ultra-sensitive}]
-                         [--start_from {map_reads,distribute_reads,assemble_reads,exonerate_contigs}] [--cpu CPU] [--evalue EVALUE]
-                         [--max_target_seqs MAX_TARGET_SEQS] [--cov_cutoff COV_CUTOFF] [--single_cell_assembly] [--kvals KVALS [KVALS ...]]
-                         [--thresh THRESH] [--paralog_min_length_percentage PARALOG_MIN_LENGTH_PERCENTAGE] [--depth_multiplier DEPTH_MULTIPLIER]
-                         [--prefix PREFIX] [--timeout_assemble TIMEOUT_ASSEMBLE] [--timeout_exonerate_contigs TIMEOUT_EXONERATE_CONTIGS] [--target TARGET]
-                         [--exclude EXCLUDE] [--unpaired UNPAIRED] [--no_stitched_contig] [--bbmap_memory BBMAP_MEMORY]
-                         [--bbmap_subfilter BBMAP_SUBFILTER] [--bbmap_threads BBMAP_THREADS]
+                         [--start_from {map_reads,distribute_reads,assemble_reads,exonerate_contigs}]
+                         [--cpu CPU] [--distribute_low_mem] [--evalue EVALUE]
+                         [--max_target_seqs MAX_TARGET_SEQS]
+                         [--cov_cutoff COV_CUTOFF] [--single_cell_assembly]
+                         [--kvals KVALS [KVALS ...]] [--thresh THRESH]
+                         [--paralog_min_length_percentage PARALOG_MIN_LENGTH_PERCENTAGE]
+                         [--depth_multiplier DEPTH_MULTIPLIER]
+                         [--prefix PREFIX]
+                         [--timeout_assemble TIMEOUT_ASSEMBLE]
+                         [--timeout_exonerate_contigs TIMEOUT_EXONERATE_CONTIGS]
+                         [--target TARGET] [--exclude EXCLUDE]
+                         [--unpaired UNPAIRED] [--no_stitched_contig]
+                         [--bbmap_memory BBMAP_MEMORY]
+                         [--bbmap_subfilter BBMAP_SUBFILTER]
+                         [--bbmap_threads BBMAP_THREADS]
                          [--chimeric_stitched_contig_edit_distance CHIMERIC_STITCHED_CONTIG_EDIT_DISTANCE]
-                         [--chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF] [--merged]
-                         [--run_intronerate] [--keep_intermediate_files] [--no_padding_supercontigs] [--verbose_logging] [--run_profiler]
+                         [--chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF]
+                         [--merged] [--run_intronerate]
+                         [--keep_intermediate_files]
+                         [--no_padding_supercontigs] [--verbose_logging]
+                         [--run_profiler]
 
 optional arguments:
   -h, --help            show this help message and exit
   --readfiles READFILES [READFILES ...], -r READFILES [READFILES ...]
-                        One or more read files to start the pipeline. If exactly two are specified, will assume it is paired Illumina reads.
+                        One or more read files to start the pipeline. If
+                        exactly two are specified, will assume it is paired
+                        Illumina reads.
   --targetfile_dna TARGETFILE_DNA, -t_dna TARGETFILE_DNA
-                        FASTA file containing DNA target sequences for each gene. If there are multiple targets for a gene, the id must be of the form:
-                        >Taxon-geneName
+                        FASTA file containing DNA target sequences for each
+                        gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
   --targetfile_aa TARGETFILE_AA, -t_aa TARGETFILE_AA
-                        FASTA file containing amino-acid target sequences for each gene. If there are multiple targets for a gene, the id must be of the
-                        form: >Taxon-geneName
-  --bwa                 Use BWA to search reads for hits to target. Requires BWA and a target file that is nucleotides!
+                        FASTA file containing amino-acid target sequences for
+                        each gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
+  --bwa                 Use BWA to search reads for hits to target. Requires
+                        BWA and a target file that is nucleotides!
   --diamond             Use DIAMOND instead of BLASTx.
   --diamond_sensitivity {mid-sensitive,sensitive,more-sensitive,very-sensitive,ultra-sensitive}
                         Use the provided sensitivity for DIAMOND searches.
   --start_from {map_reads,distribute_reads,assemble_reads,exonerate_contigs}
-                        Start the pipeline from the given step. Note that this relies on the presence of output files for previous steps, produced by a
-                        previous run attempt. Default is map_reads
-  --cpu CPU             Limit the number of CPUs. Default is to use all cores available.
-  --distribute_hi_mem   Distributing and writing reads to individual gene directories will be 40-50 percent faster, but can use orders of magnitude more
-                        memory/RAM with large input files (see wiki)
+                        Start the pipeline from the given step. Note that this
+                        relies on the presence of output files for previous
+                        steps, produced by a previous run attempt. Default is
+                        map_reads
+  --cpu CPU             Limit the number of CPUs. Default is to use all cores
+                        available.
+  --distribute_low_mem  Distributing and writing reads to individual gene
+                        directories will be 40-50 percent slower, but can use
+                        less memory/RAM with large input files (see wiki)
   --evalue EVALUE       e-value threshold for blastx hits, default: 0.0001
   --max_target_seqs MAX_TARGET_SEQS
                         Max target seqs to save in BLASTx search, default: 10
   --cov_cutoff COV_CUTOFF
                         Coverage cutoff for SPAdes. Default is: 8
   --single_cell_assembly
-                        Run SPAdes assemblies in MDA (single-cell) mode. Default is False
+                        Run SPAdes assemblies in MDA (single-cell) mode.
+                        Default is False
   --kvals KVALS [KVALS ...]
-                        Values of k for SPAdes assemblies. SPAdes needs to be compiled to handle larger k-values! Default is auto-detection by SPAdes.
-  --thresh THRESH       Percent identity threshold for retaining Exonerate hits. Default is 55, but increase this if you are worried about contaminant
-                        sequences.
+                        Values of k for SPAdes assemblies. SPAdes needs to be
+                        compiled to handle larger k-values! Default is auto-
+                        detection by SPAdes.
+  --thresh THRESH       Percent identity threshold for retaining Exonerate
+                        hits. Default is 55, but increase this if you are
+                        worried about contaminant sequences.
   --paralog_min_length_percentage PARALOG_MIN_LENGTH_PERCENTAGE
-                        Minimum length percentage of a contig Exonerate hit vs reference protein length for a paralog warning and sequence to be
-                        generated. Default is 0.75
+                        Minimum length percentage of a contig Exonerate hit vs
+                        reference protein length for a paralog warning and
+                        sequence to be generated. Default is 0.75
   --depth_multiplier DEPTH_MULTIPLIER
-                        Assign a long paralog as the "main" sequence if it has a coverage depth <depth_multiplier> times all other long paralogs. Set to
-                        zero to not use depth. Default is 10
-  --prefix PREFIX       Directory name for pipeline output, default is to use the FASTQ file name.
+                        Assign a long paralog as the "main" sequence if it has
+                        a coverage depth <depth_multiplier> times all other
+                        long paralogs. Set to zero to not use depth. Default
+                        is 10
+  --prefix PREFIX       Directory name for pipeline output, default is to use
+                        the FASTQ file name.
   --timeout_assemble TIMEOUT_ASSEMBLE
-                        Kill long-running gene assemblies if they take longer than X percent of average.
+                        Kill long-running gene assemblies if they take longer
+                        than X percent of average.
   --timeout_exonerate_contigs TIMEOUT_EXONERATE_CONTIGS
-                        Kill long-running processes if they take longer than X seconds. Default is 120
-  --target TARGET       Use the target file sequence with this taxon name in Exonerate searches for each gene. Other targets for that gene will be used
-                        only for read sorting. Can be a tab-delimited file (one <gene>\t<taxon_name> per line) or a single taxon name.
-  --exclude EXCLUDE     Do not use any sequence with the specified taxon name string in Exonerate searches. Sequenced from this taxon will still be used
-                        for read sorting.
-  --unpaired UNPAIRED   Include a single FASTQ file with unpaired reads along with two paired read files
-  --no_stitched_contig  Do not create any stitched contigs. The longest single Exonerate hit will be used.
+                        Kill long-running processes if they take longer than X
+                        seconds. Default is 120
+  --target TARGET       Use the target file sequence with this taxon name in
+                        Exonerate searches for each gene. Other targets for
+                        that gene will be used only for read sorting. Can be a
+                        tab-delimited file (one <gene>\t<taxon_name> per line)
+                        or a single taxon name.
+  --exclude EXCLUDE     Do not use any sequence with the specified taxon name
+                        string in Exonerate searches. Sequenced from this
+                        taxon will still be used for read sorting.
+  --unpaired UNPAIRED   Include a single FASTQ file with unpaired reads along
+                        with two paired read files
+  --no_stitched_contig  Do not create any stitched contigs. The longest single
+                        Exonerate hit will be used.
   --bbmap_memory BBMAP_MEMORY
-                        GB memory (RAM ) to use for bbmap.sh with exonerate_hits.py. Default is 1.
+                        MB memory (RAM) to use for bbmap.sh with
+                        exonerate_hits.py. Default is 1000.
   --bbmap_subfilter BBMAP_SUBFILTER
-                        Ban alignments with more than this many substitutions. Default is 7.
+                        Ban alignments with more than this many substitutions.
+                        Default is 7.
   --bbmap_threads BBMAP_THREADS
-                        Number of threads to use for BBmap when searching for chimeric stitched contig. Default is 2.
+                        Number of threads to use for BBmap when searching for
+                        chimeric stitched contig. Default is 1.
   --chimeric_stitched_contig_edit_distance CHIMERIC_STITCHED_CONTIG_EDIT_DISTANCE
-                        Minimum number of differences between one read of a read pair vs the stitched contig reference for a read pair to be flagged as
-                        discordant.
+                        Minimum number of differences between one read of a
+                        read pair vs the stitched contig reference for a read
+                        pair to be flagged as discordant.
   --chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF
-                        Minimum number of discordant reads pairs required to flag a stitched contig as a potential chimera of contigs from multiple
-                        paralogs
-  --merged              For assembly with both merged and unmerged (interleaved) reads.
-  --run_intronerate     Run intronerate to recover fasta files for supercontigs with introns (if present), and introns-only.
+                        Minimum number of discordant reads pairs required to
+                        flag a stitched contig as a potential chimera of
+                        contigs from multiple paralogs
+  --merged              For assembly with both merged and unmerged
+                        (interleaved) reads.
+  --run_intronerate     Run intronerate to recover fasta files for
+                        supercontigs with introns (if present), and introns-
+                        only.
   --keep_intermediate_files
-                        Keep all intermediate files and logs, which can be useful for debugging. Default action is to delete them, which greatly reduces
-                        the total file number).
+                        Keep all intermediate files and logs, which can be
+                        useful for debugging. Default action is to delete
+                        them, which greatly reduces the total file number).
   --no_padding_supercontigs
-                        If Intronerate is run, and a supercontig is created by concatenating multiple SPAdes contigs, do not add 10 "N" characters between
-                        contig joins. By default, Ns will be added.
-  --verbose_logging     If supplied, enable verbose login. NOTE: this can increase the size of the log files by an order of magnitude.
-  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
+                        If Intronerate is run, and a supercontig is created by
+                        concatenating multiple SPAdes contigs, do not add 10
+                        "N" characters between contig joins. By default, Ns
+                        will be added.
+  --verbose_logging     If supplied, enable verbose logging. NOTE: this can
+                        increase the size of the log files by an order of
+                        magnitude.
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
 ```
 
 **Additional information:**
@@ -141,9 +196,9 @@ By default, HybPiper performs per-sample/gene assemblies using SPAdes with the p
 
 This parameter can be used to run per-sample/gene assemblies using SPAdes in MDA (single-cell) mode, i.e. supplying SPAdes with the flag `--sc`.  This setting provides uneven coverage optimisation implemented for single-cell data, which can also assist with the uneven coverage that can result from target-catpure sequencing approaches. As for the `--cov_cutoff` setting above, using the `--single_cell_assembly` flag can result in a) longer contigs for many samples/genes, and/or b) contigs being generated for some samples/genes that previously had none. However, `--sc` mode tends to produce many more contigs that standard mode for each gene, and this can sometimes result in the introduction of incorrect sequence in the gene sequences output by HybPiper. Therefore, we currently only reccommend running HybPiper with the `--single_cell_assembly` flag if essential genes are not recovered using the default SPAdes assembly, and that users **manually examine** the sequence output. 
 
-**`--distribute_hi_mem`**
+**`--distribute_low_mem`**
 
-Using this flag can speed up the distribution of mapped reads to per-gene fasta files by ~40-50%, but can use more memory/RAM. 
+Using this flag can reduce memory/RAM usage when distributing mapped reads to per-gene fasta files, but takes ~40-50% longer. 
 
 
 **`--timeout_assemble`**
@@ -244,68 +299,99 @@ When this flag is supplied, the `hybpiper assemble` command will be run using th
 ## 2.0 **`hybpiper stats`**
 
 ```
-usage: hybpiper stats [-h] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--seq_lengths_filename SEQ_LENGTHS_FILENAME]
+usage: hybpiper stats [-h]
+                      (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
+                      [--seq_lengths_filename SEQ_LENGTHS_FILENAME]
                       [--stats_filename STATS_FILENAME] [--run_profiler]
                       {gene,GENE,supercontig,SUPERCONTIG} namelist
 
 positional arguments:
   {gene,GENE,supercontig,SUPERCONTIG}
-                        Sequence type (gene or supercontig) to recover lengths for
-  namelist              Text file with names of HybPiper output directories, one per line
+                        Sequence type (gene or supercontig) to recover lengths
+                        for
+  namelist              Text file with names of HybPiper output directories,
+                        one per line
 
 optional arguments:
   -h, --help            show this help message and exit
   --targetfile_dna TARGETFILE_DNA, -t_dna TARGETFILE_DNA
-                        FASTA file containing DNA target sequences for each gene. If there are multiple targets for a gene, the id must be of the form:
-                        >Taxon-geneName
+                        FASTA file containing DNA target sequences for each
+                        gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
   --targetfile_aa TARGETFILE_AA, -t_aa TARGETFILE_AA
-                        FASTA file containing amino-acid target sequences for each gene. If there are multiple targets for a gene, the id must be of the
-                        form: >Taxon-geneName
+                        FASTA file containing amino-acid target sequences for
+                        each gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
   --seq_lengths_filename SEQ_LENGTHS_FILENAME
-                        File name for the sequence lengths *.tsv file. Default is <seq_lengths.tsv>.
+                        File name for the sequence lengths *.tsv file. Default
+                        is <seq_lengths.tsv>.
   --stats_filename STATS_FILENAME
-                        File name for the stats *.tsv file. Default is= <hybpiper_stats.tsv>
-  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
+                        File name for the stats *.tsv file. Default is=
+                        <hybpiper_stats.tsv>
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
 ```
 
 ## 3.0 **`hybpiper recovery_heatmap`**
 
 ```
-usage: hybpiper recovery_heatmap [-h] [--heatmap_filename HEATMAP_FILENAME] [--figure_length FIGURE_LENGTH] [--figure_height FIGURE_HEIGHT]
-                                 [--sample_text_size SAMPLE_TEXT_SIZE] [--gene_text_size GENE_TEXT_SIZE] [--heatmap_filetype {png,pdf,eps,tiff,svg}]
+usage: hybpiper recovery_heatmap [-h] [--heatmap_filename HEATMAP_FILENAME]
+                                 [--figure_length FIGURE_LENGTH]
+                                 [--figure_height FIGURE_HEIGHT]
+                                 [--sample_text_size SAMPLE_TEXT_SIZE]
+                                 [--gene_text_size GENE_TEXT_SIZE]
+                                 [--heatmap_filetype {png,pdf,eps,tiff,svg}]
                                  [--heatmap_dpi HEATMAP_DPI] [--run_profiler]
                                  seq_lengths_file
 
 positional arguments:
-  seq_lengths_file      Filename for the seq_lengths file (output of the 'hybpiper stats' command)
+  seq_lengths_file      Filename for the seq_lengths file (output of the
+                        'hybpiper stats' command)
 
 optional arguments:
   -h, --help            show this help message and exit
   --heatmap_filename HEATMAP_FILENAME
-                        Filename for the output heatmap, saved by default as a *.png file. Defaults to "recovery_heatmap"
+                        Filename for the output heatmap, saved by default as a
+                        *.png file. Defaults to "recovery_heatmap"
   --figure_length FIGURE_LENGTH
-                        Length dimension (in inches) for the output heatmap file. Default is automatically calculated based on the number of genes
+                        Length dimension (in inches) for the output heatmap
+                        file. Default is automatically calculated based on the
+                        number of genes
   --figure_height FIGURE_HEIGHT
-                        Height dimension (in inches) for the output heatmap file. Default is automatically calculated based on the number of samples
+                        Height dimension (in inches) for the output heatmap
+                        file. Default is automatically calculated based on the
+                        number of samples
   --sample_text_size SAMPLE_TEXT_SIZE
-                        Size (in points) for the sample text labels in the output heatmap file. Default is automatically calculated based on the number of
-                        samples
+                        Size (in points) for the sample text labels in the
+                        output heatmap file. Default is automatically
+                        calculated based on the number of samples
   --gene_text_size GENE_TEXT_SIZE
-                        Size (in points) for the gene text labels in the output heatmap file. Default is automatically calculated based on the number of
-                        genes
+                        Size (in points) for the gene text labels in the
+                        output heatmap file. Default is automatically
+                        calculated based on the number of genes
   --heatmap_filetype {png,pdf,eps,tiff,svg}
-                        File type to save the output heatmap image as. Default is *.png
+                        File type to save the output heatmap image as. Default
+                        is *.png
   --heatmap_dpi HEATMAP_DPI
-                        Dot per inch (DPI) for the output heatmap image. Default is 150
-  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
+                        Dot per inch (DPI) for the output heatmap image.
+                        Default is 150
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
 ```
 
 ## 4.0 **`hybpiper retrieve_sequences`**
 
 ```
-usage: hybpiper retrieve_sequences [-h] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--sample_names SAMPLE_NAMES]
-                                   [--single_sample_name SINGLE_SAMPLE_NAME] [--hybpiper_dir HYBPIPER_DIR] [--fasta_dir FASTA_DIR] [--skip_chimeric_genes]
-                                   [--stats_file STATS_FILE] [--filter_by column comparison_symbol threshold] [--run_profiler]
+usage: hybpiper retrieve_sequences [-h]
+                                   (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
+                                   [--sample_names SAMPLE_NAMES]
+                                   [--single_sample_name SINGLE_SAMPLE_NAME]
+                                   [--hybpiper_dir HYBPIPER_DIR]
+                                   [--fasta_dir FASTA_DIR]
+                                   [--skip_chimeric_genes]
+                                   [--stats_file STATS_FILE]
+                                   [--filter_by column comparison threshold]
+                                   [--run_profiler]
                                    {dna,aa,intron,supercontig}
 
 positional arguments:
@@ -315,13 +401,16 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   --targetfile_dna TARGETFILE_DNA, -t_dna TARGETFILE_DNA
-                        FASTA file containing DNA target sequences for each gene. If there are multiple targets for a gene, the id must be of the form:
-                        >Taxon-geneName
+                        FASTA file containing DNA target sequences for each
+                        gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
   --targetfile_aa TARGETFILE_AA, -t_aa TARGETFILE_AA
-                        FASTA file containing amino-acid target sequences for each gene. If there are multiple targets for a gene, the id must be of the
-                        form: >Taxon-geneName
+                        FASTA file containing amino-acid target sequences for
+                        each gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
   --sample_names SAMPLE_NAMES
-                        Directory containing Hybpiper output OR a file containing HybPiper output names, one per line
+                        Directory containing Hybpiper output OR a file
+                        containing HybPiper output names, one per line
   --single_sample_name SINGLE_SAMPLE_NAME
                         A single sample name to recover sequences for
   --hybpiper_dir HYBPIPER_DIR
@@ -331,65 +420,101 @@ optional arguments:
   --skip_chimeric_genes
                         Do not recover sequences for putative chimeric genes
   --stats_file STATS_FILE
-                        Stats file produced by "hybpiper stats", required for selective filtering of retrieved sequences
+                        Stats file produced by "hybpiper stats", required for
+                        selective filtering of retrieved sequences
   --filter_by column comparison threshold
-                        Provide three space-separated arguments: 1) column of the stats_file to filter by, 2) "greater" or "smaller", 3) a threshold -
-                        either an integer (raw number of genes) or float (percentage of genes in analysis). This parameter can be supplied more than once
-                        to filter by multiple criteria.
-  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
+                        Provide three space-separated arguments: 1) column of
+                        the stats_file to filter by, 2) "greater" or
+                        "smaller", 3) a threshold - either an integer (raw
+                        number of genes) or float (percentage of genes in
+                        analysis). This parameter can be supplied more than
+                        once to filter by multiple criteria.
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
 ```
 
 ## 5.0 **`hybpiper paralog_retriever`**
 
 ```
-usage: hybpiper paralog_retriever [-h] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--fasta_dir_all FASTA_DIR_ALL]
-                                  [--fasta_dir_no_chimeras FASTA_DIR_NO_CHIMERAS] [--paralog_report_filename PARALOG_REPORT_FILENAME]
+usage: hybpiper paralog_retriever [-h]
+                                  (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
+                                  [--fasta_dir_all FASTA_DIR_ALL]
+                                  [--fasta_dir_no_chimeras FASTA_DIR_NO_CHIMERAS]
+                                  [--paralog_report_filename PARALOG_REPORT_FILENAME]
                                   [--paralogs_above_threshold_report_filename PARALOGS_ABOVE_THRESHOLD_REPORT_FILENAME]
-                                  [--paralogs_list_threshold_percentage PARALOGS_LIST_THRESHOLD_PERCENTAGE] [--heatmap_filename HEATMAP_FILENAME]
-                                  [--figure_length FIGURE_LENGTH] [--figure_height FIGURE_HEIGHT] [--sample_text_size SAMPLE_TEXT_SIZE]
-                                  [--gene_text_size GENE_TEXT_SIZE] [--heatmap_filetype {png,pdf,eps,tiff,svg}] [--heatmap_dpi HEATMAP_DPI]
-                                  [--run_profiler]
+                                  [--paralogs_list_threshold_percentage PARALOGS_LIST_THRESHOLD_PERCENTAGE]
+                                  [--heatmap_filename HEATMAP_FILENAME]
+                                  [--figure_length FIGURE_LENGTH]
+                                  [--figure_height FIGURE_HEIGHT]
+                                  [--sample_text_size SAMPLE_TEXT_SIZE]
+                                  [--gene_text_size GENE_TEXT_SIZE]
+                                  [--heatmap_filetype {png,pdf,eps,tiff,svg}]
+                                  [--heatmap_dpi HEATMAP_DPI] [--run_profiler]
                                   namelist
 
 positional arguments:
-  namelist              Text file containing list of HybPiper output directories, one per line.
+  namelist              Text file containing list of HybPiper output
+                        directories, one per line.
 
 optional arguments:
   -h, --help            show this help message and exit
   --targetfile_dna TARGETFILE_DNA, -t_dna TARGETFILE_DNA
-                        FASTA file containing DNA target sequences for each gene. Used to extract unique gene names for paralog recovery. If there are
-                        multiple targets for a gene, the id must be of the form: >Taxon-geneName
+                        FASTA file containing DNA target sequences for each
+                        gene. Used to extract unique gene names for paralog
+                        recovery. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
   --targetfile_aa TARGETFILE_AA, -t_aa TARGETFILE_AA
-                        FASTA file containing amino-acid target sequences for each gene. Used to extract unique gene names for paralog recovery. If there
-                        are multiple targets for a gene, the id must be of the form: >Taxon-geneName
+                        FASTA file containing amino-acid target sequences for
+                        each gene. Used to extract unique gene names for
+                        paralog recovery. The fasta headers must follow the
+                        naming convention: >TaxonID-geneName
   --fasta_dir_all FASTA_DIR_ALL
-                        Specify directory for output FASTA files (ALL). Default is "paralogs_all".
+                        Specify directory for output FASTA files (ALL).
+                        Default is "paralogs_all".
   --fasta_dir_no_chimeras FASTA_DIR_NO_CHIMERAS
-                        Specify directory for output FASTA files (no putative chimeric sequences). Default is "paralogs_no_chimeras".
+                        Specify directory for output FASTA files (no putative
+                        chimeric sequences). Default is
+                        "paralogs_no_chimeras".
   --paralog_report_filename PARALOG_REPORT_FILENAME
-                        Specify the filename for the paralog *.tsv report table
+                        Specify the filename for the paralog *.tsv report
+                        table
   --paralogs_above_threshold_report_filename PARALOGS_ABOVE_THRESHOLD_REPORT_FILENAME
-                        Specify the filename for the *.txt list of genes with paralogs in <paralogs_list_threshold_percentage> number of samples
+                        Specify the filename for the *.txt list of genes with
+                        paralogs in <paralogs_list_threshold_percentage>
+                        number of samples
   --paralogs_list_threshold_percentage PARALOGS_LIST_THRESHOLD_PERCENTAGE
-                        Percent of total number of samples and genes that must have paralog warnings to be reported in the <genes_with_paralogs.txt>
-                        report file. The default is 0.0, meaning that all genes and samples with at least one paralog warning will be reported
+                        Percent of total number of samples and genes that must
+                        have paralog warnings to be reported in the
+                        <genes_with_paralogs.txt> report file. The default is
+                        0.0, meaning that all genes and samples with at least
+                        one paralog warning will be reported
   --heatmap_filename HEATMAP_FILENAME
-                        Filename for the output heatmap, saved by default as a *.png file. Defaults to "paralog_heatmap"
+                        Filename for the output heatmap, saved by default as a
+                        *.png file. Defaults to "paralog_heatmap"
   --figure_length FIGURE_LENGTH
-                        Length dimension (in inches) for the output heatmap file. Default is automatically calculated based on the number of genes
+                        Length dimension (in inches) for the output heatmap
+                        file. Default is automatically calculated based on the
+                        number of genes
   --figure_height FIGURE_HEIGHT
-                        Height dimension (in inches) for the output heatmap file. Default is automatically calculated based on the number of samples
+                        Height dimension (in inches) for the output heatmap
+                        file. Default is automatically calculated based on the
+                        number of samples
   --sample_text_size SAMPLE_TEXT_SIZE
-                        Size (in points) for the sample text labels in the output heatmap file. Default is automatically calculated based on the number of
-                        samples
+                        Size (in points) for the sample text labels in the
+                        output heatmap file. Default is automatically
+                        calculated based on the number of samples
   --gene_text_size GENE_TEXT_SIZE
-                        Size (in points) for the gene text labels in the output heatmap file. Default is automatically calculated based on the number of
-                        genes
+                        Size (in points) for the gene text labels in the
+                        output heatmap file. Default is automatically
+                        calculated based on the number of genes
   --heatmap_filetype {png,pdf,eps,tiff,svg}
-                        File type to save the output heatmap image as. Default is png
+                        File type to save the output heatmap image as. Default
+                        is png
   --heatmap_dpi HEATMAP_DPI
-                        Dots per inch (DPI) for the output heatmap image. Default is 300
-  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
+                        Dots per inch (DPI) for the output heatmap image.
+                        Default is 300
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
 ```
 
 
@@ -407,30 +532,47 @@ optional arguments:
 usage: hybpiper check_dependencies [-h] [--run_profiler]
 
 optional arguments:
-  -h, --help  show this help message and exit
-  --run_profiler  If supplied, run the subcommand using cProfile. Saves a *.csv file of results
+  -h, --help      show this help message and exit
+  --run_profiler  If supplied, run the subcommand using cProfile. Saves a
+                  *.csv file of results
 ```
   
 ## 7.0 **`hybpiper check_targetfile`**
 
 ```
-usage: hybpiper check_targetfile [-h] (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA) [--sliding_window_size SLIDING_WINDOW_SIZE]
-                                 [--complexity_minimum_threshold COMPLEXITY_MINIMUM_THRESHOLD] [--run_profiler]
+usage: hybpiper check_targetfile [-h]
+                                 (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
+                                 [--no_terminal_stop_codons]
+                                 [--sliding_window_size SLIDING_WINDOW_SIZE]
+                                 [--complexity_minimum_threshold COMPLEXITY_MINIMUM_THRESHOLD]
+                                 [--run_profiler]
 
 optional arguments:
   -h, --help            show this help message and exit
   --targetfile_dna TARGETFILE_DNA, -t_dna TARGETFILE_DNA
-                        FASTA file containing DNA target sequences for each gene. If there are multiple targets for a gene, the id must be of the form:
-                        >Taxon-geneName
+                        FASTA file containing DNA target sequences for each
+                        gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
   --targetfile_aa TARGETFILE_AA, -t_aa TARGETFILE_AA
-                        FASTA file containing amino-acid target sequences for each gene. If there are multiple targets for a gene, the id must be of the
-                        form: >Taxon-geneName
+                        FASTA file containing amino-acid target sequences for
+                        each gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
+  --no_terminal_stop_codons
+                        When testing for open reading frames, do not allow a
+                        translated frame to have a single stop codon at the
+                        C-terminus of the translated protein sequence. Default
+                        is False.
   --sliding_window_size SLIDING_WINDOW_SIZE
-                        Number of characters (single-letter DNA or amino-acid codes) to include in the sliding window for low-complexity check
+                        Number of characters (single-letter DNA or amino-acid
+                        codes) to include in the sliding window when checking
+                        for sequences with low-complexity-regions.
   --complexity_minimum_threshold COMPLEXITY_MINIMUM_THRESHOLD
-                        Minimum threshold value. Beneath this value, the sequence in the sliding window is flagged as low-complexity, and the
-                        corresponding target file sequence is reported as having low-complexity regions
-  --run_profiler        If supplied, run the subcommand using cProfile. Saves a *.csv file of results
+                        Minimum threshold value. Beneath this value, the
+                        sequence in the sliding window is flagged as low
+                        complexity, and the corresponding target file sequence
+                        is reported as having low-complexity regions.
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
 ```
 
 **Additional information:**
@@ -447,5 +589,98 @@ By default, the threshold below which a DNA sequence within the sliding window w
 
 By default, the threshold below which a protein sequence within the sliding window will be flagged as low-complexity is set to `3.0`. However, for a protein target file containing only `ARNDCQEGHILKMFPSTWYV` characters (i.e. assuming no ambiguity characters), the maximum 'complexity value' achievable is `4.0`, and so alternative values up to `4.0` can be used.
 
-See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations#12-target-files-with-low-complexity-sequences-troubleshooting) for some additional details. 
+See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations#12-target-files-with-low-complexity-sequences-troubleshooting) for additional details. 
+
+
+## 8.0 **`hybpiper fix_targetfile`**
+
+```
+usage: hybpiper fix_targetfile [-h]
+                               (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
+                               [--no_terminal_stop_codons]
+                               [--allow_gene_removal]
+                               [--reference_protein_file REFERENCE_PROTEIN_FILE]
+                               [--maximum_distance FLOAT]
+                               [--filter_by_length_percentage FLOAT]
+                               [--keep_low_complexity_sequences]
+                               [--alignments]
+                               [--concurrent_alignments INTEGER]
+                               [--threads_per_concurrent_alignment INTEGER]
+                               [--write_all_fasta_files] [--verbose_logging]
+                               [--run_profiler]
+                               control_file
+
+positional arguments:
+  control_file          The *.ctl file, as output by the command "hybpiper
+                        check_targetfile".
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --targetfile_dna TARGETFILE_DNA, -t_dna TARGETFILE_DNA
+                        FASTA file containing DNA target sequences for each
+                        gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
+  --targetfile_aa TARGETFILE_AA, -t_aa TARGETFILE_AA
+                        FASTA file containing amino-acid target sequences for
+                        each gene. The fasta headers must follow the naming
+                        convention: >TaxonID-geneName
+  --no_terminal_stop_codons
+                        When testing for open reading frames, do not allow a
+                        translated frame to have a single stop codon at the
+                        C-terminus of the translated protein sequence. Default
+                        is False. If supplied, this parameter will override
+                        the setting in the *.ctl file.
+  --allow_gene_removal  Allow frame-correction and filtering steps to remove
+                        all representative sequences for a given gene. Default
+                        is False; HybPiper will exit with an information
+                        message instead. If supplied, this parameter will
+                        override the setting in the *.ctl file.
+  --reference_protein_file REFERENCE_PROTEIN_FILE
+                        If a given DNA sequence can be translated in more than
+                        one forward frame without stop codons, choose the
+                        translation that best matches the corresponding
+                        reference protein provided in this fasta file. The
+                        fasta headers must follow the naming convention:
+                        >TaxonID-geneName
+  --maximum_distance FLOAT
+                        When comparing candidate DNA translation frames to a
+                        reference protein, the maximum distance allowed
+                        between the translated frame and the reference
+                        sequence for any candidate translation frame to be
+                        selected. Useful to filter out sequences with
+                        frameshifts that do NOT introduce stop codons. 0.0
+                        means identical sequences, 1.0 means completely
+                        different sequences. Default is 0.5
+  --filter_by_length_percentage FLOAT
+                        If more than one representative sequence is present
+                        for a given gene, filter out sequences shorter than
+                        this percentage of the longest gene sequence length.
+                        Default is 0.0 (all sequences retained).
+  --keep_low_complexity_sequences
+                        Keep sequences that contain regions of low complexity,
+                        as identified by the command "hybpiper
+                        check_targetfile". Default is to remove these
+                        sequences.
+  --alignments          Create per-gene alignments from the final
+                        fixed/filtered target file sequences. Note that DNA
+                        sequences will be translated prior to alignment.
+  --concurrent_alignments INTEGER
+                        Number of alignments to run concurrently. Default is
+                        1.
+  --threads_per_concurrent_alignment INTEGER
+                        Number of threads to run each concurrent alignment
+                        with. Default is 1.
+  --write_all_fasta_files
+                        If provided, *.fasta files will be written for
+                        sequences removed from the fixed/filtered target file,
+                        according to filtering categories (length threshold,
+                        low-complexity regions, etc.). By default, these files
+                        will not be written.
+  --verbose_logging     If supplied, enable verbose logging. NOTE: this will
+                        increase the size of the log files.
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
+```
+
+See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations#12-target-files-with-low-complexity-sequences-troubleshooting) for additional details. 
 

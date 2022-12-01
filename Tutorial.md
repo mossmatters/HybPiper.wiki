@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.0.3*
+*Documentation current for HybPiper version 2.1.0*
 
 ---
 
@@ -32,7 +32,7 @@ The extracted directory `test_dataset` contains the following files:
       ACGTGCCGTTCCGCGGCGTGCGCGGTGTACTGCCGTGCCGACTCGGCGTACCTTTGCGCG
 
 
-   Having multiple sources for each gene increases the likelihood that reads will map to the targets during the first phase. HybPiper then    chooses the version with the best overall mapping score to serve as a reference for extracting coding sequences.
+   Having multiple sources for each gene increases the likelihood that reads will map to the targets during the first phase. HybPiper then chooses the version with the best overall mapping score to serve as a reference for extracting coding sequences.
 
 - **`namelist.txt`** A file containing the list of sample names, one per line. While not required, this file will help run the main HybPiper script and post-processing scripts on multiple samples.
 

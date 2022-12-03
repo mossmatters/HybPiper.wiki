@@ -200,11 +200,11 @@ The directory **`fix_targetfile_alignments`** will only be present if the flag `
 
 ### Parent Directory -> Additional Sequences Directory 
 
-The directory **`fix_targetfile_additional_sequence_files`** will only be present if the flag `--write_all_fasta_files` was provided to the command `hybpiper fix_targetfile`. It contains output fasta files for sequences removed from the fixed target file, according to filtering categories (length threshold, low-complexity regions, etc.). By default, these files will not be written.
+The directory **`fix_targetfile_additional_sequence_files`** will only be present if the flag `--write_all_fasta_files` was provided to the command `hybpiper fix_targetfile`. It contains fasta files for sequences removed from the fixed target file, grouped according to filtering categories (length threshold, low-complexity regions, etc.). By default, these files will not be written.
 
-- **`<targetfile_name>_low_complexity_regions.fasta`**. A fasta file containing all sequences listed as having low-complexity regions in the `*.ctl` file, regardless of whether the were removed from the fixed targetfile or not.
+- **`<targetfile_name>_low_complexity_regions.fasta`**. A fasta file containing all sequences listed as having low-complexity regions in the `*.ctl` file, regardless of whether they were removed from the fixed targetfile or not.
 - **`<targetfile_name>_short_sequences.fasta`**. A fasta file containing sequences shorter than the "--filter_by_length_percentage" threshold, when compared to the longest representative gene sequence.
-- **`<targetfile_name>_stop_codons_all_frames.fasta`**. A fasta file containing sequences that contained unexpected stop codon in all forward frames.
+- **`<targetfile_name>_stop_codons_all_frames.fasta`**. A fasta file containing sequences with unexpected stop codons in all forward frames.
 - **`<targetfile_name>_undetermined_frame.fasta`**. A fasta file containing sequences with multiple candidate forward reading frames, but no reference sequence to select the 'correct' candidate. Each candidate frame is present as a unique sequence.
 - **`<targetfile_name>_exceeding_maximum_distance_frames_multi.fasta`**. A fasta file containing sequences with multiple candidate forward reading frames and a corresponding reference sequence, but all frames exceeded the maximum allowed distance threshold from the reference.
 - **`<targetfile_name>_exceeding_maximum_distance_frames_single.fasta`**. A fasta file containing sequences with a single candidate forward reading frame and a corresponding reference sequence, but the frame exceeded the maximum allowed distance threshold from the reference.

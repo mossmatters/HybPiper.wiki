@@ -161,7 +161,7 @@ When processing a target file containing **protein** sequences with `hybpiper fi
 
 2) If sequences with low-complexity regions were detected by `hybpiper check_targetfile` (and hence listed in the control `*.ctl` file), remove such sequences from the fixed target file (if not already removed by the previous step). This behaviour can be controlled by the `--keep_low_complexity_sequences` flag.
 
-For a list of output files produced by the command `hybpiper fix_targetfile`, see [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#80-hybpiper-fix_targetfile)
+For a list of output files produced by the command `hybpiper fix_targetfile`, see [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#80-hybpiper-fix_targetfile).
 
 
 ## 2.0 Read mapping

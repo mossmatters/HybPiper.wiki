@@ -159,7 +159,7 @@ When processing a target file containing **protein** sequences with `hybpiper fi
 
 1) Filter all sequences on a per-gene basis, using the `--filter_by_length_percentage` parameter threshold. If there is more than one representative sequence for a given gene, sequences less than the threshold length of the longest representative sequence will be removed. This can be useful because if such shorter target sequences are selected as the 'best' target file reference for Exonerate searches of assembled contigs when running `hybpiper assemble`, they will limit the maximum length of locus sequence that can be recovered. Note that this threshold defaults to `0.0` (all sequences retained).
 
-2) If sequences with low-complexity regions were detected by `hybpiper check_targetfile` (and hence listed in the control `*.ctl` file), remove such sequences from the fixed target file (if not already removed by the previous step). This behaviour can be controlled by the `--keep_low_complexity_sequences` flag.
+2) If sequences with low-complexity regions were detected by `hybpiper check_targetfile` (and hence listed in the control `*.ctl` file), remove such sequences from the fixed target file (if not already removed by the previous steps). This behaviour can be controlled by the `--keep_low_complexity_sequences` flag.
 
 For a list of output files produced by the command `hybpiper fix_targetfile`, see [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#80-hybpiper-fix_targetfile).
 

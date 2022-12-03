@@ -148,7 +148,7 @@ The command `hybpiper fix_targetfile` performs the following steps:
 
 3) If a sequence contains multiple candidate forward open reading frames with no unexpected stop codons, check for an 'external' protein reference. If found, select the reading frame with the least distance from the reference. If all candidate frames exceed the maximum allowed distance from the reference, remove the sequence from the fixed target file. If no 'external' protein reference is found, save the candidate frames until all sequences have been processed with the steps above.
 
-4) For sequences with more than once candidate frame but no 'external' reference, check for an 'internal' reference (from step 1 above). If found, select the reading frame with the least distance from the reference. If all candidate frames exceed the maximum allowed distance from the reference, remove the sequence from the fixed target file. Note that if there is more than one 'internal' refernce for a given gene, the longest sequence is used.
+4) For sequences with more than once candidate frame but no 'external' reference, check for an 'internal' reference (from step 1 above). If found, select the reading frame with the least distance from the reference. If all candidate frames exceed the maximum allowed distance from the reference, remove the sequence from the fixed target file. Note that if there is more than one 'internal' reference for a given gene, the longest sequence is used.
 
 5) Filter all remaining accepted sequences/frames by length, on a per-gene basis, using the `--filter_by_length_percentage` parameter threshold. If there is more than one representative sequence for a given gene, sequences less than the threshold length of the longest representative sequence will be removed. This can be useful because if such shorter target sequences are selected as the 'best' target file reference for Exonerate searches of assembled contigs when running `hybpiper assemble`, they will limit the maximum length of locus sequence that can be recovered. Note that this threshold defaults to `0.0` (all sequences retained).
 
@@ -161,7 +161,7 @@ When processing a target file containing **protein** sequences with `hybpiper fi
 
 2) If sequences with low-complexity regions were detected by `hybpiper check_targetfile` (and hence listed in the control `*.ctl` file), remove such sequences from the fixed target file (if not already removed by the previous step). This behaviour can be controlled by the `--keep_low_complexity_sequences` flag.
 
-For a list of output files produced by the command `hybpiper fix_targetfile`, see [here](link)
+For a list of output files produced by the command `hybpiper fix_targetfile`, see [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#80-hybpiper-fix_targetfile)
 
 
 ## 2.0 Read mapping

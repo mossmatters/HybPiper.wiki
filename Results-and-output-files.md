@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.0*
+*Documentation current for HybPiper version 2.1.2*
 
 ---
 
@@ -43,11 +43,12 @@ The name of the base directory is specified by supplying the parameter `--prefix
 - **`spades_genelist.txt`**. A text file listing all genes with mapped reads.
 - **`exonerate_genelist.txt`**. A text file listing all genes with assembled SPAdes contigs.
 - **`genes_with_seqs.txt`**. A text file listing all genes for which a coding sequence was extracted via Exonerate.
+- **`<prefix>_genes_with_non_terminal_stop_codons.txt`**. A text log file containing gene names for any gene with an output sequence containing one or more internal (i.e., non-terminal) stop codons.
 - **`<prefix>_genes_with_long_paralog_warnings.txt`**. A text file listing all genes which had multiple long-length sequences from different SPAdes contigs (putative paralogs).
 - **`<prefix>_genes_with_paralog_warnings_by_contig_depth.csv`**. A comma-separated-values file listing all genes that had a SPAdes contig depth >1  for at least 75% (default) the length of the reference target file sequence.
 - **`<prefix>_genes_with_stitched_contig.csv`**. A comma-separated-values file with details on whether a stitched contig was created for a given gene.   
 - **`<prefix>_genes_derived_from_putative_chimera_stitched_contig.csv`**. A comma-separated-values file listing all genes that might be derived from a chimeric stitched contig (i.e. comprising multiple paralogs).
-- **`<prefix>_hybpiper_assemble_<date_time>.log`**. A text log file containing many details regarding the pipeline run for the sample. 
+- **`<prefix>_hybpiper_assemble_<date_time>.log`**. A text log file containing many details regarding the pipeline run for the sample.
 - **`spades.log`**. A text log file containing the concatenated output of the SPAdes assembler for initial SPAdes assemblies for all genes.
 - **`failed_spades.txt`**. A text file listing all genes that had a failed initial SPAdes assembly.
 - **`redo_spades_commands.txt`**. A text file containing commands to re-run SPAdes for genes with a failed initial assembly.
@@ -80,7 +81,7 @@ The SPAdes assembly directory is produced by the SPAdes assembler; in this case 
 The Exonerate directory will have the same name as the base directory (i.e. the sample name), and contains output files and folder produced by the `exonerate_hits.py` module. 
 
 - **`exonerate_results.fasta`**. The output of the initial Exonerate search of the target protein against the SPAdes contigs. This file contains both Exonerate alignments, and fasta sequence for the extracted coding region.
-- **`exonerate_stats.tsv`**. A table in tab-separated-values format, containing information on all SPAdes contigs with Exonerate hits against the 'best' reference target sequence.
+- **`exonerate_stats.tsv`**. A table in tab-separated-values format, containing information on SPAdes contigs with Exonerate hits against the 'best' reference target sequence, if they passed the intitial global similarity filter set by `--thresh`.
 - **`exonerate_hits_trimmed.FAA`**. A fasta file containing amino-acid sequences of one or more Exonerate hits used to create the output gene sequence.
 - **`exonerate_hits_trimmed.FNA`**. A fasta file containing nucleotide sequences of one or more Exonerate hits used to create the output gene sequence.
 - **`genes_with_stitched_contig.csv`**. A file in comma-separated-values format, providing details on whether the given gene/sample sequence was derived from a stitched contig.

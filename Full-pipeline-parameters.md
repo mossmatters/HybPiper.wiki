@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.0*
+*Documentation current for HybPiper version 2.1.2*
 
 ---
 
@@ -22,9 +22,7 @@ optional arguments:
   --version, -v         Print the HybPiper version number.
 
 Subcommands for HybPiper:
-  Valid subcommands:
 
-  {assemble,stats,retrieve_sequences,paralog_retriever,recovery_heatmap,check_dependencies,check_targetfile}
     assemble            Assemble gene, intron, and supercontig sequences
     stats               Gather statistics about the HybPiper run(s)
     retrieve_sequences  Retrieve sequences generated from multiple runs of HybPiper
@@ -64,6 +62,7 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--bbmap_threads BBMAP_THREADS]
                          [--chimeric_stitched_contig_edit_distance CHIMERIC_STITCHED_CONTIG_EDIT_DISTANCE]
                          [--chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF]
+                         [--exonerate_hit_sliding_window_size EXONERATE_HIT_SLIDING_WINDOW_SIZE]
                          [--merged] [--run_intronerate]
                          [--keep_intermediate_files]
                          [--no_padding_supercontigs] [--verbose_logging]
@@ -159,6 +158,9 @@ optional arguments:
                         Minimum number of discordant reads pairs required to
                         flag a stitched contig as a potential chimera of
                         contigs from multiple paralogs
+  --exonerate_hit_sliding_window_size EXONERATE_HIT_SLIDING_WINDOW_SIZE
+                        Size of the sliding window (in amino-acids) when trimming 
+                        termini of Exonerate hits. Default is 3.
   --merged              For assembly with both merged and unmerged
                         (interleaved) reads.
   --run_intronerate     Run intronerate to recover fasta files for

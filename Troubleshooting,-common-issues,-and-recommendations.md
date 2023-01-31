@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.0*
+*Documentation current for HybPiper version 2.1.2*
 
 ---
 
@@ -13,6 +13,10 @@
 
 - [2.0 Read mapping](#20-read-mapping)
   * [2.1 BWA vs BLAST/DIAMOND](#21-bwa-vs-blastdiamond)
+
+
+- [3.0 Output sequences](#30-output-sequences)
+  * [3.1 Sequences containing stop codons](#31-sequences-containing-stop-codons)
 
 
 ## 1.0 Target file
@@ -222,4 +226,92 @@ As can be seen from the statistics above, BLASTx takes significantly longer than
 
 
 **Note:** When using BLASTx/DIAMOND, we have found that an eValue of 1e-4 works well, and this is the default. The user can change this using the parameter `--evalue`.
+
+
+
+## 3.0 Output sequences
+
+### 3.1 Sequences containing stop codons
+
+Ideally, if you run HybPiper with a target file containing protein-coding sequences comprising exons only, your output `*.FNA` and `.FAA` sequences should not contain any internal stop codons (of course, a terminal stop codon at an expected position is fine). If HybPiper detects an internal stop codon in one or more of your output sequences, it issues a warning and writes the corresponding gene names to the file `<prefix>_genes_with_non_terminal_stop_codons.txt`. This will allow you to check any problematic sequences, and troubleshoot possible causes.
+
+There are three main reasons that HybPiper can produce an output sequence containing an internal stop codon:
+
+1) One or more incorrect sequences in your target file. For example, if a given target file sequence for a protein-coding gene accidentally contains an intron sequence, and HybPiper selects this target file sequence as the 'best' reference for a given gene, the intron will be included in the query sequence during Exonerate searches of SPAdes contigs. As HybPiper runs Exonerate using the `protein2genome` model, it expects the query sequence to comprise exon sequences only; the intron sequence in the query could potentially be aligned with the corresponding intron sequence in the SPAdes contig target, and this region will be extracted as putative exonic coding sequence and possibly incorporated into the final `*.FNA` output sequence for this gene. If the intron sequence contains stop codons, so will your output gene sequence.
+
+
+2) The SPAdes assembler has assembled a contig with a stop codon in the middle of exonic sequence, and this exonic sequence aligns well with the target file protein reference in Exonerate alignments. This situation can occur when reads assembled for a given gene (or a subset of the reads) do indeed encode an in-frame stop codon. We have observed that SPAdes can, on occasion, include this stop codon in the assembled contig even if there is a greater number of reads encoding a non-stop codon at this position.   
+
+
+3) Exonerate has 'incorrectly' extended an alignment between the target file protein query and a SPAdes nucleotide target. This can result in non-coding or intron sequence from the SPAdes target contig getting incorporated in to the output sequence for a given gene. Consider the Exonerate alignment below:
+
+
+
+```
+ 941 : ValTyrPheGlyAsnValCysLeuArgPheLeuProValValPheAspIleValIleHisArgT : 962
+       :!!   |||  ! ! |||  !!!!! !|||! !  !  !|||||||||||||||||||||||||
+       IleLeuPheLeu***ValIlePheLeuPheTyrVal***ValPheAspIleValIleHisArgT
+ 136 : ATTCTGTTTCTTTAAGTGATTTTCCTTTTTTATGTTTAGGTGTTCGACATAGTTATACACAGGT : 199
+
+ 963 : yrLeuGluIleProProValThrLysSerLeuGluThrLeuLeuGluHisLeuGlyCysLeuTy : 983
+       ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+       yrLeuGluIleProProValThrLysSerLeuGluThrLeuLeuGluHisLeuGlyCysLeuTy
+ 200 : ACTTGGAGATACCACCAGTCACAAAATCACTGGAGACATTACTGGAACATTTAGGCTGTCTCTA : 262
+
+ 984 : rLysPheHisAspArg : 988
+       ||||||||||! !!:!
+       rLysPheHisGlyLys
+ 263 : TAAATTTCATGGTAAG : 279
+
+```
+
+Here you can see that the beginning of the alignment between the target file protein and the SPAdes nucleotide target looks dubious, and actually includes stop codons in the target. A closer examination of the target sequence (not shown) reveals that this region of the Exonerate alignment does indeed correspond to an intron sequence, and should not be included in the `*.FNA` sequence output by HybPiper. 
+
+As of HybPiper version 2.1.1, a new filter has been added to process Exonerate alignments and trim the 5' and 3' termini of SPAdes hits to remove such spurious sequences. Briefly, the new filter applies a sliding window to the Exonerate alignment, and calculates the similarity between the query and target within the window sequence. It then checks if the similarity is above a given threshold, and, if so, no trimming is applied. If the similarity is below the threshold, consecutive sliding windows are tested. Once a sliding window above the threshold is found, the target sequence is trimmed to start at this position (or, more particularly, at the first codon position within the window that is identical to the query, as denoted by `|||`). The size of the sliding windows can be adjusted using the parameter `--exonerate_hit_sliding_window_size` when running `hybpiper assemble` (default size is 3 amino acids), and the similarity threshold is set by the `--thresh` value (as also used to initially filter Exonerate alignments at a global level; the default value is 55). 
+
+For example, in the alignment above the first sliding window starting at the 5' end contains the region:
+
+```
+ValTyrPhe
+:!!   |||
+IleLeuPhe
+ATTCTGTTT
+```
+
+...with a similarity score of 1/3 or 33.3%. As this is below the threshold of 55%, the next sliding window is tested:
+
+```
+TyrPheGly
+   |||  !
+LeuPheLeu
+CTGTTTCTT
+```
+
+...which also has a similarity score of 33%. This process continues until a window above the threshold is found, in this case:
+
+```
+ValValPhe
+  !||||||
+***ValPhe
+TAGGTGTTC
+```
+
+...with a similarity score of 66.6%. The first amino-acid position in the window with an identical match is identified (in this case, the second `Val`), and the hit sequence is trimmed to begin at this position. So, for this example Exonerate alignment, the hit sequence will be 5' trimmed to begin at:
+
+```
+GTGTTCGACATAGTTATACACAGGT...etc.
+```
+
+The same process is then applied starting from the 3' end of the Exonerate alignment, and the hit sequence is 3' trimmed if necessary.
+
+
+**IMPORTANT:** While this filter can be effective in 'cleaning up' Exonerate alignments prior to generating output sequences, it should be noted that the sensitivity and specificity of trimming is dependent on a combination of sliding window size, threshold, and the specific Exonerate alignment for any given hit. Therefore, different hits (and indeed the two termini of a single hit) might be more accurately trimmed with different sliding window sizes and thresholds. Currently, HybPiper applies a single sliding window size and threshold to all sequences for a given run. If you would like to try different options, you can re-run the `hybpiper assemble` command using the `--start_from exonerate_contigs` parameter, and vary the `--exonerate_hit_sliding_window_size` and `--thresh` values as desired.
+
+The raw Exonerate alignment(s) for a given gene can be found in the `exonerate_results.fasta` file, located within each gene directory under a subdirectory named after your `--prefix`. For example, for gene `5166` from a sample run with `--prefix ERR3650077`, the `exonerate_results.fasta` file can be found at `ERR3650077/5166/ERR3650077/exonerate_results.fasta` (also see [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#base-directory---gene-directory---exonerate-directory)). This file can be opened in any text editor. 
+
+To determine which of the Exonerate alignments contain SPAdes contig hit sequence that was included in the output gene `*.FNA` file, open the `exonerate_stats.tsv` file (found in the same directory) using a spreadsheet program such as Excel, Numbers or Calc. This report contains information on all SPAdes contigs with Exonerate hits against the 'best' reference target sequence, if they passed the initial global similarity filter set by `--thresh`. To determine whether a given contig hit was 5' or 3' trimmed using the filter described above, the relevant columns are `query_HSP_range_limits_original` and `query_HSP_range_limits_trimmed` (coordinates are relative to the amino-acid reference) and/or `hit_HSP_range_limits_original` and `hit_HSP_range_limits_trimmed` (coordinates are relative to the nucleotide SPAdes contig). Note that the `3-prime_bases_trimmed` column refers to a different trimming stage that occurs later in the pipeline.  
+
+
+
+
 

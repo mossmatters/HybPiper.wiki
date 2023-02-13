@@ -14,7 +14,7 @@ To avoid issues with incompatible conda package versions, we strongly recommend 
 conda create --name hybpiper
 ```
 
-Before installing HybPiper, make sure you have the conda channels `bioconda` and `conda-forge` added by following the instructions [here](https://bioconda.github.io/user/install.html#set-up-channels). The commands required are:
+Before installing HybPiper, make sure you have the conda channels `bioconda` and `conda-forge` added by following the instructions [here](https://bioconda.github.io/#usage). The commands required are:
 
 ```
 conda config --add channels defaults

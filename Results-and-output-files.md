@@ -1,8 +1,9 @@
-*Documentation current for HybPiper version 2.1.2*
+*Documentation current for HybPiper version 2.1.3*
 
 ---
 
 - [1.0 `hybpiper assemble`](#10-hybpiper-assemble)
+  * [Output Directory](#output-directory)
   * [Base Directory](#base-directory)
   * [Base Directory -> Gene Directory](#base-directory---gene-directory)
   * [Base Directory -> Gene Directory -> SPAdes Directory](#base-directory---gene-directory---spades-directory)
@@ -27,6 +28,11 @@
 
 
 ## 1.0 `hybpiper assemble`
+
+### Output Directory
+
+Optional. The parent output directory if supplied using the parameter `--hybpiper_output` or `-o`.
+
 
 ### Base Directory
 The name of the base directory is specified by supplying the parameter `--prefix` to the `hybpiper assemble` command. If `--prefix` is not provided, it is generated from the read file names.

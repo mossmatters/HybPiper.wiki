@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.2*
+*Documentation current for HybPiper version 2.1.3*
 
 ---
 
@@ -63,10 +63,11 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--chimeric_stitched_contig_edit_distance CHIMERIC_STITCHED_CONTIG_EDIT_DISTANCE]
                          [--chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF]
                          [--exonerate_hit_sliding_window_size EXONERATE_HIT_SLIDING_WINDOW_SIZE]
+                         [--exonerate_hit_sliding_window_thresh EXONERATE_HIT_SLIDING_WINDOW_THRESH]
                          [--merged] [--run_intronerate]
                          [--keep_intermediate_files]
                          [--no_padding_supercontigs] [--verbose_logging]
-                         [--run_profiler]
+                         [--hybpiper_output OUTPUT_FOLDER] [--run_profiler]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -159,8 +160,12 @@ optional arguments:
                         flag a stitched contig as a potential chimera of
                         contigs from multiple paralogs
   --exonerate_hit_sliding_window_size EXONERATE_HIT_SLIDING_WINDOW_SIZE
-                        Size of the sliding window (in amino-acids) when trimming 
-                        termini of Exonerate hits. Default is 3.
+                        Size of the sliding window (in amino-acids) when
+                        trimming termini of Exonerate hits. Default is 3.
+  --exonerate_hit_sliding_window_thresh EXONERATE_HIT_SLIDING_WINDOW_THRESH
+                        Percentage similarity threshold for the sliding window
+                        (in amino-acids) when trimming termini of Exonerate
+                        hits. Default is 55.
   --merged              For assembly with both merged and unmerged
                         (interleaved) reads.
   --run_intronerate     Run intronerate to recover fasta files for
@@ -178,6 +183,8 @@ optional arguments:
   --verbose_logging     If supplied, enable verbose logging. NOTE: this can
                         increase the size of the log files by an order of
                         magnitude.
+  --hybpiper_output OUTPUT_FOLDER, -o OUTPUT_FOLDER
+                        Folder for HybPiper output. Default is None.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```

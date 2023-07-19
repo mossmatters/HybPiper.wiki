@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.3*
+*Documentation current for HybPiper version 2.1.6*
 
 ---
 
@@ -103,24 +103,25 @@ This command will summarize target enrichment and gene recovery efficiency for a
 2) `hybpiper_stats.tsv`. This table lists one sample per line and the following statistics:
 
 
-| ColumnName | Description |
-| -------- | -------- |
-| Name     | Sample name corresponding to the parameter `--prefix` or generated from read files.     |
-| NumReads     | Total number of input reads in the `*.fastq` files provided.     |
-| ReadsMapped     | Total number of input reads that mapped to sequences in the target file.     |
-| PctOnTarget     | Percentage of reads in the input `*.fastq` files that mapped to sequences in the target file.     |
-| GenesMapped     | Number of genes in the target file that had reads mapped to their representative sequence(s).     |
-| GenesWithContigs     | From genes with mapped reads, the number of genes for which SPAdes assembled contigs.     |
-| GenesWithSeqs     | From genes with SPAdes contigs, the number of genes that had coding sequences extracted after Exonerate searches of contigs vs the target file reference sequence.     |
-| GenesAt25pct     | Number of genes with sequences > 25% of the mean target length. |
-| GenesAt50pct     | Number of genes with sequences > 50% of the mean target length. |
-| GenesAt75pct     | Number of genes with sequences > 75% of the mean target length. |
-| GenesAt150pct    | Number of genes with sequences > 150% of the mean target length.|
-| ParalogWarningsLong     | Number of genes that had more than one coding sequence extracted from different contigs by Exonerate searches, each covering more than 75% (default) the length of the selected target file reference sequence.     |
-| ParalogWarningsDepth     | Number of genes where the coverage depth of coding sequences extracted by Exonerate was >1 for 75% (default) the length of the selected target file reference sequence. Coding sequences can be of any length.    |
-| GenesWithoutStitchedContigs     | Number of genes with sequence derived from a single SPAdes contig.     |
-| GenesWithStitchedContigs    | Number of genes with sequence derived from multiple SPAdes contigs.     |
-| GenesWithStitchedContigsSkipped  | Number of genes for which stitched contig creation was skipped (i.e. if the flag `--no_stitched_contig` was provided to the command `hybpiper assemble`).     |
+| ColumnName | Description                                                                                                                                                                                                     |
+| -------- |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Name     | Sample name corresponding to the parameter `--prefix` or generated from read files.                                                                                                                             |
+| NumReads     | Total number of input reads in the `*.fastq` files provided.                                                                                                                                                    |
+| ReadsMapped     | Total number of input reads that mapped to sequences in the target file.                                                                                                                                        |
+| PctOnTarget     | Percentage of reads in the input `*.fastq` files that mapped to sequences in the target file.                                                                                                                   |
+| GenesMapped     | Number of genes in the target file that had reads mapped to their representative sequence(s).                                                                                                                   |
+| GenesWithContigs     | From genes with mapped reads, the number of genes for which SPAdes assembled contigs.                                                                                                                           |
+| GenesWithSeqs     | From genes with SPAdes contigs, the number of genes that had coding sequences extracted after Exonerate searches of contigs vs the target file reference sequence.                                              |
+| GenesAt25pct     | Number of genes with sequences > 25% of the mean target length.                                                                                                                                                 |
+| GenesAt50pct     | Number of genes with sequences > 50% of the mean target length.                                                                                                                                                 |
+| GenesAt75pct     | Number of genes with sequences > 75% of the mean target length.                                                                                                                                                 |
+| GenesAt150pct    | Number of genes with sequences > 150% of the mean target length.                                                                                                                                                |
+| ParalogWarningsLong     | Number of genes that had more than one coding sequence extracted from different contigs by Exonerate searches, each covering more than 75% (default) the length of the selected target file reference sequence. |
+| ParalogWarningsDepth     | Number of genes where the coverage depth of coding sequences extracted by Exonerate was >1 for 75% (default) the length of the selected target file reference sequence. Coding sequences can be of any length.  |
+| GenesWithoutStitchedContigs     | Number of genes with sequence derived from a single SPAdes contig.                                                                                                                                              |
+| GenesWithStitchedContigs    | Number of genes with sequence derived from multiple SPAdes contigs.                                                                                                                                             |
+| GenesWithStitchedContigsSkipped  | Number of genes for which stitched contig creation was skipped (i.e. if the flag `--no_stitched_contig` was provided to the command `hybpiper assemble`).                                                       |
+| TotalBasesRecovered  | Total number of nucleotides summed from all gene sequences, not including any N characters.                                                                                                                     |
 
 
 **Example Command Line:**

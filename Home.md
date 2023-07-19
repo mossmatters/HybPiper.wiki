@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.3*
+*Documentation current for HybPiper version 2.1.6*
 
 ---
 
@@ -194,6 +194,7 @@ The `hybpiper stats` command will then summarize target enrichment and gene reco
 | GenesWithoutStitchedContigs     | Number of genes with sequence derived from a single SPAdes contig.     |
 | GenesWithStitchedContigs    | Number of genes with sequence derived from multiple SPAdes contigs.     |
 | GenesWithStitchedContigsSkipped  | Number of genes for which stitched contig creation was skipped (i.e. if the flag `--no_stitched_contig` was provided to the command `hybpiper assemble`).     |
+| TotalBasesRecovered  | Total number of nucleotides summed from all gene sequences, not including any N characters.                                                                                                                     |
 
 
 ### `hybpiper recovery_heatmap`

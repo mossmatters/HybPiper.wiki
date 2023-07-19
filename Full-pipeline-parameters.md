@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.3*
+*Documentation current for HybPiper version 2.1.6*
 
 ---
 
@@ -64,7 +64,7 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF]
                          [--exonerate_hit_sliding_window_size EXONERATE_HIT_SLIDING_WINDOW_SIZE]
                          [--exonerate_hit_sliding_window_thresh EXONERATE_HIT_SLIDING_WINDOW_THRESH]
-                         [--merged] [--run_intronerate]
+                         [--merged] [--no_intronerate]
                          [--keep_intermediate_files]
                          [--no_padding_supercontigs] [--verbose_logging]
                          [--hybpiper_output OUTPUT_FOLDER] [--run_profiler]
@@ -168,7 +168,7 @@ optional arguments:
                         hits. Default is 55.
   --merged              For assembly with both merged and unmerged
                         (interleaved) reads.
-  --run_intronerate     Run intronerate to recover fasta files for
+  --no_intronerate      Do not run intronerate to recover fasta files for
                         supercontigs with introns (if present), and introns-
                         only.
   --keep_intermediate_files
@@ -282,7 +282,7 @@ By default, HybPiper will delete intermediate files and folders for each gene af
 
 **`--no_padding_supercontigs`**
 
-If the flag `--run_intronerate` is provided, HybPiper will attempt to recover intron sequences (if present for a given gene/sample) and a `supercontig` sequence. The `supercontig` sequence comprises both exons **and** introns; in cases where it has been constructed from more than one SPAdes contig, HybPiper will add a stretch of 10 'N' characters between abutting contigs. This can be turned off using the flag `--no_padding_supercontigs`
+Unless the flag `--no_intronerate` is provided, HybPiper will attempt to recover intron sequences (if present for a given gene/sample) and a `supercontig` sequence. The `supercontig` sequence comprises both exons **and** introns; in cases where it has been constructed from more than one SPAdes contig, HybPiper will add a stretch of 10 'N' characters between abutting contigs. This can be turned off using the flag `--no_padding_supercontigs`
 
 **`--paralog_min_length_percentage`**
 
@@ -350,7 +350,8 @@ usage: hybpiper recovery_heatmap [-h] [--heatmap_filename HEATMAP_FILENAME]
                                  [--sample_text_size SAMPLE_TEXT_SIZE]
                                  [--gene_text_size GENE_TEXT_SIZE]
                                  [--heatmap_filetype {png,pdf,eps,tiff,svg}]
-                                 [--heatmap_dpi HEATMAP_DPI] [--run_profiler]
+                                 [--heatmap_dpi HEATMAP_DPI] [--no_xlabels]
+                                 [--no_ylabels] [--run_profiler]
                                  seq_lengths_file
 
 positional arguments:
@@ -383,7 +384,11 @@ optional arguments:
                         is *.png
   --heatmap_dpi HEATMAP_DPI
                         Dot per inch (DPI) for the output heatmap image.
-                        Default is 150
+                        Default is 100
+  --no_xlabels          If supplied, do not render labels for x-axis (loci) in
+                        the saved heatmap figure
+  --no_ylabels          If supplied, do not render labels for y-axis (samples)
+                        in the saved heatmap figure
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```
@@ -458,7 +463,8 @@ usage: hybpiper paralog_retriever [-h]
                                   [--sample_text_size SAMPLE_TEXT_SIZE]
                                   [--gene_text_size GENE_TEXT_SIZE]
                                   [--heatmap_filetype {png,pdf,eps,tiff,svg}]
-                                  [--heatmap_dpi HEATMAP_DPI] [--run_profiler]
+                                  [--heatmap_dpi HEATMAP_DPI] [--no_xlabels]
+                                  [--no_ylabels] [--run_profiler]
                                   namelist
 
 positional arguments:
@@ -521,7 +527,11 @@ optional arguments:
                         is png
   --heatmap_dpi HEATMAP_DPI
                         Dots per inch (DPI) for the output heatmap image.
-                        Default is 300
+                        Default is 100
+  --no_xlabels          If supplied, do not render labels for x-axis (loci) in
+                        the saved heatmap figure
+  --no_ylabels          If supplied, do not render labels for y-axis (samples)
+                        in the saved heatmap figure
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```

@@ -93,7 +93,7 @@ To test this possibility, one option is to create a new target file for HybPiper
 
 
 
-## Scenario 1: paralogs warning by contig depth
+## Scenario 2: paralogs warning by contig depth
 
 In scenario 2, paralog warning are produced when the set of sequences extracted from SPAdes contigs has a depth greater than 1 across a given percentage length (default 75%) of the reference sequence for that gene/sample. This warning is useful as it provides an indication that paralogs might be present for the given gene/sample, without the requirement that SPAdes has assembled each paralog in to an almost full-length contig. The latter scenario is unlikely if your target genes contain long introns, meaning that long paralog warnings would not be produced even though paralogs are present in your dataset for that gene/sample.
 

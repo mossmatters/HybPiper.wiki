@@ -19,7 +19,7 @@ tar -zxvf test_dataset.tar.gz
 The extracted directory `test_dataset` contains the following files:
 
 
-- **`test_reads_fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `*.fastq` files, representing the forward and reverse reads, generated on an Illumina MiSeq 2x300 platform. 
+- **`test_reads.fastq.tar.gz`** contains paired reads from nine samples chosen from the initial HybPiper manuscript. It includes six "ingroup" samples (genus *Artocarpus*) and three outgroup samples. Each sample has a pair of `*.fastq` files, representing the forward and reverse reads, generated on an Illumina MiSeq 2x300 platform. 
 
 - **`test_targets.fasta`** is a file containing the full coding sequence from 13 target genes based on the _Artocarpus_ probe set described in the HybPiper manuscript. There are two "sources" of sequence for each target: *Artocarpus* (sequences from a draft genome in the target group) and *Morus* (a reference genome in the same family as *Artocarpus*). For example, both of these sequences represent `gene002`:
 
@@ -48,7 +48,7 @@ All of the commands in the bash script will be covered in more detail in the fol
 Uncompress the read files using the `tar` utility command:
 
 ```
-tar -zxvf test_reads_fastq.tar.gz
+tar -zxvf test_reads.fastq.tar.gz
 ```
 
 This will generate 18 `*.fastq` files in your current directory, representing the forward and reverse Illumina reads for nine samples.

@@ -71,7 +71,7 @@ If you are using HybPiper on data generated using HybSeq, the target file should
 
 Construct a "target file" of protein sequences in FASTA format. It is ok to have more than one "source sequence" per target (e.g. orthologs from different species). 
 
-The ID for each sequence should include the target source and the protein ID, separated by a hyphen. For example:
+The ID for each sequence should include the target source and the protein ID, separated by a hyphen. The protein ID **should not** include single or double quotation marks (i.e. `'` or `"`). For example:
 
 ```
 >Amborella-atpH

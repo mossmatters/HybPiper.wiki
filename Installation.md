@@ -91,9 +91,9 @@ Prior to this release, HybPiper users needed to install an in-progress version b
 
 The SPAdes assembler prior to version 3.15.4 is incompatible with Python 3.10 and 3.11, see [here](https://github.com/ablab/spades/issues/873). The highest SPAdes version [available](https://anaconda.org/bioconda/spades) as a macOS conda package is 3.15.2. This means that the macOS conda package for HybPiper is restricted to Python version 3.9 at the highest. This restriction will be removed once SPAdes >= 3.15.4 is released as a macOS conda package.  
 
-#### 3)    Installation using Singularity/Docker
+#### 3)    Installation using Docker
 
-***ToDo***...Docker will be auto-created once HybPiper 2.0 is on `bioconda`. 
+See the instructions on the HybPiper Bioconda page [here](http://bioconda.github.io/recipes/hybpiper/README.html)
 
 
 

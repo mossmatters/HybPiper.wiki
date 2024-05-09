@@ -1,18 +1,38 @@
-*Documentation current for HybPiper version 2.1.6*
+*Documentation current for HybPiper version 2.1.7*
 
 ---
 
 HybPiper can be installed a number of different ways:
 
 #### 1)    Installation using conda (strongly recommended)
-
-If you don't already have conda installed, see [here](https://docs.conda.io/en/latest/miniconda.html) for instructions on downloading and installing miniconda.
+If you don't already have conda installed, see [here](https://docs.conda.io/en/latest/miniconda.html) for instructions on downloading and installing Miniconda.
 
 To avoid issues with incompatible conda package versions, we strongly recommend creating a new conda environment for HybPiper, e.g.:
 
 ```
 conda create --name hybpiper
 ```
+
+---
+> [!IMPORTANT]
+> **IMPORTANT INFORMATION FOR MAC USERS WITH APPLE SILICON (M1/M2/M3 chips with ARM64 architecture)**.
+> 
+> There is currently no native ARM64 conda package for HybPiper that can be installed on recent Macs with M1/M2/M3 chips. Instead, users will need to create an x86 (i.e. the chip architecture used in older Intel-based Macs) conda environment and install HybPiper there. HybPiper will then run using [Rosetta 2](https://support.apple.com/en-us/102527).   
+>
+> Note that you can do this even if you have the 'Apple M1' version of Miniconda installed. Use the following commands:
+>
+> ```
+> CONDA_SUBDIR=osx-64 conda create -n hybpiper
+> conda activate hybpiper
+> conda config --env --set subdir osx-64
+>```
+> 
+> Then, add the `bioconda` and `conda-forge` conda channels (see below), and install HybPiper with the command:
+> ```
+> conda install hybpiper
+>```
+---
+
 
 Before installing HybPiper, make sure you have the conda channels `bioconda` and `conda-forge` added by following the instructions [here](https://bioconda.github.io/#usage). The commands required are:
 
@@ -27,13 +47,13 @@ Then, activate the environment and install Hybpiper:
 
 ```
 conda activate hybpiper
-conda install -c chrisjackson-pellicle hybpiper
+conda install hybpiper
 ```
 
 Alternatively, you can create the environment and install HybPiper with a single command, then activate the environment:
 
 ```
-conda create -n hybpiper -c chrisjackson-pellicle hybpiper
+conda create -n hybpiper hybpiper
 conda activate hybpiper
 ```
 

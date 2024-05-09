@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.6*
+*Documentation current for HybPiper version 2.1.7*
 
 ---
 
@@ -41,7 +41,7 @@ The extracted directory `test_dataset` contains the following files:
       ./run_hybpiper_test_dataset.sh
 
 
-All of the commands in the bash script will be covered in more detail in the following sections.
+All the commands in the bash script will be covered in more detail in the following sections.
 
 ## Running HybPiper
 

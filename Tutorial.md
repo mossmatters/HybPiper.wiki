@@ -167,7 +167,7 @@ hybpiper retrieve_sequences dna -t_dna test_targets.fasta --sample_names namelis
 
 You must specify whether you want the protein (`aa`) or nucleotide (`dna`) sequences.
 
-If you ran Intronerate on these samples by providing the flag `--run_intronerate` to the `hybpiper assemble` command, you can also specify "`supercontig`" or "`intron`" to recover those sequences instead.
+If you ran Intronerate on these samples (i.e. you did not use the flag `--no_intronerate` when running the `hybpiper assemble` command), you can also specify "`supercontig`" or "`intron`" to recover those sequences instead.
 
 By default, the command will output unaligned fasta files, one per gene, to the current directory. Alternatively, you can specify an output directory by adding the parameter `--fasta_dir <your_output_directory_name>`.
 

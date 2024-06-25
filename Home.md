@@ -270,12 +270,12 @@ The input FASTA sequences should have the naming scheme used by HybPiper:
 -    `geneName_supercontig.fasta` for supercontig files
 -    `geneName_intron.fasta` for intron-only files
 
-The gene names will be extracted from either the `hybpiper_stats.tsv` file (provided with the option `--seq_lengths_file`) or a supplied list of gene/sample combinations (option `--denylist`, also produced by running this script). 
+The gene names will be extracted from either the `hybpiper_stats.tsv` file (provided with the option `--seq_lengths_file`) or a supplied list of gene/sample combinations (option `--denylist`; also produced by running this script). 
 
 There are two filters, `--length_filter` for the minimum length to accept a sequence (for all genes) and `--percent_filter` for a fraction of the mean length determined from the `seq_lengths.tsv` file for each gene. For example:
 
 ```
-hybpiper filter_by_length dna --seq_lengths_file seq_lengths.tsv --length_filter 90 --percent_filter 0.80 > denylist.txt 
+hybpiper filter_by_length dna --seq_lengths_file seq_lengths.tsv --length_filter 90 --percent_filter 0.80
 ```
     
 If you wish to filter intron or supercontig sequences, run `hybpiper filter_by_length` a second time with the `--denylist` option to skip the filtering based on lengths or percentages:

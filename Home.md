@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.7*
+*Documentation current for HybPiper version 2.1.8*
 
 ---
 
@@ -39,6 +39,7 @@ Welcome to the HybPiper wiki! These documents will cover more in depth installat
       + [`hybpiper stats`](#hybpiper-stats)
       + [`hybpiper recovery_heatmap`](#hybpiper-recovery_heatmap)
       + [`hybpiper retrieve_sequences`](#hybpiper-retrieve_sequences)
+      + [`hybpiper filter_by_length`](#hybpiper-filter_by_length)
       + [`hybpiper paralog_retriever`](#hybpiper-paralog_retriever)
   * [3.0 Summary](#30-summary)
 
@@ -226,7 +227,7 @@ This command fetches either:
 1) The sequences recovered from the same gene for all samples; generates an unaligned multi-FASTA file for each gene. 
 2) The sequences recovered from each gene for a single sample; generates a single multi-FASTA file.
 
-Make sure you have all of the runs in the same directory. Gene names will be retrieved from the target file used in the run of the pipeline.
+Make sure you have all the runs in the same directory. Gene names will be retrieved from the target file used in the run of the pipeline.
 
 **Example command line (all samples):**
 
@@ -249,6 +250,39 @@ hybpiper retrieve_sequences.py -t_aa targets.fasta dna --single_sample_name samp
 ```
 
 As for above, you can retrieve protein (`aa`) or nucleotide (`dna`) sequences, as well as `intron` and `supercontig` sequences if Intronerate was run. 
+
+### `hybpiper filter_by_length`
+
+This command filters gene/sample combinations based on length filters for each gene. Two filters are available: minimum length, and percentage of the mean length of the target file sequences for a given gene. The command assumes you have already run `hybpiper stats` and `hybpiper retrieve_sequences` as input.
+
+**Note:** As of HybPiper 2.1.6, the `hybpiper retrieve_sequences` command can filter sequences at a "whole project" level - for example, removing a sample if fewer than 20% of genes were recovered. The `hybpiper filter_by_length` offers a more granular filtering.
+
+Suggested Workflow:
+
+1. Run `hybpiper stats` to generate the `hybpiper_stats.tsv` and `seq_lengths.tsv` files.
+2. Run `hybpiper retrieve_sequences` to create a folder of FASTA sequences.
+3. Run the `hybpiper filter_by_length` command to create new FASTA files based on the per-gene filters. This command also writes a per-gene `denylist` to file.
+    
+The input FASTA sequences should have the naming scheme used by HybPiper:
+
+-    `geneName.FNA` for nucleotide exon files
+-    `geneName.FAA` for amino-acid files
+-    `geneName_supercontig.fasta` for supercontig files
+-    `geneName_intron.fasta` for intron-only files
+
+The gene names will be extracted from either the `hybpiper_stats.tsv` file (provided with the option `--seq_lengths_file`) or a supplied list of gene/sample combinations (option `--denylist`, also produced by running this script). 
+
+There are two filters, `--length_filter` for the minimum length to accept a sequence (for all genes) and `--percent_filter` for a fraction of the mean length determined from the `seq_lengths.tsv` file for each gene. For example:
+
+```
+hybpiper filter_by_length dna --seq_lengths_file seq_lengths.tsv --length_filter 90 --percent_filter 0.80 > denylist.txt 
+```
+    
+If you wish to filter intron or supercontig sequences, run `hybpiper filter_by_length` a second time with the `--denylist` option to skip the filtering based on lengths or percentages:
+
+```
+hybpiper filter_by_length dna --denylist denylist.txt
+```
 
 ### `hybpiper paralog_retriever`
 

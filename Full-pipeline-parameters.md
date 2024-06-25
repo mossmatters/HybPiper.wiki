@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.7*
+*Documentation current for HybPiper version 2.1.8*
 
 ---
 
@@ -11,6 +11,7 @@
   * [6.0 **`hybpiper check_dependencies`**](#60-hybpiper-check_dependencies)
   * [7.0 **`hybpiper check_targetfile`**](#70-hybpiper-check_targetfile)
   * [8.0 **`hybpiper fix_targetfile`**](#80-hybpiper-fix_targetfile)
+  * [9.0 **`hybpiper filter_by_length`**](#90-hybpiper-filter_by_length)
 
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command `hybpiper --help` :
@@ -457,6 +458,7 @@ usage: hybpiper paralog_retriever [-h]
                                   [--paralog_report_filename PARALOG_REPORT_FILENAME]
                                   [--paralogs_above_threshold_report_filename PARALOGS_ABOVE_THRESHOLD_REPORT_FILENAME]
                                   [--paralogs_list_threshold_percentage PARALOGS_LIST_THRESHOLD_PERCENTAGE]
+                                  [--no_heatmap]
                                   [--heatmap_filename HEATMAP_FILENAME]
                                   [--figure_length FIGURE_LENGTH]
                                   [--figure_height FIGURE_HEIGHT]
@@ -503,6 +505,7 @@ optional arguments:
                         <genes_with_paralogs.txt> report file. The default is
                         0.0, meaning that all genes and samples with at least
                         one paralog warning will be reported
+  --no_heatmap          If supplied, do not create a heatmap figure
   --heatmap_filename HEATMAP_FILENAME
                         Filename for the output heatmap, saved by default as a
                         *.png file. Defaults to "paralog_heatmap"
@@ -527,7 +530,7 @@ optional arguments:
                         is png
   --heatmap_dpi HEATMAP_DPI
                         Dots per inch (DPI) for the output heatmap image.
-                        Default is 100
+                        Default is 300
   --no_xlabels          If supplied, do not render labels for x-axis (loci) in
                         the saved heatmap figure
   --no_ylabels          If supplied, do not render labels for y-axis (samples)
@@ -703,3 +706,49 @@ optional arguments:
 
 See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations#12-target-files-with-low-complexity-sequences-troubleshooting) for additional details. 
 
+## 9.0 **`hybpiper filter_by_length`**
+
+```
+usage: hybpiper filter_by_length [-h]
+                                 (--denylist DENYLIST | --seq_lengths_file SEQ_LENGTHS_FILE)
+                                 [--length_filter LENGTH_FILTER]
+                                 [--percent_filter PERCENT_FILTER]
+                                 [--sequence_dir SEQUENCE_DIR]
+                                 [--filtered_dir FILTERED_DIR]
+                                 [--run_profiler]
+                                 {dna,aa,supercontig,intron}
+
+positional arguments:
+  {dna,aa,supercontig,intron}
+                        File sequence type for all FASTA files to filter in
+                        current directory. For example, the amino-acid output
+                        of HybPiper would be: aa
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --denylist DENYLIST   Text file containing gene-sample combinations to omit.
+                        The format of the file should be one gene per line, a
+                        tab, and then a comma-delimited list of samples to
+                        disallow: gene[tab]sample,sample,sample
+  --seq_lengths_file SEQ_LENGTHS_FILE
+                        Filename for the seq_lengths file (output of the
+                        "hybpiper stats" command), with a list of genes in the
+                        first row, mean target lengths in the second row, and
+                        sample recovery in other rows.
+  --length_filter LENGTH_FILTER
+                        Minimum length to allow a sequence in nucleotides for
+                        DNA or amino acids for protein sequences
+  --percent_filter PERCENT_FILTER
+                        Minimum fraction (between 0 and 1) of the mean target
+                        length to allow a sequence for a gene. Lengths taken
+                        from HybPiper stats file.
+  --sequence_dir SEQUENCE_DIR
+                        Specify directory containing sequences output by the
+                        "hybpiper retrieve_sequences" command. Default is to
+                        search in the current working directory
+  --filtered_dir FILTERED_DIR
+                        Specify directory for output filtered FASTA files.
+                        Default is to write to the current working directory
+  --run_profiler        If supplied, run the subcommand using cProfile. Saves
+                        a *.csv file of results
+```

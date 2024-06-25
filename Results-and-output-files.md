@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.7*
+*Documentation current for HybPiper version 2.1.8*
 
 ---
 
@@ -16,13 +16,16 @@
 - [3.0 `hybpiper retrieve_sequences`](#30-hybpiper-retrieve_sequences)
   * [Parent Directory](#parent-directory-1)
   * [Optional sequence directory](#optional-sequence-directory)
-- [4.0 `hybpiper paralog_retriever`](#40-hybpiper-paralog_retriever)
+- [4.0 `hybpiper filter_by_length`](#40-hybpiper-filter_by_length)
   * [Parent Directory](#parent-directory-2)
-- [5.0 `hybpiper recovery_heatmap`](#50-hybpiper-recovery_heatmap)
+  * [Optional sequence directory](#optional-sequence-directory-1)
+- [5.0 `hybpiper paralog_retriever`](50-hybpiper-paralog_retriever)
   * [Parent Directory](#parent-directory-3)
-- [6.0 `hybpiper check_dependencies`](#60-hybpiper-check_dependencies)
-- [7.0 `hybpiper check_targetfile`](#70-hybpiper-check_targetfile)
-- [8.0 `hybpiper fix_targetfile`](#80-hybpiper-fix_targetfile)
+- [6.0 `hybpiper recovery_heatmap`](#60-hybpiper-recovery_heatmap)
+  * [Parent Directory](#parent-directory-4)
+- [7.0 `hybpiper check_dependencies`](#70-hybpiper-check_dependencies)
+- [8.0 `hybpiper check_targetfile`](#80-hybpiper-check_targetfile)
+- [9.0 `hybpiper fix_targetfile`](#90-hybpiper-fix_targetfile)
   * [Parent Directory -> Alignments Directory](#parent-directory---alignments-directory)
   * [Parent Directory -> Additional Sequences Directory ](#parent-directory---additional-sequences-directory)
 
@@ -154,7 +157,27 @@ The parent directory contains one or more Base directories corresponding to the 
 If the parameter `--fasta_dir <directory_name>` is provided, the directory will be created and the fasta files described above will be placed within it, rather than in the parent directory.
 
 
-## 4.0 `hybpiper paralog_retriever`
+## 4.0 `hybpiper filter_by_length`
+
+### Parent Directory 
+
+The parent directory contains one or more Base directories corresponding to the output of `hybiper assemble` for each sample. The descriptions below assume that the command `hybpiper retrieve_sequences` has been run from the parent directory.
+ 
+- **`<gene_name>.filtered.FNA`**. A fasta file containing the gene sequence from each sample in nucleotides (if parameter `dna` was supplied), filtered according to the length filtering options provided. A fasta file will be produced for each gene. 
+
+- **`<gene_name>.filtered.FAA`**. A fasta file containing the recovered gene sequence from each sample in amino-acids (if parameter `aa` was supplied), filtered according to the length filtering options provided. A fasta file will be produced for each gene.
+
+- **`<gene_name_introns>.filtered.fasta`**. A fasta file containing the recovered gene intron sequence from each sample in nucleotides (if parameter `intron` was supplied), filtered according to the length filtering options provided. A fasta file will be produced for each gene.
+
+- **`<gene_name_supercontig>.filtered.fasta`**. A fasta file containing the recovered gene supercontig sequence (exons and introns) from each sample in nucleotides (if parameter `supercontig` was supplied), filtered according to the length filtering options provided. A fasta file will be produced for each gene.
+
+
+### Optional sequence directory
+
+If the parameter `--filtered_dir <directory_name>` is provided, the directory will be created and the fasta files described above will be placed within it, rather than in the parent directory.
+
+
+## 5.0 `hybpiper paralog_retriever`
 
 ### Parent Directory 
 
@@ -170,7 +193,7 @@ The parent directory contains one or more Base directories corresponding to the 
 
 - **`paralogs_no_chimeras`**. A directory containing a `*.fasta` file for each sample/gene as above, but with any [putative chimeric](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences) `*.FNA` sequences removed.
 
-## 5.0 `hybpiper recovery_heatmap`
+## 6.0 `hybpiper recovery_heatmap`
 
 ### Parent Directory 
 
@@ -178,17 +201,17 @@ The parent directory contains one or more Base directories corresponding to the 
 
 - **`recovery_heatmap.png`**. A heatmap image file in `*.png` format, depicting the length of the recovered sequence for each gene and each sample, relative to the mean length of the gene sequence references in the target file. The name of this file can be changed using the parameter `--heatmap_filename <filename>`. The format of the file can be changed using the parameter `--heatmap_filetype {png,pdf,eps,tiff,svg}`.
  
-## 6.0 `hybpiper check_dependencies`
+## 7.0 `hybpiper check_dependencies`
 
 No output files are produced by this command. Results are printed to the terminal screen.
  
-## 7.0 `hybpiper check_targetfile`
+## 8.0 `hybpiper check_targetfile`
 
 In addition to results printed to the terminal screen, the following file is produced:
 
 - **`fix_targetfile_<date_time>.ctl`**. A control file in text format, logging parameters of the `hybpiper check_targetfile` run, as well as a list of target file sequence names for sequences with low-complexity regions. This `*.ctl` file is required as input for the `hybpiper fix_targetfile` command (see below).
 
-## 8.0 `hybpiper fix_targetfile`
+## 9.0 `hybpiper fix_targetfile`
 
 In addition to results printed to the terminal screen, the following files are produced: 
 

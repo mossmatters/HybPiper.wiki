@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.7*
+*Documentation current for HybPiper version 2.1.8*
 
 ---
 

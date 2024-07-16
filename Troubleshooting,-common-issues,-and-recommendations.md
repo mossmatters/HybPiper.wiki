@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.8*
+*Documentation current for HybPiper version 2.1.9*
 
 ---
 
@@ -228,7 +228,6 @@ As can be seen from the statistics above, BLASTx takes significantly longer than
 **Note:** When using BLASTx/DIAMOND, we have found that an eValue of 1e-4 works well, and this is the default. The user can change this using the parameter `--evalue`.
 
 
-
 ## 3.0 Output sequences
 
 ### 3.1 Sequences containing stop codons
@@ -311,6 +310,52 @@ The raw Exonerate alignment(s) for a given gene can be found in the `exonerate_r
 
 To determine which of the Exonerate alignments contain SPAdes contig hit sequence that was included in the output gene `*.FNA` file, open the `exonerate_stats.tsv` file (found in the same directory) using a spreadsheet program such as Excel, Numbers or Calc. This report contains information on all SPAdes contigs with Exonerate hits against the 'best' reference target sequence, if they passed the initial global similarity filter set by `--thresh`. To determine whether a given contig hit was 5' or 3' trimmed using the filter described above, the relevant columns are `query_HSP_range_limits_original` and `query_HSP_range_limits_trimmed` (coordinates are relative to the amino-acid reference) and/or `hit_HSP_range_limits_original` and `hit_HSP_range_limits_trimmed` (coordinates are relative to the nucleotide SPAdes contig). Note that the `3-prime_bases_trimmed` column refers to a different trimming stage that occurs later in the pipeline.  
 
+
+## 4.0 Exonerate hit filtering options
+
+### 4.1 Hits where the SPAdes contig contains in-frame stop codons
+
+As described above, the SPAdes contig for an Exonerate hit can contain one or more in-frame stop codons. These stop codons can occur in regions of the hit with low alignment identity to the query protein, perhaps indicating an incorrectly assembled region of the SPAdes contig, or the incorrect extension of a hit alignment by Exonerate. In other cases, the in-frame stop codons can occur within otherwise well-aligned regions of an Exonerate hit, as show below:
+
+```
+    1 : TyrValAlaValIleGlyLysProAsnValGlyLysSerThrLeuSerAsnGlnMetIleGl :   21
+        ||||||||||||:!!||||||||||||||||||||||||! !||||||||| !!|||||| !
+        TyrValAlaValValGlyLysProAsnValGlyLysSerMetLeuSerAsn***MetIleAr
+  302 : TATGTGGCTGTAGTCGGCAAGCCAAATGTTGGAAAGAGTATGCTTTCAAACTAAATGATTAG :  362
+
+   22 : yGlnLysLeuSerIleValThrAspLysProGlnThrThrArgHisArgIleLeuGlyIleC :   42
+        ! !!||||||||||||:!!! !!!:||||||||||||! !||||||!:!|||||||||||||
+        g***LysLeuSerIleIleIleGluLysProGlnThrMetArgHisGlnIleLeuGlyIleC
+  363 : GTAAAAGCTCTCAATCATTATAGAAAAGCCTCAAACAATGAGGCATCAGATTCTTGGTATAT :  425
+```
+
+If you would like to remove any hits with in-frame stop codons from the pool of hits considered for assembly of the HybPiper output sequences, HybPiper >=v2.2.0 provides the flags `--exonerate_skip_hits_with_internal_stop_codons` and `--exonerate_skip_hits_with_terminal_stop_codons`. The `--exonerate_skip_hits_with_internal_stop_codons` option removed any Exonerate hits that contain 'internal' in-frame stop codons, while allowing a single terminal stop codon (thus allowing for cases where your target file contains protein-coding sequences that include a terminal stop codon). The option `--exonerate_skip_hits_with_terminal_stop_codons` also removes hits that contain a terminal stop codon only.
+
+**Note**: while using these flags will ensure that your output sequences do not contain stop codons, doing so can remove otherwise well-aligned hits, and can reduce overall sequence recovery. Moreover, removing an otherwise 'good' hit containing a stop codon can allow other, less similar hits (e.g. from a paralog less similar to the 'best' target file reference sequence) to be included in the HybPiper output sequences.
+
+If you choose to retain Exonerate hits containing stop codons, we recommend checking the sequences listed in the file `<prefix>_genes_with_non_terminal_stop_codons.txt`; this can be done by aligning the sequences with homologs, and examining alignment conservation surrounding the stop codons. 
+
+### 4.2 Hits where the SPAdes contig contains frameshifts
+
+Exonerate attempts to identify and correct for frameshifts within  SPAdes contig hits, and the nucleotides producing the frameshift are removed from the output hit sequence. Consider the Exonerate alignment below:
+
+```
+ 151 : ysTyrGlyHisGlyValAspAspValLysAspTrpIleLeu--SerLysLeuProLeuGlyPro : 170
+       ||||||||||||||||||||||||||||||||||||||   ##|||||||||! !|||.!!|||
+       ysTyrGlyHisGlyValAspAspValLysAspTrpIle---##SerLysLeuHisLeuSerPro
+ 580 : AATATGGTCATGGAGTGGATGATGTTAAGGACTGGATA---CATCAAAACTTCATCTTAGTCCA : 638
+
+ 171 : AlaTyrTyrProLysAspIleThrSerGluHisProGluArgPhePheIleAlaGluIleValA : 192
+       |||||||||||||||||||||||||||||||||||||||!:!   |||||||||||||||||||
+       AlaTyrTyrProLysAspIleThrSerGluHisProGluLysLysPheIleAlaGluIleValA
+ 639 : GCTTATTATCCTAAGGACATTACTAGTGAGCATCCAGAAAAAAAATTTATAGCTGAAATTGTGA : 704
+```
+
+Here you can see Exonerate has identified (and corrected for) a two-nucleotide frameshift (`CA`, annotated with `##`). These `CA` nucleotides are removed from the SPAdes contig hit sequence. However, if you would like to remove any hits with frameshifts from the pool of hits considered for assembly of the HybPiper output sequences, HybPiper >=v2.2.0 provides the flag `--exonerate_skip_hits_with_frameshifts`. Overall, we recommend allowing hits with frameshifts, and this is the default setting.
+
+```
+
+```
 
 
 

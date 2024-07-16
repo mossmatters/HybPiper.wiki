@@ -61,7 +61,7 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--target TARGET] [--exclude EXCLUDE]
                          [--unpaired UNPAIRED] [--no_stitched_contig]
                          [--no_pad_stitched_contig_gaps_with_n]
-                         [--chimeric_stitched_contig_check]
+                         [--`chimeric_stitched_contig_check`]
                          [--bbmap_memory BBMAP_MEMORY]
                          [--bbmap_subfilter BBMAP_SUBFILTER]
                          [--bbmap_threads BBMAP_THREADS]
@@ -118,7 +118,7 @@ optional arguments:
   --distribute_low_mem  Distributing and writing reads to individual gene
                         directories will be 40-50 percent slower, but can use
                         less memory/RAM with large input files (see
-                        wiki).Default is: False
+                        wiki). Default is: False
   --evalue EVALUE       e-value threshold for blastx hits. Default is: 0.0001
   --max_target_seqs MAX_TARGET_SEQS
                         Max target seqs to save in BLASTx search. Default is:

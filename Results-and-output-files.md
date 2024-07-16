@@ -193,7 +193,7 @@ The parent directory contains one or more Base directories corresponding to the 
 
 - **`paralogs_all`**. A directory containing a `*.fasta` file for each sample/gene, containing paralog sequences if present, or the *.FNA sequence recovered by HybPiper is no paralogs were detected.
 
-- **`paralogs_no_chimeras`**. A directory containing a `*.fasta` file for each sample/gene as above, but with any [putative chimeric](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences) `*.FNA` sequences removed.
+- **`paralogs_no_chimeras`**. A directory containing a `*.fasta` file for each sample/gene as above, but with any [putative chimeric](https://github.com/mossmatters/HybPiper/wiki/Detecting-putative-chimeric-loci-sequences) `*.FNA` sequences removed. This folder will only be present if at least one of your samples had a chimera check performed during `hybpiper assemble` (i.e. the option `--chimeric_stitched_contig_check` was provided).
 
 ## 6.0 `hybpiper recovery_heatmap`
 

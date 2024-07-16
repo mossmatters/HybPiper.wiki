@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.8*
+*Documentation current for HybPiper version 2.2.0*
 
 ---
 
@@ -134,6 +134,8 @@ hybpiper assemble -r MySpecies_R1.fastq MySpecies_R2.fastq -t_aa targets.fasta
 The BLASTx version of the pipeline (default) will map the reads to amino-acid target sequences. Although it is slower than the BWA version, it may have higher specificity. Reads may not align to divergent nucleotide target sequences, which are required for the BWA version. You can also use DIAMOND as a faster alternative to BLAST by using the flag `--diamond`.
 
 If you find the recovery efficiency is poor with BWA, you may want to try again with BLASTx or DIAMOND. See [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations).
+
+**NOTE**: In cases where HybPiper recovers sequence for multiple non-contiguous segments of a gene, the gaps between the segments will be padded with a number of 'N' characters. The number of Ns corresponds to the number of amino acids in the 'best' protein reference for that gene that do not have corresponding SPAdes contig hits, multiplied by 3 to convert to nucleotides. See [this](https://github.com/mossmatters/HybPiper/issues/80#issuecomment-1154594226) issue for some more details. You can turn off this padding with the flag `--no_pad_stitched_contig_gaps_with_n`.
 
 ### 2.2.2 Post assembly and extraction pipeline
 

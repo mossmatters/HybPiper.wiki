@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.8*
+*Documentation current for HybPiper version 2.2.0*
 
 ---
 
@@ -9,6 +9,7 @@ In an effort to detect cases where stitched contig creation results in a chimeri
 
 ![chimera_test](https://user-images.githubusercontent.com/55370301/170632905-15ee04b3-2768-4b9e-86db-5c2db1082b36.png)
 
+**Note**: this check only gets performed if the option `--chimeric_stitched_contig_check` is provided to command `hybpiper assemble`.
 
 The example illustrated involves the following steps:
 
@@ -23,15 +24,15 @@ The example illustrated involves the following steps:
 
     `pairedonly=t mappedonly=t maxindel=0 strictmaxindel=t ambiguous=toss subfilter=7`
 
-    Note that the BBmap.sh `subfilter` parameter is used to "Ban alignments with more than this many substitutions". This value can be changed from the default of 7 using the flag `--bbmap_subfilter` with the `hybpiper assemble` command. By defauly, BBmap.sh is run using 1 GB of RAM (memory) and 1 thread; these deaults can be changed using the parameters `--bbmap_memory` and `--bbmap_threads` with the `hybpiper assemble` command.
+    Note that the BBmap.sh `subfilter` parameter is used to "Ban alignments with more than this many substitutions". This value can be changed from the default of 7 using the flag `--bbmap_subfilter` with the `hybpiper assemble` command. By default, BBmap.sh is run using 1 GB of RAM (memory) and 1 thread; these defaults can be changed using the parameters `--bbmap_memory` and `--bbmap_threads` with the `hybpiper assemble` command.
     
 5. Each mapped read pair is then filtered according to the following criteria:
 
-    - The forward read and the reverse read must map to different SPAdes contigs within the stiched contig, and the full length each read must map entirely with the contig boundaries.
+    - The forward read and the reverse read must map to different SPAdes contigs within the stitched contig, and the full length each read must map entirely with the contig boundaries.
     - Each read must map entirely within a single exon within each contig (i.e. they don't overlap exon-intron boundaries within a contig).
     - One read must match with 100% identity, whereas the other read must have a minimum number of mismatches (default 5) with the stitched contig reference sequence. This mismatch threshold can be changed using the flag `--chimeric_stitched_contig_edit_distance` with the `hybpiper assemble` command.
 
-6. If there are a minumim number of 'discordant' read pairs remaining after filtering (default 5), the stitched contig is flagged as being a potential chimera, and a warning is written to file. The discordant read-pair threshold can be changed using the flag `--chimeric_stitched_contig_discordant_reads_cutoff` with the `hybpiper assemble` command.
+6. If there are a minimum number of 'discordant' read pairs remaining after filtering (default 5), the stitched contig is flagged as being a potential chimera, and a warning is written to file. The discordant read-pair threshold can be changed using the flag `--chimeric_stitched_contig_discordant_reads_cutoff` with the `hybpiper assemble` command.
 
 
 
@@ -41,4 +42,4 @@ The example illustrated involves the following steps:
 
 - When a SPAdes assembly is performed for a given sample/gene, the input reads potentially comprise a pool of reads derived from different paralogs and alleles. SPAdes can not definitively distinguish between these read sub-sets, and so even a single output contig might be a chimera of e.g. different alleles; this has the potential to result is both false positive and false negative stitched contig chimera detection when using a read-mapping approach as described.
 
-- In the example above, if the region of each sequence flanking the site of concatenation is identical between each paralog, and this combined length is greater than the read library length, no discordant read-pairs will be found, even if the two contibuting contigs are derived from paralogs that differ beyond the flanking regions. 
+- In the example above, if the region of each sequence flanking the site of concatenation is identical between each paralog, and this combined length is greater than the read library length, no discordant read-pairs will be found, even if the two contributing contigs are derived from paralogs that differ beyond the flanking regions. 

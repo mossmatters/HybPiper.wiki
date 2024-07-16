@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.8*
+*Documentation current for HybPiper version 2.2.0*
 
 ---
 
@@ -47,8 +47,10 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--bwa | --diamond]
                          [--diamond_sensitivity {mid-sensitive,sensitive,more-sensitive,very-sensitive,ultra-sensitive}]
                          [--start_from {map_reads,distribute_reads,assemble_reads,exonerate_contigs}]
-                         [--cpu CPU] [--distribute_low_mem] [--evalue EVALUE]
-                         [--max_target_seqs MAX_TARGET_SEQS]
+                         [--end_with {map_reads,distribute_reads,assemble_reads,exonerate_contigs}]
+                         [--force_overwrite] [--cpu CPU]
+                         [--skip_targetfile_checks] [--distribute_low_mem]
+                         [--evalue EVALUE] [--max_target_seqs MAX_TARGET_SEQS]
                          [--cov_cutoff COV_CUTOFF] [--single_cell_assembly]
                          [--kvals KVALS [KVALS ...]] [--thresh THRESH]
                          [--paralog_min_length_percentage PARALOG_MIN_LENGTH_PERCENTAGE]
@@ -58,6 +60,8 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--timeout_exonerate_contigs TIMEOUT_EXONERATE_CONTIGS]
                          [--target TARGET] [--exclude EXCLUDE]
                          [--unpaired UNPAIRED] [--no_stitched_contig]
+                         [--no_pad_stitched_contig_gaps_with_n]
+                         [--chimeric_stitched_contig_check]
                          [--bbmap_memory BBMAP_MEMORY]
                          [--bbmap_subfilter BBMAP_SUBFILTER]
                          [--bbmap_threads BBMAP_THREADS]
@@ -65,6 +69,9 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF]
                          [--exonerate_hit_sliding_window_size EXONERATE_HIT_SLIDING_WINDOW_SIZE]
                          [--exonerate_hit_sliding_window_thresh EXONERATE_HIT_SLIDING_WINDOW_THRESH]
+                         [--exonerate_skip_hits_with_frameshifts]
+                         [--exonerate_skip_hits_with_internal_stop_codons]
+                         [--exonerate_skip_hits_with_terminal_stop_codons]
                          [--merged] [--no_intronerate]
                          [--keep_intermediate_files]
                          [--no_padding_supercontigs] [--verbose_logging]
@@ -85,28 +92,42 @@ optional arguments:
                         each gene. The fasta headers must follow the naming
                         convention: >TaxonID-geneName
   --bwa                 Use BWA to search reads for hits to target. Requires
-                        BWA and a target file that is nucleotides!
-  --diamond             Use DIAMOND instead of BLASTx.
+                        BWA and a target file that is nucleotides! Default is:
+                        False
+  --diamond             Use DIAMOND instead of BLASTx. Default is: False
   --diamond_sensitivity {mid-sensitive,sensitive,more-sensitive,very-sensitive,ultra-sensitive}
                         Use the provided sensitivity for DIAMOND searches.
   --start_from {map_reads,distribute_reads,assemble_reads,exonerate_contigs}
                         Start the pipeline from the given step. Note that this
                         relies on the presence of output files for previous
-                        steps, produced by a previous run attempt. Default is
+                        steps, produced by a previous run attempt. Default is:
                         map_reads
+  --end_with {map_reads,distribute_reads,assemble_reads,exonerate_contigs}
+                        End the pipeline at the given step. Default is:
+                        exonerate_contigs
+  --force_overwrite     Overwrite any output from a previous run for pipeline
+                        steps >= --start_from and <= --end_with. Default is:
+                        False
   --cpu CPU             Limit the number of CPUs. Default is to use all cores
-                        available.
+                        available minus one.
+  --skip_targetfile_checks
+                        Skip the target file checks. Can be used if you are
+                        confident that your target file has no issues (e.g. if
+                        you have previously run "hybpiper check_targetfile".
+                        Default is: False
   --distribute_low_mem  Distributing and writing reads to individual gene
                         directories will be 40-50 percent slower, but can use
-                        less memory/RAM with large input files (see wiki)
-  --evalue EVALUE       e-value threshold for blastx hits, default: 0.0001
+                        less memory/RAM with large input files (see
+                        wiki).Default is: False
+  --evalue EVALUE       e-value threshold for blastx hits. Default is: 0.0001
   --max_target_seqs MAX_TARGET_SEQS
-                        Max target seqs to save in BLASTx search, default: 10
+                        Max target seqs to save in BLASTx search. Default is:
+                        10
   --cov_cutoff COV_CUTOFF
                         Coverage cutoff for SPAdes. Default is: 8
   --single_cell_assembly
                         Run SPAdes assemblies in MDA (single-cell) mode.
-                        Default is False
+                        Default is: False
   --kvals KVALS [KVALS ...]
                         Values of k for SPAdes assemblies. SPAdes needs to be
                         compiled to handle larger k-values! Default is auto-
@@ -117,12 +138,12 @@ optional arguments:
   --paralog_min_length_percentage PARALOG_MIN_LENGTH_PERCENTAGE
                         Minimum length percentage of a contig Exonerate hit vs
                         reference protein length for a paralog warning and
-                        sequence to be generated. Default is 0.75
+                        sequence to be generated. Default is: 0.75
   --depth_multiplier DEPTH_MULTIPLIER
                         Assign a long paralog as the "main" sequence if it has
                         a coverage depth <depth_multiplier> times all other
                         long paralogs. Set to zero to not use depth. Default
-                        is 10
+                        is: 10
   --prefix PREFIX       Directory name for pipeline output, default is to use
                         the FASTQ file name.
   --timeout_assemble TIMEOUT_ASSEMBLE
@@ -130,7 +151,7 @@ optional arguments:
                         than X percent of average.
   --timeout_exonerate_contigs TIMEOUT_EXONERATE_CONTIGS
                         Kill long-running processes if they take longer than X
-                        seconds. Default is 120
+                        seconds. Default is: 120
   --target TARGET       Use the target file sequence with this taxon name in
                         Exonerate searches for each gene. Other targets for
                         that gene will be used only for read sorting. Can be a
@@ -142,52 +163,86 @@ optional arguments:
   --unpaired UNPAIRED   Include a single FASTQ file with unpaired reads along
                         with two paired read files
   --no_stitched_contig  Do not create any stitched contigs. The longest single
-                        Exonerate hit will be used.
+                        Exonerate hit will be used. Default is: False.
+  --no_pad_stitched_contig_gaps_with_n
+                        When constructing stitched contigs, do not pad any
+                        gaps between hits (with respect to the "best" protein
+                        reference) with a number of Ns corresponding to the
+                        reference gap multiplied by 3. Default is: True.
+  --chimeric_stitched_contig_check
+                        Attempt to determine whether a stitched contig is a
+                        potential chimera of contigs from multiple paralogs.
+                        Default is: False.
   --bbmap_memory BBMAP_MEMORY
                         MB memory (RAM) to use for bbmap.sh with
-                        exonerate_hits.py. Default is 1000.
+                        exonerate_hits.py. Default: is 1000.
   --bbmap_subfilter BBMAP_SUBFILTER
                         Ban alignments with more than this many substitutions.
-                        Default is 7.
+                        Default is: 7.
   --bbmap_threads BBMAP_THREADS
                         Number of threads to use for BBmap when searching for
-                        chimeric stitched contig. Default is 1.
+                        chimeric stitched contig. Default is: 1.
   --chimeric_stitched_contig_edit_distance CHIMERIC_STITCHED_CONTIG_EDIT_DISTANCE
                         Minimum number of differences between one read of a
                         read pair vs the stitched contig reference for a read
-                        pair to be flagged as discordant.
+                        pair to be flagged as discordant. Default is: 5.
   --chimeric_stitched_contig_discordant_reads_cutoff CHIMERIC_STITCHED_CONTIG_DISCORDANT_READS_CUTOFF
                         Minimum number of discordant reads pairs required to
                         flag a stitched contig as a potential chimera of
-                        contigs from multiple paralogs
+                        contigs from multiple paralogs. Default is 5.
   --exonerate_hit_sliding_window_size EXONERATE_HIT_SLIDING_WINDOW_SIZE
                         Size of the sliding window (in amino-acids) when
-                        trimming termini of Exonerate hits. Default is 3.
+                        trimming termini of Exonerate hits. Default is: 3.
   --exonerate_hit_sliding_window_thresh EXONERATE_HIT_SLIDING_WINDOW_THRESH
                         Percentage similarity threshold for the sliding window
                         (in amino-acids) when trimming termini of Exonerate
-                        hits. Default is 55.
+                        hits. Default is: 55.
+  --exonerate_skip_hits_with_frameshifts
+                        Skip Exonerate hits where the SPAdes sequence contains
+                        a frameshift. See: https://github.com/mossmatters/HybP
+                        iper/wiki/Troubleshooting-common-issues,-and-
+                        recommendations#42-hits-where-the-spades-contig-
+                        contains-frameshifts . Default is: False.
+  --exonerate_skip_hits_with_internal_stop_codons
+                        Skip Exonerate hits where the SPAdes sequence contains
+                        an internal in-frame stop codon. See: https://github.c
+                        om/mossmatters/HybPiper/wiki/Troubleshooting,-common-
+                        issues,-and-recommendations#31-sequences-containing-
+                        stop-codons. A single terminal stop codon is allowed,
+                        but see option "--
+                        exonerate_skip_hits_with_terminal_stop_codons" below.
+                        Default is: False.
+  --exonerate_skip_hits_with_terminal_stop_codons
+                        Skip Exonerate hits where the SPAdes sequence contains
+                        a single terminal stop codon. Only applies when option
+                        "--exonerate_skip_hits_with_internal_stop_codons" is
+                        also provided. Only use this flag if your target file
+                        exclusively contains protein-coding genes with no stop
+                        codons included, and you would like to prevent any in-
+                        frame stop codons in the output sequences. Default is:
+                        False.
   --merged              For assembly with both merged and unmerged
-                        (interleaved) reads.
+                        (interleaved) reads. Default is: False.
   --no_intronerate      Do not run intronerate to recover fasta files for
                         supercontigs with introns (if present), and introns-
-                        only.
+                        only. Default is: False.
   --keep_intermediate_files
                         Keep all intermediate files and logs, which can be
                         useful for debugging. Default action is to delete
-                        them, which greatly reduces the total file number).
+                        them, which greatly reduces the total file number.
+                        Default is: False.
   --no_padding_supercontigs
                         If Intronerate is run, and a supercontig is created by
                         concatenating multiple SPAdes contigs, do not add 10
                         "N" characters between contig joins. By default, Ns
-                        will be added.
+                        will be added. Default is: False.
   --verbose_logging     If supplied, enable verbose logging. NOTE: this can
                         increase the size of the log files by an order of
-                        magnitude.
+                        magnitude. Default is: False.
   --hybpiper_output OUTPUT_FOLDER, -o OUTPUT_FOLDER
                         Folder for HybPiper output. Default is None.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
-                        a *.csv file of results
+                        a *.csv file of results. Default is: False.
 ```
 
 **Additional information:**
@@ -263,7 +318,7 @@ HybPiper implements a work-in-progress method to detect such putative chimeras. 
 
 **`--depth_multiplier`**
 
-When HybPiper detect 'long' paralogs for a given gene/sample, it assigns one of them as the "main" sequence, and add the suffix `.main` to the sequence FASTA header. All other paralogs are arbitrarily assignedan incremment number as a suffix, starting at zero (`<sequence_name>.0`, `<sequence_name>.1`, etc.). The `.main` paralog is assigned first by the read depth of the corresponding SPAdes contig, i.e. if a contig has a coverage depth greater than <depth_multiplier> times that of all other long paralogs. The default value for `--depth_multiplier` is 10. Note that if no paralog contig has a depth that fulfills this critereon, the `.main` paralog is assigned via the greatest percentage sequence similarity to the reference target file protein sequence. 
+When HybPiper detects 'long' paralogs for a given gene/sample, it assigns one of them as the "main" sequence, and adds the suffix `.main` to the sequence FASTA header. All other paralogs are arbitrarily assigned an incremented number as a suffix, starting at zero (`<sequence_name>.0`, `<sequence_name>.1`, etc.). The `.main` paralog is assigned first by the read depth of the corresponding SPAdes contig, i.e. if a contig has a coverage depth greater than <depth_multiplier> times that of all other long paralogs. The default value for `--depth_multiplier` is 10. Note that if no paralog contig has a depth that fulfills this criterion, the `.main` paralog is assigned via the greatest percentage sequence similarity to the reference target file protein sequence. 
 
 
 **`--merged`**
@@ -411,7 +466,7 @@ usage: hybpiper retrieve_sequences [-h]
 
 positional arguments:
   {dna,aa,intron,supercontig}
-                        Type of sequence to extract
+                        Type of sequence to extract.
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -425,18 +480,21 @@ optional arguments:
                         convention: >TaxonID-geneName
   --sample_names SAMPLE_NAMES
                         Directory containing Hybpiper output OR a file
-                        containing HybPiper output names, one per line
+                        containing HybPiper output names, one per line.
   --single_sample_name SINGLE_SAMPLE_NAME
-                        A single sample name to recover sequences for
+                        A single sample name to recover sequences for.
   --hybpiper_dir HYBPIPER_DIR
-                        Specify directory containing HybPiper output
+                        Specify directory containing HybPiper output.
   --fasta_dir FASTA_DIR
-                        Specify directory for output FASTA files
+                        Specify directory for output FASTA files.
   --skip_chimeric_genes
-                        Do not recover sequences for putative chimeric genes
+                        Do not recover sequences for putative chimeric genes.
+                        This only has an effect for a given sample if the
+                        option "--chimeric_stitched_contig_check" was provided
+                        to command "hybpiper assemble".
   --stats_file STATS_FILE
                         Stats file produced by "hybpiper stats", required for
-                        selective filtering of retrieved sequences
+                        selective filtering of retrieved sequences.
   --filter_by column comparison threshold
                         Provide three space-separated arguments: 1) column of
                         the stats_file to filter by, 2) "greater" or
@@ -445,7 +503,7 @@ optional arguments:
                         analysis). This parameter can be supplied more than
                         once to filter by multiple criteria.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
-                        a *.csv file of results
+                        a *.csv file of results.
 ```
 
 ## 5.0 **`hybpiper paralog_retriever`**

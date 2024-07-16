@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.1.8*
+*Documentation current for HybPiper version 2.1.9*
 
 ---
 
@@ -42,6 +42,7 @@ The name of the base directory is specified by supplying the parameter `--prefix
  
 - The master target file (e.g. **`target_file.fasta`**).
 - **`translated_target_file.fasta`**. A fasta file with amino-acid sequences, translated from a nucleotide target file. Note that this is only present if a nucleotide target file was supplied, but the flag `--bwa` was not used.
+- **`check_targetfile_report-<target_file_name>.txt`**. A text report file summarising details of the target file check performed. Note that this is only present if flag `--skip_targetfile_checks` is not used.
 - A BLAST (**`<target_file_name>.psq`**, etc.), DIAMOND (**`<target_file_name>.dmnd`**) or BWA database (**`<target_file_name>.amb`**, etc.).
 - A BLAST/DIAMOND (**`<prefix>.blastx`**) or BWA (**`<prefix>.bam`**) mapping results file.
 - A directory for every gene with BLAST/DIAMOND or BWA hits, e.g. **`gene001`**, **`gene002`**, etc. 
@@ -52,6 +53,7 @@ The name of the base directory is specified by supplying the parameter `--prefix
 - **`spades_genelist.txt`**. A text file listing all genes with mapped reads.
 - **`exonerate_genelist.txt`**. A text file listing all genes with assembled SPAdes contigs.
 - **`genes_with_seqs.txt`**. A text file listing all genes for which a coding sequence was extracted via Exonerate.
+- **`<prefix>_chimera_check_performed.txt`**. A text file containing 'True' or 'False' depending on whether the option `--skip_chimeric_genes` was provided to command `hybpiper assemble`. Used by `hybpiper retrieve_sequences` and `hybpiper paralog_retriever`.
 - **`<prefix>_genes_with_non_terminal_stop_codons.txt`**. A text log file containing gene names for any gene with an output sequence containing one or more internal (i.e., non-terminal) stop codons.
 - **`<prefix>_genes_with_long_paralog_warnings.txt`**. A text file listing all genes which had multiple long-length sequences from different SPAdes contigs (putative paralogs).
 - **`<prefix>_genes_with_paralog_warnings_by_contig_depth.csv`**. A comma-separated-values file listing all genes that had a SPAdes contig depth >1  for at least 75% (default) the length of the reference target file sequence.

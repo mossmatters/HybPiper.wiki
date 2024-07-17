@@ -18,6 +18,9 @@
 - [3.0 Output sequences](#30-output-sequences)
   * [3.1 Sequences containing stop codons](#31-sequences-containing-stop-codons)
 
+- [4.0 Exonerate hit filtering options](#40-exonerate-hit-filtering-options)
+  * [4.1 Hits where the SPAdes contig contains in-frame stop codons](#41-hits-where-the-spades-contig-contains-in-frame-stop-codons)
+  * [4.2 Hits where the SPAdes contig contains frameshifts](#42-hits-where-the-spades-contig-contains-frameshifts)
 
 ## 1.0 Target file
 
@@ -352,11 +355,6 @@ Exonerate attempts to identify and correct for frameshifts within  SPAdes contig
 ```
 
 Here you can see Exonerate has identified (and corrected for) a two-nucleotide frameshift (`CA`, annotated with `##`). These `CA` nucleotides are removed from the SPAdes contig hit sequence. However, if you would like to remove any hits with frameshifts from the pool of hits considered for assembly of the HybPiper output sequences, HybPiper >=v2.2.0 provides the flag `--exonerate_skip_hits_with_frameshifts`. Overall, we recommend allowing hits with frameshifts, and this is the default setting.
-
-```
-
-```
-
 
 
 

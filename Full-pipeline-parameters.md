@@ -61,7 +61,7 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--target TARGET] [--exclude EXCLUDE]
                          [--unpaired UNPAIRED] [--no_stitched_contig]
                          [--no_pad_stitched_contig_gaps_with_n]
-                         [--`chimeric_stitched_contig_check`]
+                         [--chimeric_stitched_contig_check]
                          [--bbmap_memory BBMAP_MEMORY]
                          [--bbmap_subfilter BBMAP_SUBFILTER]
                          [--bbmap_threads BBMAP_THREADS]
@@ -75,7 +75,8 @@ usage: hybpiper assemble [-h] --readfiles READFILES [READFILES ...]
                          [--merged] [--no_intronerate]
                          [--keep_intermediate_files]
                          [--no_padding_supercontigs] [--verbose_logging]
-                         [--hybpiper_output OUTPUT_FOLDER] [--run_profiler]
+                         [--hybpiper_output OUTPUT_FOLDER] [--no_spades_eta]
+                         [--run_profiler]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -117,8 +118,8 @@ optional arguments:
                         Default is: False
   --distribute_low_mem  Distributing and writing reads to individual gene
                         directories will be 40-50 percent slower, but can use
-                        less memory/RAM with large input files (see
-                        wiki). Default is: False
+                        less memory/RAM with large input files (see wiki).
+                        Default is: False
   --evalue EVALUE       e-value threshold for blastx hits. Default is: 0.0001
   --max_target_seqs MAX_TARGET_SEQS
                         Max target seqs to save in BLASTx search. Default is:
@@ -241,6 +242,11 @@ optional arguments:
                         magnitude. Default is: False.
   --hybpiper_output OUTPUT_FOLDER, -o OUTPUT_FOLDER
                         Folder for HybPiper output. Default is None.
+  --no_spades_eta       When SPAdes is run concurrently using GNU parallel,
+                        the "--eta" flag can result in many "sh: /dev/tty:
+                        Device not configured" errors written to stderr. Using
+                        this option removes the "--eta" flag to GNU parallel.
+                        Default is False.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results. Default is: False.
 ```
@@ -249,7 +255,7 @@ optional arguments:
 
 **`--diamond`**
 
-By default (i.e. when **not** providing the flag `--bwa` to the `hybpiper assemble` command) HybPiper will use BLASTx to map reads against a target file of amino-acid sequences. While BLASTx can be very sensitive, it can also be quite slow, and the read-mapping step of the pipeline can take some time if the input read files are large. An alternative is to use [DIAMOND](https://github.com/bbuchfink/diamond) in place of BLASTx. DIAMOND offers a faster alternative to BLASTx that with results that can be equally sensitive. The sensitivity of the DIAMOND algorithm can be adjusted using the parameter `--diamond_sensitivity`.
+By default (i.e. when **not** providing the flag `--bwa` to the `hybpiper assemble` command), HybPiper will use BLASTx to map reads against a target file of amino-acid sequences. While BLASTx can be very sensitive, it can also be quite slow, and the read-mapping step of the pipeline can take some time if the input read files are large. An alternative is to use [DIAMOND](https://github.com/bbuchfink/diamond) in place of BLASTx. DIAMOND offers a faster alternative to BLASTx that with results that can be equally sensitive. The sensitivity of the DIAMOND algorithm can be adjusted using the parameter `--diamond_sensitivity`.
 
 
 **`--cov_cutoff`**

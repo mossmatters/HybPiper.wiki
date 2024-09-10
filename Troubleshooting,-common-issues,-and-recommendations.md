@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.2.0*
+*Documentation current for HybPiper version 2.3.0*
 
 ---
 
@@ -9,8 +9,7 @@
   * [1.3 Target files with protein-coding nucleotide sequences in the wrong frame](#13-target-files-with-protein-coding-nucleotide-sequences-in-the-wrong-frame)
   * [1.4 Fixing and filtering your target file](#14-fixing-and-filtering-your-target-file)
 
-
-
+  
 - [2.0 Read mapping](#20-read-mapping)
   * [2.1 BWA vs BLAST/DIAMOND](#21-bwa-vs-blastdiamond)
 
@@ -18,9 +17,14 @@
 - [3.0 Output sequences](#30-output-sequences)
   * [3.1 Sequences containing stop codons](#31-sequences-containing-stop-codons)
 
+
 - [4.0 Exonerate hit filtering options](#40-exonerate-hit-filtering-options)
   * [4.1 Hits where the SPAdes contig contains in-frame stop codons](#41-hits-where-the-spades-contig-contains-in-frame-stop-codons)
   * [4.2 Hits where the SPAdes contig contains frameshifts](#42-hits-where-the-spades-contig-contains-frameshifts)
+
+
+- [5.0 Running HybPiper on a cluster with file number limits](#50-running-hybpiper-on-a-cluster-with-file-number-limits)
+
 
 ## 1.0 Target file
 
@@ -357,4 +361,8 @@ Exonerate attempts to identify and correct for frameshifts within  SPAdes contig
 Here you can see Exonerate has identified (and corrected for) a two-nucleotide frameshift (`CA`, annotated with `##`). These `CA` nucleotides are removed from the SPAdes contig hit sequence. However, if you would like to remove any hits with frameshifts from the pool of hits considered for assembly of the HybPiper output sequences, HybPiper >=v2.2.0 provides the flag `--exonerate_skip_hits_with_frameshifts`. Overall, we recommend allowing hits with frameshifts, and this is the default setting.
 
 
+## 5.0 Running HybPiper on a cluster with file number limits
 
+Many HPC clusters place a limit on the nuber of files that a single user can create. A typical run of HybPiper can create thousands of files for each sample, and so large projects can quickly reach these file number limits. 
+
+To help alleviate this issue, HybPiper version >=2.3 provides the option `--compress_sample_folder` for step `hybpiper assemble`. When using this option, each processed sample folder will be bundled and compressed to create a `<sample_folder_name>.tar.gz` file. All downstream HybPiper subcommands that require access to data within the sample folder (i.e. `hybpiper stats`, `hybpiper retrieve_sequences`, `hybpiper paralog_retreiver`) have been updated to work with either `*.tar.gz` sample folders or standard, uncompressed folders (or a combination of both).

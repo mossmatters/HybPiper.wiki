@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.2.0*
+*Documentation current for HybPiper version 2.3.0*
 
 ---
 
@@ -309,7 +309,7 @@ The major steps of the pipeline include:
 
 3. Assembly of reads for each gene into contigs using SPAdes.
 
-4. Conduct an Exonerate search using the protein sequence of the 'best' target reference as the query, and the SPAdes nucleotide contigs as targets. If multiple contigs match the same protein (correcting for overlapping or fully-nested contigs), stitch the hits together into a "stitched contig".
+4. Conduct an Exonerate search using the protein sequence of the 'best' target reference as the query, and the SPAdes nucleotide contigs as targets. If multiple contigs match the same protein (correcting for overlapping or fully-nested contigs), stitch the hits together into a "stitched contig". Alternatively, if the option `--not_protein_coding` is supplied to `hybpiper assemble`, use the 'best' untranslated target reference as the query, and extract sequence hits with BLASTn rather than Exonerate.
 
 5. In a subdirectory, generate separate FASTA files containing either the nucleotide (FNA) or amino acid (FAA) sequence for each protein.
 

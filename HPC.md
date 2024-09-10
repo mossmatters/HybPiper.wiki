@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.2.0*
+*Documentation current for HybPiper version 2.3.0*
 
 ---
 
@@ -56,6 +56,9 @@ rm -r $samplename
 done < /home/username/namelist.txt
 ```
 
+### Compressing sample folders
+
+See Wiki section [here]().
 
 
 

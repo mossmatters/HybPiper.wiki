@@ -1,10 +1,10 @@
-*Documentation current for HybPiper version 2.2.0*
+*Documentation current for HybPiper version 2.3.0*
 
 ---
 
 **`hybpiper assemble`**
 
-Unless the flag `--no_intronerate` is provided when running the command `hybpiper assemble`, the pipeline will attempt to identify introns (if present), and will also produce a 'supercontig' sequence for each gene/sample. These are defined as:
+Unless the flag `--no_intronerate` or `--not_protein_coding` is provided when running the command `hybpiper assemble`, the pipeline will attempt to identify introns (if present), and will also produce a 'supercontig' sequence for each gene/sample. These are defined as:
 
 - **`supercontig`**: A sequence containing all assembled SPAdes contigs with a unique alignment to the reference target file sequence, concatenated in to one sequence. The `supercontig` sequence can contain both exon AND intron sequences. See note 1 below.
 

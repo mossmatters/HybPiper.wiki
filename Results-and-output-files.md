@@ -51,7 +51,7 @@ The name of the base directory is specified by supplying the parameter `--prefix
 - **`gnu_parallel_log.txt`**. A text log file produced by GNU `parallel` when running SPAdes gene assemblies.
 - **`gnu_parallel_log.txt`**. A text log file produced by GNU `parallel` when running SPAdes gene assemblies.
 - **`spades_genelist.txt`**. A text file listing all genes with mapped reads.
-- **`exonerate_genelist.txt`**. A text file listing all genes with assembled SPAdes contigs.
+- **`exonerate_genelist.txt`**. A text file listing all genes with assembled SPAdes contigs. Note that this file is called `exonerate_genelist.txt` even if BLAST was used to extract sequences (i.e. option `--not_protein_coding` was used).
 - **`genes_with_seqs.txt`**. A text file listing all genes for which a coding sequence was extracted via Exonerate.
 - **`<prefix>_chimera_check_performed.txt`**. A text file containing 'True' or 'False' depending on whether the option `--skip_chimeric_genes` was provided to command `hybpiper assemble`. Used by `hybpiper retrieve_sequences` and `hybpiper paralog_retriever`.
 - **`<prefix>_genes_with_non_terminal_stop_codons.txt`**. A text log file containing gene names for any gene with an output sequence containing one or more internal (i.e., non-terminal) stop codons.
@@ -92,7 +92,7 @@ The SPAdes assembly directory is produced by the SPAdes assembler; in this case 
 The Exonerate directory will have the same name as the base directory (i.e. the sample name), and contains output files and folder produced by the `exonerate_hits.py` module. 
 
 - **`exonerate_results.fasta`**. The output of the initial Exonerate search of the target protein against the SPAdes contigs. This file contains both Exonerate alignments, and fasta sequence for the extracted coding region.
-- **`exonerate_stats.tsv`**. A table in tab-separated-values format, containing information on SPAdes contigs with Exonerate hits against the 'best' reference target sequence, if they passed the intitial global similarity filter set by `--thresh`.
+- **`exonerate_stats.tsv`**. A table in tab-separated-values format, containing information on SPAdes contigs with Exonerate hits against the 'best' reference target sequence, if they passed the initial global similarity filter set by `--thresh`.
 - **`exonerate_hits_trimmed.FAA`**. A fasta file containing amino-acid sequences of one or more Exonerate hits used to create the output gene sequence.
 - **`exonerate_hits_trimmed.FNA`**. A fasta file containing nucleotide sequences of one or more Exonerate hits used to create the output gene sequence.
 - **`genes_with_stitched_contig.csv`**. A file in comma-separated-values format, providing details on whether the given gene/sample sequence was derived from a stitched contig.
@@ -101,10 +101,27 @@ The Exonerate directory will have the same name as the base directory (i.e. the 
 - **`chimera_test_stitched_contig.fasta`**. A fasta file containing a stitched contig nucleotide sequence, used for read mapping during the chimera test.
 - **`chimera_test_stitched_contig.sam`**. A mapping file in Sequence Alignment Map (SAM) format, produced by mapping paired-end reads against the `chimera_test_stitched_contig.fasta` sequence.
 - **`putative_chimeric_stitched_contig.csv`**. A file in comma-separated-values format, produced if a stitched contig for the given gene/sample appears to be chimeric. Lists the sample name, gene name, and chimera warning details. 
-- **`chimera_test_diagnostic_reads.sam`** A headless mapping file in Sequence Alignment Map (SAM) format, produced by filtering the `chimera_test_stitched_contig.sam` file to retain readi pairs diagnostic for a chimeric stitched contig. 
+- **`chimera_test_diagnostic_reads.sam`** A headless mapping file in Sequence Alignment Map (SAM) format, produced by filtering the `chimera_test_stitched_contig.sam` file to retain read pairs diagnostic for a chimeric stitched contig. 
 - **`sequences`**. A directory containing subdirectories with recovered sequences. See below for details.
 - **`intronerate`**. A directory containing intron and supercontig processing results. See below for details.
 - **`paralogs`**. A directory containing paralog sequence results, if present. See below for details.
+
+**If option `--not_protein_coding` is used:**
+
+This directory will contain BLASTn output files rather than Exonerate output, as follows:
+
+- **`blastn_results.xml`**. The output of the BLASTn search of the target sequence against the SPAdes contigs, in `*.xml` format (blastn `-outfmt 5`).
+- **`blast_stats.tsv`**. A table in tab-separated-values format, containing information on SPAdes contigs with BLASTn hits against the 'best' reference target sequence, if they passed the initial global similarity filter set by `--thresh`.
+- **`blast_hits_trimmed.FNA`**. A fasta file containing nucleotide sequences of one or more BLASTn hits used to create the output sequence.
+- **`genes_with_stitched_contig.csv`**. A file in comma-separated-values format, providing details on whether the given locus/sample sequence was derived from a stitched contig.
+- **`paralog_warning_long.txt`**. A text file produced if the given locus/sample had 'long' paralog warnings, listing the corresponding SPAdes contigs along with BLASTn hit details.
+- **`paralog_warning_by_contig_depth.txt`**. A text file detailing whether the given locus/sample has a paralog warning produced by sequence depth across the reference target sequence after BLASTn searches. 
+- **`chimera_test_stitched_contig.fasta`**. A fasta file containing a stitched contig nucleotide sequence, used for read mapping during the chimera test.
+- **`chimera_test_stitched_contig.sam`**. A mapping file in Sequence Alignment Map (SAM) format, produced by mapping paired-end reads against the `chimera_test_stitched_contig.fasta` sequence.
+- **`putative_chimeric_stitched_contig.csv`**. A file in comma-separated-values format, produced if a stitched contig for the given locus/sample appears to be chimeric. Lists the sample name, gene name, and chimera warning details. 
+- **`chimera_test_diagnostic_reads.sam`** A headless mapping file in Sequence Alignment Map (SAM) format, produced by filtering the `chimera_test_stitched_contig.sam` file to retain read pairs diagnostic for a chimeric stitched contig. 
+- **`sequences`**. A directory containing subdirectories with recovered sequences. See below for details.
+- **`paralogs`**. A directory containing paralog sequence results, if present. See below for details
 
 ### Base Directory -> Gene Directory -> Exonerate Directory -> Sequences Directory
 The directory **`sequences`** contains subdirectories containing fasta files with recovered sequences, as follows:
@@ -113,12 +130,17 @@ The directory **`sequences`** contains subdirectories containing fasta files wit
 - **`FNA`**. A directory containing the fasta file `<gene_name>.FNA` with the recovered gene sequence in nucleotides.
 - **`intron`**. A directory containing the fasta files `<gene_name>_introns.fasta` and `<gene_name>supercontig.fasta`. These files contain recovered intron sequence, and the recovered supercontig sequence (the latter containing both introns and exons), of recovered for the gene/sampke. This directory will **only be present** if the flag `--run_intronerate` was provided to the command `hybpiper assemble`.
 
+**If option `--not_protein_coding` is used:**
+
+- **`FNA`**. A directory containing the fasta file `<gene_name>.FNA` with the recovered locus sequence in nucleotides.
+
+
 ### Base Directory -> Gene Directory -> Exonerate Directory -> Paralogs Directory
 The directory **`paralogs`** contains the fasta file `<gene_name>_paralogs.fasta` with paralog sequences, if recovered for the gene/sample.
 
 
 ### Base Directory -> Gene Directory -> Exonerate Directory -> Intronerate Directory
-The directory **`intronerate`** will only be present if the flag `--run_intronerate` was provided to the command `hybpiper assemble`. It contains output files produced by Intronerate (the process used to recover introns and supercontigs, if present for the gene/sample).
+The directory **`intronerate`** will only be present if the flag `--run_intronerate` was provided to the command `hybpiper assemble` and `--not_protein_coding` was not used. It contains output files produced by Intronerate (the process used to recover introns and supercontigs, if present for the gene/sample).
 
 - **`intronerate_query_stripped.fasta`**. A fasta file containing the recovered gene sequence in amino-acid format, with and 'X' characters removed. Used as a query in Exonerate searches to generate a gff file.
 - **`<gene_name>_supercontig_without_Ns.fasta`**. A fasta file containing a supercontig (i.e. exons and introns) for the given gene/sample. Used as a target in Exonerate searches to generate a gff file.

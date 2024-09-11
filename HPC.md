@@ -58,7 +58,7 @@ done < /home/username/namelist.txt
 
 ### Compressing sample folders
 
-See Wiki section [here]().
+See Wiki section [here](https://github.com/mossmatters/HybPiper/wiki/Troubleshooting,-common-issues,-and-recommendations#50-running-hybpiper-on-a-cluster-with-file-number-limits).
 
 
 

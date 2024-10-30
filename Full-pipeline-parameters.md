@@ -1,4 +1,4 @@
-*Documentation current for HybPiper version 2.3.0*
+*Documentation current for HybPiper version 2.3.1*
 
 ---
 
@@ -447,7 +447,8 @@ usage: hybpiper stats [-h]
                       (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
                       [--seq_lengths_filename SEQ_LENGTHS_FILENAME]
                       [--stats_filename STATS_FILENAME]
-                      [--hybpiper_dir HYBPIPER_DIR] [--run_profiler]
+                      [--hybpiper_dir HYBPIPER_DIR] [--cpu INTEGER]
+                      [--run_profiler]
                       {gene,GENE,supercontig,SUPERCONTIG} namelist
 
 positional arguments:
@@ -476,6 +477,8 @@ optional arguments:
   --hybpiper_dir HYBPIPER_DIR
                         Specify directory containing HybPiper output sample
                         folders. Default is the current working directory.
+  --cpu INTEGER         Limit the number of CPUs. Default is to use all cores
+                        available minus one.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```
@@ -537,14 +540,13 @@ optional arguments:
 ```
 usage: hybpiper retrieve_sequences [-h]
                                    (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
-                                   [--sample_names SAMPLE_NAMES]
-                                   [--single_sample_name SINGLE_SAMPLE_NAME]
+                                   (--sample_names SAMPLE_NAMES | --single_sample_name SINGLE_SAMPLE_NAME)
                                    [--hybpiper_dir HYBPIPER_DIR]
                                    [--fasta_dir FASTA_DIR]
                                    [--skip_chimeric_genes]
                                    [--stats_file STATS_FILE]
                                    [--filter_by column comparison threshold]
-                                   [--run_profiler]
+                                   [--cpu INTEGER] [--run_profiler]
                                    {dna,aa,intron,supercontig}
 
 positional arguments:
@@ -565,7 +567,7 @@ optional arguments:
                         Text file with names of HybPiper output directories,
                         one per line.
   --single_sample_name SINGLE_SAMPLE_NAME
-                        A single sample name to recover sequences for.
+                        A single sample name to recover sequences for
   --hybpiper_dir HYBPIPER_DIR
                         Specify directory containing HybPiper output sample
                         folders. Default is the current working directory.
@@ -586,6 +588,8 @@ optional arguments:
                         number of genes) or float (percentage of genes in
                         analysis). This parameter can be supplied more than
                         once to filter by multiple criteria.
+  --cpu INTEGER         Limit the number of CPUs. Default is to use all cores
+                        available minus one.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results.
 ```
@@ -609,7 +613,8 @@ usage: hybpiper paralog_retriever [-h]
                                   [--gene_text_size INTEGER]
                                   [--heatmap_filetype {png,pdf,eps,tiff,svg}]
                                   [--heatmap_dpi INTEGER] [--no_xlabels]
-                                  [--no_ylabels] [--run_profiler]
+                                  [--no_ylabels] [--cpu INTEGER]
+                                  [--run_profiler]
                                   namelist
 
 positional arguments:
@@ -682,6 +687,8 @@ optional arguments:
                         the saved heatmap figure. Default is: False.
   --no_ylabels          If supplied, do not render labels for y-axis (samples)
                         in the saved heatmap figure. Default is: False.
+  --cpu INTEGER         Limit the number of CPUs. Default is to use all cores
+                        available minus one.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results. Default is: False.
 ```

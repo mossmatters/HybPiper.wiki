@@ -58,7 +58,7 @@ The name of the base directory is specified by supplying the parameter `--prefix
 - **`<prefix>_genes_with_long_paralog_warnings.txt`**. A text file listing all genes which had multiple long-length sequences from different SPAdes contigs (putative paralogs).
 - **`<prefix>_genes_with_paralog_warnings_by_contig_depth.csv`**. A comma-separated-values file listing all genes that had a SPAdes contig depth >1  for at least 75% (default) the length of the reference target file sequence.
 - **`<prefix>_genes_with_stitched_contig.csv`**. A comma-separated-values file with details on whether a stitched contig was created for a given gene.   
-- **`<prefix>_genes_derived_from_putative_chimera_stitched_contig.csv`**. A comma-separated-values file listing all genes that might be derived from a chimeric stitched contig (i.e. comprising multiple paralogs).
+- **`<prefix>_genes_derived_from_putative_chimeric_stitched_contig.csv`**. A comma-separated-values file listing all genes that might be derived from a chimeric stitched contig (i.e. comprising multiple paralogs).
 - **`<prefix>_hybpiper_assemble_<date_time>.log`**. A text log file containing many details regarding the pipeline run for the sample.
 - **`spades.log`**. A text log file containing the concatenated output of the SPAdes assembler for initial SPAdes assemblies for all genes.
 - **`failed_spades.txt`**. A text file listing all genes that had a failed initial SPAdes assembly.

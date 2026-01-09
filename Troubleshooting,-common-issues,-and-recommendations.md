@@ -25,6 +25,8 @@
 
 - [5.0 Running HybPiper on a cluster with file number limits](#50-running-hybpiper-on-a-cluster-with-file-number-limits)
 
+- [6.0 Comparing reads mapped to gene read counts](#60-comparing-reads-mapped-to-gene-read-counts)
+
 
 ## 1.0 Target file
 
@@ -366,3 +368,7 @@ Here you can see Exonerate has identified (and corrected for) a two-nucleotide f
 Many HPC clusters place a limit on the nuber of files that a single user can create. A typical run of HybPiper can create thousands of files for each sample, and so large projects can quickly reach these file number limits. 
 
 To help alleviate this issue, HybPiper version >=2.3 provides the option `--compress_sample_folder` for step `hybpiper assemble`. When using this option, each processed sample folder will be bundled and compressed to create a `<sample_folder_name>.tar.gz` file. All downstream HybPiper subcommands that require access to data within the sample folder (i.e. `hybpiper stats`, `hybpiper retrieve_sequences`, `hybpiper paralog_retreiver`) have been updated to work with either `*.tar.gz` sample folders or standard, uncompressed folders (or a combination of both).
+
+## 5.0 Comparing reads mapped to gene read counts
+
+ToDo

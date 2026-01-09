@@ -443,11 +443,17 @@ When this flag is supplied, the `hybpiper assemble` command will be run using th
 ## 2.0 **`hybpiper stats`**
 
 ```
-usage: hybpiper stats [-h]
-                      (--targetfile_dna TARGETFILE_DNA | --targetfile_aa TARGETFILE_AA)
+usage: hybpiper stats [-h] (--targetfile_dna TARGETFILE_DNA |
+                      --targetfile_aa TARGETFILE_AA)
                       [--seq_lengths_filename SEQ_LENGTHS_FILENAME]
                       [--stats_filename STATS_FILENAME]
                       [--hybpiper_dir HYBPIPER_DIR] [--cpu INTEGER]
+                      [--gene_read_counts_filename GENE_READ_COUNTS_FILENAME]
+                      [--no_heatmap] [--heatmap_filename HEATMAP_FILENAME]
+                      [--figure_length INTEGER] [--figure_height INTEGER]
+                      [--sample_text_size INTEGER] [--gene_text_size INTEGER]
+                      [--heatmap_filetype {png,pdf,eps,tiff,svg}]
+                      [--heatmap_dpi INTEGER] [--no_xlabels] [--no_ylabels]
                       [--run_profiler]
                       {gene,GENE,supercontig,SUPERCONTIG} namelist
 
@@ -458,13 +464,13 @@ positional arguments:
   namelist              Text file with names of HybPiper output directories,
                         one per line.
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
-  --targetfile_dna TARGETFILE_DNA, -t_dna TARGETFILE_DNA
+  --targetfile_dna, -t_dna TARGETFILE_DNA
                         FASTA file containing DNA target sequences for each
                         gene. The fasta headers must follow the naming
                         convention: >TaxonID-geneName
-  --targetfile_aa TARGETFILE_AA, -t_aa TARGETFILE_AA
+  --targetfile_aa, -t_aa TARGETFILE_AA
                         FASTA file containing amino-acid target sequences for
                         each gene. The fasta headers must follow the naming
                         convention: >TaxonID-geneName
@@ -479,6 +485,40 @@ optional arguments:
                         folders. Default is the current working directory.
   --cpu INTEGER         Limit the number of CPUs. Default is to use all cores
                         available minus one.
+  --gene_read_counts_filename GENE_READ_COUNTS_FILENAME
+                        File name for the gene read counts *.tsv file. Default
+                        is: <gene_read_counts.tsv>.
+  --no_heatmap          If supplied, do not create a gene read counts heatmap.
+                        Default is: False.
+  --heatmap_filename HEATMAP_FILENAME
+                        Filename for the output heatmap, saved by default as a
+                        *.png file. Default is: gene_read_counts_all_heatmap.
+  --figure_length INTEGER
+                        Length dimension (in inches) for the output heatmap
+                        file. Default is automatically calculated based on the
+                        number of genes.
+  --figure_height INTEGER
+                        Height dimension (in inches) for the output heatmap
+                        file. Default is automatically calculated based on the
+                        number of samples.
+  --sample_text_size INTEGER
+                        Size (in points) for the sample text labels in the
+                        output heatmap file. Default is automatically
+                        calculated based on the number of samples.
+  --gene_text_size INTEGER
+                        Size (in points) for the gene text labels in the
+                        output heatmap file. Default is automatically
+                        calculated based on the number of genes.
+  --heatmap_filetype {png,pdf,eps,tiff,svg}
+                        File type to save the output heatmap image as. Default
+                        is: png.
+  --heatmap_dpi INTEGER
+                        Dots per inch (DPI) for the output heatmap image.
+                        Default is: 300.
+  --no_xlabels          If supplied, do not render labels for x-axis (loci) in
+                        the saved heatmap figure. Default is: False.
+  --no_ylabels          If supplied, do not render labels for y-axis (samples)
+                        in the saved heatmap figure. Default is: False.
   --run_profiler        If supplied, run the subcommand using cProfile. Saves
                         a *.csv file of results
 ```

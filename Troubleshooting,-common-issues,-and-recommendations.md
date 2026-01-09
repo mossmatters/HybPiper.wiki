@@ -369,6 +369,6 @@ Many HPC clusters place a limit on the nuber of files that a single user can cre
 
 To help alleviate this issue, HybPiper version >=2.3 provides the option `--compress_sample_folder` for step `hybpiper assemble`. When using this option, each processed sample folder will be bundled and compressed to create a `<sample_folder_name>.tar.gz` file. All downstream HybPiper subcommands that require access to data within the sample folder (i.e. `hybpiper stats`, `hybpiper retrieve_sequences`, `hybpiper paralog_retreiver`) have been updated to work with either `*.tar.gz` sample folders or standard, uncompressed folders (or a combination of both).
 
-## 5.0 Comparing reads mapped to gene read counts
+## 6.0 Comparing reads mapped to gene read counts
 
 ToDo
